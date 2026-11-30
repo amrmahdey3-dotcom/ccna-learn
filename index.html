@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>تعلّم CCNA بالعربي — Amr Mahdey</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A1B33'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23FFD666' font-family='sans-serif' font-weight='bold'%3E%D9%85%3C/text%3E%3C/svg%3E">
 <meta name="description" content="موقع مجاني لتعلم CCNA 200-301 بالعربي: مسار تعلم، حاسبة Subnetting، بنك أسئلة، محاكي امتحان، وخطة دراسة أسبوعية.">
 <style>
 :root{
@@ -82,9 +83,178 @@ footer a{color:var(--gold)}
 .checklist li{margin-bottom:6px}
 ul{padding-inline-start:20px}
 @media(max-width:560px){.hero{padding:32px 0 40px}nav{width:100%}section{scroll-margin-top:180px}}
+/* AMUI:START */
+/* AMUI:START — Amr Mahdey UI shared snippet v1 (extracted 2026-11-30)
+   Source: ~/workspace/apps/template/amr-mahdey-ui.css v7.0 (round 31 / publish 19).
+   Contains ONLY what is provably shared across the apps:
+   (1) the v5 extension tokens (section A) — byte-identical in all 5 app files;
+   (2) the RTL-hardening rules (section D, round 31) + the one [dir="rtl"] rule
+       from section C (switch knob direction).
+   DELIBERATELY EXCLUDED:
+   - Base palette / type / spacing tokens (:root light + body.dark) — drift-audit §B:
+     CV Builder's values differ; unifying them now would change its pixels.
+   - The icon registry (section B, 64 --ic-* data-URI vars) — provably shared in the
+     apps, but the sites use their own inline SVG icons; registry lives at
+     ~/workspace/apps/template/icons.json if a site agent needs it.
+   - Section C shared rules (buttons, cards, modals, toasts, grids) — they reference
+     per-app tokens (--brand, --surface, --line, ...) whose values differ per app.
+   - Self-hosted @font-face rules — the sites do not share the apps' fonts/ layout.
+   Usage: paste this whole block between the AMUI:START / AMUI:END markers in a
+   site's <style>. All RTL rules are scoped to [dir="rtl"], so LTR renders are
+   unaffected. */
+/* ---- A. Extended tokens (v5, byte-identical in all 5 app files) ---- */
+:root{--sp-7:28px;--sp-10:40px;--sp-12:48px;--sp-16:64px;--fs-xs:11px;--fs-h3:15px;--fs-lead:17px;--z-nav:20;--z-modal:100;--z-toast:120;--focus-ring:0 0 0 3px rgba(14,165,233,.35);--ease:.15s ease;--container:1080px;--container-wide:1200px;--container-xl:1280px;}
+/* ---- C. (one rule) RTL switch knob — from section C, line 150 ---- */
+[dir="rtl"] .r28-switch input:checked+.track::after{transform:translateX(-20px)}
+/* ---- D. RTL hardening (v7, round 31) ----
+   Every rule here is scoped to [dir="rtl"] (or to opt-in utility
+   classes no element uses yet), so LTR renders are pixel-identical
+   to v6. Verified on /tmp copies: LTR screenshots before/after are
+   identical (see template/rtl-audit.md §5). What the shared source
+   CANNOT fix — per-app selectors that outrank these rules, inline
+   styles, and JS-rendered markup — is listed per file in the audit
+   as exact fixes for the file agents. */
+
+/* D.0 Safe-area insets are PHYSICAL screen edges: in RTL the
+   inline-start edge is the physical right edge, so it must take
+   the right inset (and vice versa). LTR keeps the v6 values. */
+[dir="rtl"] main{padding-inline-start:max(16px,env(safe-area-inset-right,0px));padding-inline-end:max(16px,env(safe-area-inset-left,0px))}
+
+/* D.1 Directional icons flip; symmetric icons never do. Mark an
+   icon directional in markup: class="ic ic--dir", class="flip-rtl",
+   or svg[data-dir="flip"]. Applies to arrows, chevrons, send,
+   undo/redo, forward/back, external-link arrows. (The portal's
+   .open-link arrow already flips per-app; this is the shared rule
+   for the other four files.) */
+[dir="rtl"] .ic--dir,[dir="rtl"] .flip-rtl,[dir="rtl"] svg[data-dir="flip"]{transform:scaleX(-1)}
+
+/* D.2 Nav / tab fade edges mirror in RTL. (NetTools, Hub and HR
+   already carry this per-app; the shared rule covers the portal
+   and CV Builder navs too.) */
+[dir="rtl"] nav,[dir="rtl"] .tabs,[dir="rtl"] .tab-nav,[dir="rtl"] .nav-scroll{-webkit-mask-image:linear-gradient(to left,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to left,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+
+/* D.3 Tables: cell text follows the reading direction. This beats
+   per-app `th,td{text-align:left}` on specificity, and the injected
+   region sits after the per-app rules, so it wins ties too.
+   Cells that must stay put (mono results, numbers) keep their own
+   rule — see the per-file fixes in rtl-audit.md. */
+[dir="rtl"] th,[dir="rtl"] td{text-align:start}
+
+/* D.4 Forms: fields and labels read from the inline-start side.
+   Latin-only fields NEVER flip — the type-specific rules below
+   beat the generic rule on specificity. */
+[dir="rtl"] input,[dir="rtl"] select,[dir="rtl"] textarea{text-align:start}
+[dir="rtl"] input::placeholder,[dir="rtl"] textarea::placeholder{text-align:start}
+[dir="rtl"] label{text-align:start}
+[dir="rtl"] input[type="email"],[dir="rtl"] input[type="tel"],[dir="rtl"] input[type="url"],[dir="rtl"] input[type="number"],[dir="rtl"] input[type="password"],[dir="rtl"] input.ltr,[dir="rtl"] select.ltr,[dir="rtl"] textarea.ltr{direction:ltr;text-align:left}
+
+/* D.5 Bidi isolation: numbers, Latin terms, code and keyboard hints
+   inside RTL sentences must not leak direction into neighbours.
+   Wrap them in <bdi>, a dir="ltr" span, .ltr, or .bidi-num.
+   .ltr is free to use in any file; nothing uses it yet, so LTR
+   renders cannot change. */
+.ltr{direction:ltr;unicode-bidi:isolate}
+.bidi-num{unicode-bidi:isolate}
+[dir="rtl"] code,[dir="rtl"] pre,[dir="rtl"] kbd,[dir="rtl"] .mono,[dir="rtl"] .r28-kbd{direction:ltr;unicode-bidi:isolate}
+[dir="rtl"] .r28-chip,[dir="rtl"] .r28-alert{unicode-bidi:isolate}
+
+/* D.6 Progress fill grows from the inline-start edge in RTL (the
+   block already aligns there by the over-constrained-margin rule);
+   only the gradient direction needs mirroring so the brand colour
+   stays at the leading edge. */
+[dir="rtl"] .r28-progress>i{background:linear-gradient(270deg,var(--brand),var(--accent))}
+
+/* D.7 Language switch cleanliness: the switch sets
+   documentElement.dir (ar -> rtl, else ltr) AND .lang. A page that
+   flips its strings without flipping dir is broken by definition —
+   never add a rule that hides [dir] dependence. The language menu
+   itself is anchored with inset-inline-end:0 in four files; CV
+   Builder's right:0 menu is a per-file fix (see rtl-audit.md). */
+[dir="rtl"] .lang-menu [role="menuitemradio"]{text-align:start}
+/* AMUI:END */
+/* AMUI:END */
+/* Site override: shared cross-links bar is static (not sticky) so it never
+   covers this site's own sticky in-page header when scrolled. !important is
+   needed because the shared nav <style> is injected after this <style>. */
+.amui-xnav{position:static !important}
+.quiz-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px}
+.quiz-controls>div{flex:1;min-width:140px}
+.review-card{margin-bottom:10px}
+.review-card p{margin-bottom:4px}
+</style>
+<style>
+.amui-xnav{background:linear-gradient(135deg,var(--navy-900,#10233F),var(--navy-950,#0A1B33));color:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(255,214,102,.35)}
+.amui-xnav-row{display:flex;align-items:center;gap:2px;max-width:1080px;margin:0 auto;padding:6px 12px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.amui-xnav-row::-webkit-scrollbar{display:none}
+.amui-xnav-brand{font-weight:800;font-size:.95rem;color:#fff;text-decoration:none;padding:6px 10px;flex:none}
+.amui-xnav-brand span{color:var(--gold,#FFD666)}
+.amui-xnav-row a.amui-xlink{color:var(--gold,#FFD666);text-decoration:none;padding:6px 9px;border-radius:8px;font-size:.88rem;flex:none}
+.amui-xnav-row a.amui-xlink:hover{background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
+.amui-xnav-row a.amui-xlink[aria-current="page"]{background:rgba(255,214,102,.18);color:#fff;font-weight:700}
+.amui-xnav-sep{color:rgba(255,255,255,.35);flex:none;padding:0 2px}
+.amui-xfoot{background:linear-gradient(135deg,var(--navy-900,#10233F),var(--navy-950,#0A1B33));color:#CFE0F2;margin-top:32px}
+.amui-xfoot-inner{max-width:1080px;margin:0 auto;padding:20px 16px 24px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.amui-xfoot-links{display:flex;flex-wrap:wrap;gap:6px 16px}
+.amui-xfoot a{color:var(--gold,#FFD666);text-decoration:none;font-size:.92rem}
+.amui-xfoot a:hover{color:#fff;text-decoration:underline}
+.amui-xfoot-credit{font-size:.9rem;color:#CFE0F2}
+.amui-xfoot-credit b{color:#fff}
+
+/* Amr Stats — anonymous visit counter dashboard */
+.amr-stats-section{padding:28px 0}
+.amr-stats{background:var(--surface,#FFFFFF);border:1px solid var(--line,#DBE2EA);border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(10,27,51,.06)}
+.amr-stats-title{font-size:1.25rem;margin-bottom:14px;color:var(--ink,#17222E)}
+.amr-stats-title::after{content:"";display:block;width:56px;height:3px;background:var(--gold,#FFD666);border-radius:2px;margin-top:6px}
+.amr-stats-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:14px}
+.amr-stats-card{background:var(--surface-2,#F5F8FB);border:1px solid var(--line,#DBE2EA);border-radius:12px;padding:14px;text-align:center}
+.amr-stats-num{font-size:1.6rem;font-weight:800;color:var(--brand,#1F4E8C);line-height:1.2}
+.amr-stats-lbl{font-size:.88rem;color:var(--muted,#5B6B7C);margin-top:2px}
+.amr-stats h4{font-size:1rem;margin:14px 0 6px;color:var(--ink,#17222E)}
+.amr-stats-regions{list-style:none}
+.amr-stats-regions li{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px dashed var(--line,#DBE2EA);font-size:.95rem}
+.amr-stats-regions li:last-child{border-bottom:0}
+.amr-stats-regions b{color:var(--brand,#1F4E8C);white-space:nowrap}
+.amr-stats-note{font-size:.88rem;color:var(--muted,#5B6B7C);margin:10px 0}
+.amr-stats-age{font-size:.88rem;color:var(--muted,#5B6B7C);background:var(--gold-soft,#FEF3C7);border:1px solid var(--line,#DBE2EA);border-radius:10px;padding:10px 12px;margin-top:12px}
+.amr-stats-refresh{border:1px solid var(--gold-500,#E9B949);background:var(--gold,#FFD666);color:#1A1405;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:.9rem;font-family:inherit;font-weight:700;margin-top:6px}
+.amr-stats-refresh:hover{filter:brightness(.97)}
+.amr-stats-empty{color:var(--muted,#5B6B7C);font-size:.92rem}
+.amr-stats-cloud{margin-top:6px}
+html[data-theme="dark"] .amr-stats{box-shadow:0 2px 12px rgba(0,0,0,.35)}
+html[data-theme="dark"] .amr-stats-age{color:var(--gold-text,#FFD666)}
+/* Amr Stats v2 — mockup layout: chart, region bars, age bars */
+.amr-stats-chart{display:flex;align-items:flex-end;gap:8px;height:120px;padding:10px 4px 0;border-bottom:1px solid var(--line,#DBE2EA)}
+.amr-stats-chart-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.amr-stats-chart-val{font-size:.8rem;font-weight:700;color:var(--brand,#1F4E8C)}
+.amr-stats-chart-bar{display:block;width:100%;max-width:34px;background:linear-gradient(180deg,var(--gold,#FFD666),var(--gold-500,#E9B949));border-radius:6px 6px 0 0}
+.amr-stats-chart-lbl{font-size:.72rem;color:var(--muted,#5B6B7C)}
+.amr-stats-bars,.amr-stats-agebars{list-style:none;margin:0;padding:0}
+.amr-stats-bars li,.amr-stats-agebars li{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px dashed var(--line,#DBE2EA);font-size:.95rem}
+.amr-stats-bars li:last-child,.amr-stats-agebars li:last-child{border-bottom:0}
+.amr-stats-bars b,.amr-stats-agebars b{color:var(--brand,#1F4E8C);white-space:nowrap}
+.amr-stats-bar-lbl{flex:0 0 110px;font-size:.9rem}
+.amr-stats-bar-track{flex:1;height:10px;background:var(--surface-2,#F5F8FB);border:1px solid var(--line,#DBE2EA);border-radius:6px;overflow:hidden}
+.amr-stats-bar-fill{display:block;height:100%;background:linear-gradient(90deg,var(--brand,#1F4E8C),var(--gold-500,#E9B949))}
+.amr-stats-daysline{font-size:.92rem;color:var(--muted,#5B6B7C);margin:0 0 10px}
+.amr-stats-sub{font-size:.82rem;color:var(--muted,#5B6B7C);font-weight:400}
 </style>
 </head>
 <body>
+<!-- Compact cross-links header row. On the CURRENT site's link, add aria-current="page". -->
+<nav class="amui-xnav" aria-label="مواقع عمرو مهدي">
+  <div class="amui-xnav-row">
+    <a class="amui-xnav-brand" href="https://amrmahdey3-dotcom.github.io/apps/">عمرو مهدي <span>• تطبيقات</span></a>
+    <span class="amui-xnav-sep" aria-hidden="true">|</span>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/ccna-learn/" aria-current="page">تعلم CCNA</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/cv-builder-site/">باني السيرة الذاتية</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/job-search/">البحث عن شغل</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/hr-personnel/">شؤون الموظفين</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/free-tools/">أدوات مجانية</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/personal-portfolio/">الملف الشخصي</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/apps-store/">متجر التطبيقات</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/English-Learn/">تعلم الإنجليزية</a>
+  </div>
+</nav>
 <header>
   <div class="wrap topbar">
     <a class="brand" href="#top">شبكات مع عمرو <span>CCNA</span></a>
@@ -111,8 +281,8 @@ ul{padding-inline-start:20px}
       <a class="btn" href="https://amrmahdey3-dotcom.github.io/apps/" style="color:#fff;background:transparent;border-color:#fff">كل التطبيقات</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>2,070</b><span>سؤال CCNA موثّق في بنك الأسئلة</span></div>
-      <div class="stat"><b>12</b><span>موضوعاً — من Subnetting لحد Automation</span></div>
+      <div class="stat"><b>2,198</b><span>سؤال CCNA موثّق في بنك الأسئلة</span></div>
+      <div class="stat"><b>14</b><span>موضوعاً — من Subnetting لحد Automation</span></div>
       <div class="stat"><b>60 سؤالاً</b><span>في محاكي الامتحان الكامل</span></div>
       <div class="stat"><b>$300</b><span>رسوم امتحان CCNA 200-301</span></div>
     </div>
@@ -126,12 +296,12 @@ ul{padding-inline-start:20px}
     <div class="grid cols-2">
       <div class="card step"><div class="num">1</div><h3>أساسيات الشبكات و OSI</h3><p>يعني إيه شبكة؟ طبقات OSI السبع، TCP/IP، والفرق بين Switch و Router. <span class="tag">164 سؤالاً في بنك الأسئلة</span></p></div>
       <div class="card step"><div class="num">2</div><h3>عناوين IP و Subnetting</h3><p>أهم مرحلة في CCNA كلها. افهم القاعدة: عدد الأجهزة = 2^(32 − الـ mask) − 2. مثال: ‎192.168.1.10/26‎ = <b>62 جهازاً</b>. <span class="tag">320 سؤالاً</span></p></div>
-      <div class="card step"><div class="num">3</div><h3>VLANs و Switching</h3><p>الـ VLAN الافتراضية رقم 1، الـ Trunk، و Spanning Tree. جرّبها في معمل VLAN. <span class="tag">128 سؤالاً</span></p></div>
-      <div class="card step"><div class="num">4</div><h3>Routing و OSPF</h3><p>الـ Static Routing، وبعدها OSPF — بروتوكول التوجيه الأهم في الامتحان. <span class="tag">OSPF: 171 سؤالاً · Routing: 176</span></p></div>
-      <div class="card step"><div class="num">5</div><h3>ACLs و NAT والأمن</h3><p>قوائم التحكم في الوصول، ترجمة العناوين NAT، وأساسيات أمن الشبكة. <span class="tag">ACLs: 190 · NAT: 174 · Security: 128</span></p></div>
-      <div class="card step"><div class="num">6</div><h3>IPv6 و Automation والخدمات</h3><p>عناوين IPv6 بطول 128 بت، وخدمات IP، وأتمتة الشبكات — مواضيع v2.0 الجديدة. <span class="tag">IPv6: 270 · Automation: 129 · IP Services: 115</span></p></div>
+      <div class="card step"><div class="num">3</div><h3>VLANs و Switching</h3><p>الـ VLAN الافتراضية رقم 1، الـ Trunk، و Spanning Tree. جرّبها في معمل VLAN. <span class="tag">136 سؤالاً</span></p></div>
+      <div class="card step"><div class="num">4</div><h3>Routing و OSPF</h3><p>الـ Static Routing، وبعدها OSPF — بروتوكول التوجيه الأهم في الامتحان. <span class="tag">OSPF: 181 سؤالاً · Routing: 184</span></p></div>
+      <div class="card step"><div class="num">5</div><h3>ACLs و NAT والأمن</h3><p>قوائم التحكم في الوصول، ترجمة العناوين NAT، وأساسيات أمن الشبكة. <span class="tag">ACLs: 190 · NAT: 180 · Security: 144</span></p></div>
+      <div class="card step"><div class="num">6</div><h3>IPv6 و Automation والخدمات</h3><p>عناوين IPv6 بطول 128 بت، وخدمات IP، وأتمتة الشبكات — والأتمتة موجودة في v1.1 أيضاً، فهي ليست جديدة في v2.0؛ الجديد في v2.0 هو مجال الذكاء الاصطناعي في عمليات الشبكات، وOSPFv3، وVRRP، وتشخيص سجلات DNS، وSFTP/SCP، وشبكات IPsec VPN، وأمن الطبقة الثانية. <span class="tag">IPv6: 270 · Automation: 137 · IP Services: 137</span></p></div>
     </div>
-    <div class="note">💡 أرقام الأسئلة من بنك أسئلة CCNA في NetTools بعد توسعة الجولة 30: من 200 إلى <b>2,070 سؤالاً موثقاً</b> في 12 موضوعاً، وكل سؤال بأربعة خيارات وشرح بالعربي والإيطالي.</div>
+    <div class="note">💡 أرقام الأسئلة من بنك أسئلة CCNA في NetTools بعد توسعة الجولة 30: من 200 إلى <b>2,198 سؤالاً موثقاً</b> في 14 موضوعاً، وكل سؤال بأربعة خيارات وشرح بالعربي والإيطالي.</div>
   </div>
 </section>
 
@@ -154,16 +324,34 @@ ul{padding-inline-start:20px}
 
 <section id="quiz">
   <div class="wrap">
-    <h2>✏️ تدرّب الآن — 8 أسئلة سريعة</h2>
-    <p class="lead">أسئلة من أساسيات CCNA، كل إجابة معها الشرح. جاوب، وبعدها شوف نتيجتك. للبنك الكامل (2,070 سؤالاً) ادخل NetTools.</p>
+    <h2>✏️ تدرّب الآن — بنك الأسئلة الكامل</h2>
+    <p class="lead">كل أسئلة البنك هنا على الموقع نفسه — <span id="bankCounts">جارٍ تحميل بنك الأسئلة…</span></p>
     <div class="card">
-      <div class="progress"><i id="quizBar"></i></div>
-      <div id="quizBox"></div>
-      <div id="quizScore" style="margin-top:14px;font-weight:700"></div>
-      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn primary" type="button" onclick="startQuiz()">ابدأ / أعد الاختبار</button>
+      <div id="bankStatus"></div>
+      <div class="quiz-controls">
+        <div><label for="quizMode">وضع الامتحان</label>
+          <select id="quizMode">
+            <option value="v2">v2.0 (من 3 فبراير 2027) — 2,146 سؤالاً</option>
+            <option value="all">كل الأسئلة — 2,198 سؤالاً</option>
+          </select></div>
+        <div><label for="dailySize">حجم المجموعة اليومية</label>
+          <select id="dailySize">
+            <option value="20">20 سؤالاً</option>
+            <option value="25" selected>25 سؤالاً</option>
+            <option value="30">30 سؤالاً</option>
+            <option value="50">50 سؤالاً</option>
+          </select></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        <button class="btn primary" type="button" onclick="startDaily()">ابدأ مجموعة اليوم</button>
+        <button class="btn" type="button" onclick="startRandom()">تدريب عشوائي</button>
         <a class="btn" href="https://amrmahdey3-dotcom.github.io/apps/nettools.html">بنك الأسئلة الكامل في NetTools ←</a>
       </div>
+      <p id="progLine" style="font-size:.95rem;color:var(--muted);margin-bottom:10px"></p>
+      <div class="progress"><i id="quizBar"></i></div>
+      <div id="quizBox"><p>اختر حجم المجموعة اليومية (20 / 25 / 30 / 50 — الافتراضي 25)، ثم اضغط «ابدأ مجموعة اليوم» أو «تدريب عشوائي». أسئلة اليوم ثابتة لنفس اليوم، فتقدر تكملها في أي وقت.</p></div>
+      <div id="quizScore" style="margin-top:14px;font-weight:700"></div>
+      <div id="quizReview"></div>
     </div>
   </div>
 </section>
@@ -181,6 +369,7 @@ ul{padding-inline-start:20px}
           <li>تقرير بعد الامتحان بدرجتك في كل مجال + مراجعة كاملة للإجابات</li>
           <li>محاكي امتحان شفوي: 36 سؤال شرح، وتحدٍّ أسبوعي بمجموعة أسئلة يومية (25 افتراضياً)</li>
         </ul>
+        <p style="margin-top:10px;font-size:.95rem">⚠️ تنبيه: «60 سؤالاً / 90 دقيقة / النجاح من 48» هي قواعد محاكي التدريب هنا فقط، وليست قواعد Cisco. الامتحان الحقيقي مدته 120 دقيقة، وCisco لا تنشر عدد أسئلة ولا درجة نجاح — التقييم «ناجح / راسب» فقط، والنتيجة تظهر أونلاين خلال 48 ساعة.</p>
         <p style="margin-top:12px"><a class="btn primary" href="https://amrmahdey3-dotcom.github.io/apps/nettools.html">افتح محاكي الامتحان ←</a></p>
       </div>
       <div class="card">
@@ -194,6 +383,38 @@ ul{padding-inline-start:20px}
         </table>
         <p style="margin-top:10px;font-size:.92rem;color:var(--muted)">المصدر: صفحة Cisco الرسمية + تقارير بحث موثقة (29 نوفمبر 2026). الأسعار تتغير — تحقق عند الحجز.</p>
       </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>📋 مجالات امتحان v2.0 الخمسة — من 3 فبراير 2027</h3>
+      <p>الامتحان الجديد له 5 مجالات بدل 6، و29 موضوعاً. وزّع وقت مذاكرتك حسب المجالات:</p>
+      <table>
+        <tr><th>المجال</th><th>أهم ما فيه</th></tr>
+        <tr><td>1. البنية التحتية للشبكة والاتصال</td><td>تشخيص أعطال الكابلات والواجهات، IPv4 وIPv6، الواي فاي، DHCPv4</td></tr>
+        <tr><td>2. التبديل والوصول للشبكة</td><td>VLANs وTrunk وLACP وSVI، أوامر show وping وtraceroute، Rapid PVST+</td></tr>
+        <tr><td>3. التوجيه IP</td><td>قراءة جدول التوجيه، التوجيه الثابت، OSPFv2 وOSPFv3، ‏HSRP وVRRP</td></tr>
+        <tr><td>4. خدمات الشبكة والأمن</td><td>AAA وNAT/PAT وDNS وIPsec VPN وACLs وأمن الطبقة الثانية</td></tr>
+        <tr><td>5. الذكاء الاصطناعي، وعمليات الشبكة وإدارتها</td><td>الذكاء الاصطناعي الوكيل، اختيار Prompt، ‏SNMP وAnsible وsyslog</td></tr>
+      </table>
+      <p style="margin-top:10px;font-size:.92rem;color:var(--muted)">المصدر: صفحة مواضيع CCNA v2.0 الرسمية على Cisco Learning Network (أُعيد فحصها 30 نوفمبر 2026 — الصفحة تسرد المجالات والمواضيع ولا تعرض نسب أوزان، فتحقق من ملف المواضيع الرسمي قبل الحجز، لأن Cisco قد تغيّر المواضيع في أي وقت).</p>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>🔄 ماذا يتغير في v2.0؟ (من 3 فبراير 2027)</h3>
+      <p><b>جديد أو موسّع:</b> مجال كامل للذكاء الاصطناعي في عمليات الشبكات واختيار Prompt مناسب؛ OSPFv3 للـ IPv6 بجانب OSPFv2؛ بروتوكول VRRP بجانب HSRP؛ تشخيص سجلات DNS ‏(A, AAAA, CNAME, MX, NS, PTR)؛ نقل الملفات الآمن SFTP/SCP؛ شبكات IPsec VPN؛ وأمن الطبقة الثانية (DHCP snooping, Storm control, RA guard, Port security).</p>
+      <p><b>لم يعد مذكوراً في قائمة مواضيع v2.0:</b> جودة الخدمة QoS، وبروتوكول الوقت NTP، وواجهات REST APIs، وصيغة JSON، وبنية SDN. (Cisco نفسها تقول إن المواضيع دليل عام وقد تظهر مواضيع مرتبطة أخرى في الامتحان — فلا تعتبر الحذف وعداً نهائياً. وهذه القائمة من ملخصات مستقلة لملف v2.0 الرسمي، لا من نص صفحة Cisco المقروء مباشرة.)</p>
+      <p><b>نصيحتي لك:</b> إذا كنت ستمتحن قبل 3 فبراير 2027، ذاكر على v1.1 (المسار الست مراحل فوق). وإذا كان موعدك بعد ذلك، ركّز على المجالات الخمسة الجديدة — وخاصة المجالين الأول والثاني.</p>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>🪪 يوم الامتحان — جهّز نفسك</h3>
+      <p><b>في مركز Pearson VUE أو أونلاين (OnVUE)، القواعد من Cisco وPearson VUE:</b></p>
+      <ul class="checklist">
+        <li>بطاقة هوية حكومية سارية غير منتهية، والاسم عليها مطابق تماماً للاسم في حجزك — أي اختلاف في الاسم قد يلغي امتحانك وتخسر الرسوم.</li>
+        <li>أونلاين: غرفة مغلقة بباب مغلق، وحدك تماماً في الغرفة، ومكتب نظيف بلا كتب أو أوراق أو أقلام في متناول يدك، والشاشات الإضافية مفصولة ومطفأة.</li>
+        <li>ابدأ تسجيل الدخول قبل موعدك بـ 30 دقيقة — انتظار المراقب قد يصل إلى 30 دقيقة، فلا تغادر الجلسة.</li>
+        <li>جرّب اختبار النظام (System Test) قبلها على نفس الجهاز والشبكة اللذين ستستخدمهما يوم الامتحان، وأغلق كل التطبيقات غير الضرورية.</li>
+        <li>لو رسبت، تنتظر 5 أيام تقويمية قبل إعادة الامتحان. ولو نجحت، شهادتك صالحة 3 سنوات، ولتجديدها تجتاز الامتحان الحالي أو امتحاناً أعلى، أو تجمع 30 ساعة تعليم مستمر.</li>
+        <li>خيار أمان: Exam Safeguard Plus بـ 450 دولاراً يعطيك محاولة ثانية إذا لم تنجح في الأولى خلال 90 يوماً. وقسيمة الامتحان (Voucher) بـ 300 دولار صالحة 365 يوماً من الشراء.</li>
+      </ul>
+      <p style="margin-top:10px;font-size:.92rem;color:var(--muted)">المصدر: صفحة Cisco الرسمية للشهادة + أسئلة Cisco الشائعة للاختبار أونلاين. الأسعار تتغير — تحقق عند الحجز.</p>
     </div>
   </div>
 </section>
@@ -210,7 +431,7 @@ ul{padding-inline-start:20px}
         <div class="week"><b>الأسبوع 4</b><span>Routing و OSPF — افهم التكلفة والـ Areas، وحل أسئلة OSPF.</span></div>
         <div class="week"><b>الأسبوع 5</b><span>ACLs و NAT وأمن الشبكات — اكتب قواعد بنفسك وجرّبها.</span></div>
         <div class="week"><b>الأسبوع 6</b><span>IPv6 وخدمات IP — راجع الفرق بين IPv4 و IPv6.</span></div>
-        <div class="week"><b>الأسبوع 7</b><span>Automation وأساسيات البرمجة للشبكات — مواضيع v2.0 الجديدة.</span></div>
+        <div class="week"><b>الأسبوع 7</b><span>Automation وأساسيات البرمجة للشبكات — وفي v2.0 أضف: أساسيات الذكاء الاصطناعي الوكيل في عمليات الشبكات وكيفية اختيار Prompt مناسب، وSNMP وAnsible وsyslog. راجع صفحة مواضيع v2.0 الرسمية قبل أن تبدأ هذا الأسبوع.</span></div>
         <div class="week"><b>الأسبوع 8</b><span>مراجعة شاملة + محاكي الامتحان الكامل (60 سؤالاً / 90 دقيقة) — لو جبت 48 أو أكثر، انت جاهز تحجز.</span></div>
       </div>
       <div class="note">💡 نصيحة مجرّبة: الحل هو اللي بيثبّت المعلومة، مش القراءة بس. بعد كل درس، حل 10 أسئلة على نفس الموضوع قبل ما تنتقل للي بعده.</div>
@@ -224,6 +445,7 @@ ul{padding-inline-start:20px}
     <p class="lead">أرقام موثقة من بحث سوق العمل (نوفمبر 2026) — سلم مرتبات، الحد الأدنى أولاً، ومن غير أي رقم مخترع.</p>
     <div class="grid cols-2">
       <div class="card">
+        <div id="salaryLadder">
         <h3>سلّم المرتبات في مصر (دعم فني — بداية)</h3>
         <ul class="checklist">
           <li>يبدأ من <b>5,000 أو 7,000 أو 8,500 جنيه</b> حسب الشركة</li>
@@ -232,6 +454,8 @@ ul{padding-inline-start:20px}
           <li>مسار منفصل: الـ BPO بالإنجليزي (B2/C1) — <b>19,000–19,500 جنيه صافي</b> شامل الحوافز</li>
           <li>⚠️ <b>الشهادات لا تضيف علاوة أجر موثقة</b> — الحاسبة لا تضيف شيئاً للشهادات؛ اللي بيزود المرتب هو الخبرة العملية والإنجليزي.</li>
         </ul>
+        </div>
+        <p id="salaryNote" style="font-size:.92rem;color:var(--muted)"></p>
       </div>
       <div class="card">
         <h3>تكلفة الشهادات (قائمة أمريكية، 2026)</h3>
@@ -244,7 +468,18 @@ ul{padding-inline-start:20px}
         <p style="margin-top:10px;font-size:.95rem">⚠️ 548 دولاراً لـ A+ وحدها تعادل عدة أشهر من مرتب بداية مصري — لا تدفع قبل أن تتأكد أن الإعلانات المستهدفة تطلبها فعلاً. وإن كان هدفك الشبكات حصراً، فكّر في تخطّي A+ إلى CCNA (امتحان واحد).</p>
       </div>
     </div>
-    <div class="note">📚 موارد مجانية موثقة من البحث: Cisco NetAcad (ساعات تعلم مجانية)، وProfessor Messer، وExamCompass، وشهادة Google IT Support. استخدمها مع بنك الأسئلة هنا، وكلها مجانية.</div>
+    <div class="card" style="margin-top:14px">
+      <h3>📚 مصادر رسمية مجانية فقط — لا تدفع قبل أن تجرّب المجاني</h3>
+      <ul class="checklist">
+        <li><b>صفحة مواضيع الامتحان الرسمية (PDF):</b> هذه خريطة مذاكرتك الأولى والأخيرة — كل سؤال في الامتحان يرجع إليها.</li>
+        <li><b>Cisco Networking Academy:</b> دورات مجانية ذاتية — Networking Basics ‏(22 ساعة)، Introduction to Cybersecurity ‏(6 ساعات)، Python Essentials 1 ‏(30 ساعة)، وGetting Started with Cisco Packet Tracer ‏(ساعتان)، ومسار CCNA الكامل من 3 دورات.</li>
+        <li><b>Packet Tracer:</b> محاكي شبكات مجاني من Cisco — نزّله بحساب NetAcad مجاني، ودرّب عليه كل أوامر الامتحان.</li>
+        <li><b>Cisco Learning Network:</b> مجتمع Cisco الرسمي — اسأل، واقرأ تجارب من اجتازوا الامتحان.</li>
+        <li><b>Cisco U.:</b> مسار CCNA التعليمي بخطط دراسة وتقييمات ومعامل عملية — وفيه طبقة مجانية.</li>
+        <li><b>الكتاب الرسمي (مدفوع):</b> CCNA 200-301 Official Cert Guide للمؤلف Wendell Odom ‏(Cisco Press) — تحقق من سعره في المتجر قبل الشراء.</li>
+      </ul>
+      <p style="margin-top:10px">نصيحة Cisco نفسها: ركّز على مواضيع الامتحان الرسمية وأوزانها، ودرّب عملياً على أجهزة حقيقية أو محاكاة — لا تنجح في CCNA بالقراءة وحدها.</p>
+    </div>
   </div>
 </section>
 
@@ -252,7 +487,7 @@ ul{padding-inline-start:20px}
   <div class="wrap">
     <h2>🔗 كمّل من هنا</h2>
     <div class="grid cols-3">
-      <div class="card"><h3>NetTools</h3><p>بنك الأسئلة الكامل (2,070 سؤالاً)، محاكي الامتحان، المعامل، وحاسبات الشبكات.</p><p><a href="https://amrmahdey3-dotcom.github.io/apps/nettools.html">افتح NetTools ←</a></p></div>
+      <div class="card"><h3>NetTools</h3><p>بنك الأسئلة الكامل (2,198 سؤالاً)، محاكي الامتحان، المعامل، وحاسبات الشبكات.</p><p><a href="https://amrmahdey3-dotcom.github.io/apps/nettools.html">افتح NetTools ←</a></p></div>
       <div class="card"><h3>البوابة الرئيسية</h3><p>كل التطبيقات: NetTools و Job Hunt Hub وتطبيق HR وباني السيرة الذاتية.</p><p><a href="https://amrmahdey3-dotcom.github.io/apps/">افتح البوابة ←</a></p></div>
       <div class="card"><h3>قناة يوتيوب</h3><p>«شبكات مع عمرو» — شرح Subnetting والشبكات بالعربي، فيديو 8–10 دقائق كل أسبوع.</p><p>الفيديو الأول: «إيه هو الـ Subnetting؟ شرح من الصفر» — قريباً.</p></div>
     </div>
@@ -260,14 +495,35 @@ ul{padding-inline-start:20px}
 </section>
 </main>
 
-<footer>
+<!-- Shared footer. -->
+
+<!-- Statistics (Amr Stats — anonymous visit counter). -->
+<section class="amr-stats-section" aria-label="الإحصائيات">
   <div class="wrap">
-    <p><b>Developed by Amr Mahdey</b></p>
-    <p>تعلّم CCNA بالعربي — موقع مجاني، يعمل من المتصفح، من غير سيرفر ولا اشتراك.</p>
-    <p><a href="https://amrmahdey3-dotcom.github.io/apps/">amrmahdey3-dotcom.github.io/apps</a> · <a href="https://www.linkedin.com/in/amr-osama-mahdey-029868418">LinkedIn</a> · <a href="https://github.com/amrmahdey3-dotcom/it-support-portfolio">GitHub</a></p>
+    <div data-amr-stats="ccna"></div>
+  </div>
+</section>
+
+<footer class="amui-xfoot">
+  <div class="amui-xfoot-inner">
+    <div class="amui-xfoot-links">
+      <a href="https://amrmahdey3-dotcom.github.io/apps/">بوابة التطبيقات</a>
+      <a href="https://amrmahdey3-dotcom.github.io/ccna-learn/">تعلم CCNA</a>
+      <a href="https://amrmahdey3-dotcom.github.io/cv-builder-site/">باني السيرة الذاتية</a>
+      <a href="https://amrmahdey3-dotcom.github.io/job-search/">البحث عن شغل</a>
+      <a href="https://amrmahdey3-dotcom.github.io/hr-personnel/">شؤون الموظفين</a>
+      <a href="https://amrmahdey3-dotcom.github.io/free-tools/">أدوات مجانية</a>
+      <a href="https://amrmahdey3-dotcom.github.io/personal-portfolio/">الملف الشخصي</a>
+      <a href="https://amrmahdey3-dotcom.github.io/apps-store/">متجر التطبيقات</a>
+      <a href="https://amrmahdey3-dotcom.github.io/English-Learn/">تعلم الإنجليزية</a>
+      <a href="https://www.linkedin.com/in/amr-osama-mahdey-029868418">LinkedIn</a>
+      <a href="https://github.com/amrmahdey3-dotcom">GitHub</a>
+    </div>
+    <p class="amui-xfoot-credit"><b>Developed by Amr Mahdey</b></p>
   </div>
 </footer>
 
+<script src="data/subnet-v1.js"></script>
 <script>
 /* ---------- theme ---------- */
 const root=document.documentElement;
@@ -291,78 +547,642 @@ document.getElementById('langBtn').addEventListener('click',()=>{
   root.setAttribute('dir',lang==='ar'?'rtl':'ltr');
 });
 
-/* ---------- subnetting calculator ---------- */
-function ipToInt(parts){return ((parts[0]<<24)>>>0)+((parts[1]<<16)>>>0)+((parts[2]<<8)>>>0)+(parts[3]>>>0);}
-function intToIp(n){return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.');}
+/* ---------- subnetting calculator (subnetInfo from data/subnet-v1.js) ---------- */
 function calcSubnet(){
   const err=document.getElementById('calcErr'),out=document.getElementById('calcOut');
   err.innerHTML='';out.innerHTML='';
   const ip=document.getElementById('ipIn').value.trim();
   const cidr=parseInt(document.getElementById('cidrIn').value,10);
-  const parts=ip.split('.');
-  if(parts.length!==4||parts.some(p=>p===''||isNaN(p)||+p<0||+p>255||!/^\d+$/.test(p))){
-    err.innerHTML='<div class="error">عنوان IP غير صحيح — اكتب 4 أرقام بين 0 و 255 مفصولة بنقاط، مثال: 192.168.1.10</div>';return;
+  const r=subnetInfo(ip,cidr);
+  if(r.error){
+    err.innerHTML='<div class="error">عنوان IP غير صحيح أو CIDR خارج النطاق — اكتب 4 أرقام بين 0 و 255 مفصولة بنقاط (مثال: 192.168.1.10) و CIDR بين 0 و 32.</div>';return;
   }
-  if(isNaN(cidr)||cidr<0||cidr>32){err.innerHTML='<div class="error">الـ CIDR لازم يكون رقماً بين 0 و 32.</div>';return;}
-  const mask=cidr===0?0:((0xFFFFFFFF<<(32-cidr))>>>0);
-  const ipInt=ipToInt(parts.map(Number));
-  const net=(ipInt&mask)>>>0;
-  const bcast=(net|(~mask>>>0))>>>0;
   const total=Math.pow(2,32-cidr);
-  let usable,first,last,note='';
-  if(cidr===32){usable=1;first=intToIp(net);last=intToIp(net);note='‎/32‎ عنوان مضيف واحد فقط.';}
-  else if(cidr===31){usable=2;first=intToIp(net);last=intToIp(bcast);note='‎/31‎ حالة خاصة (RFC 3021): العنوانان قابلان للاستخدام، بلا عنوان شبكة أو بث.';}
-  else{usable=total-2;first=intToIp(net+1);last=intToIp(bcast-1);}
+  let note='';
+  if(cidr===32){note='/32 عنوان مضيف واحد فقط.';}
+  else if(cidr===31){note='/31 حالة خاصة (RFC 3021): العنوانان قابلان للاستخدام، بلا عنوان شبكة أو بث.';}
   out.innerHTML=
-    '<div class="row"><span>قناع الشبكة (Mask)</span><b>'+intToIp(mask)+'</b></div>'+
-    '<div class="row"><span>عنوان الشبكة (Network)</span><b>'+intToIp(net)+'</b></div>'+
-    '<div class="row"><span>عنوان البث (Broadcast)</span><b>'+intToIp(bcast)+'</b></div>'+
+    '<div class="row"><span>قناع الشبكة (Mask)</span><b>'+r.mask+'</b></div>'+
+    '<div class="row"><span>عنوان الشبكة (Network)</span><b>'+r.network+'</b></div>'+
+    '<div class="row"><span>عنوان البث (Broadcast)</span><b>'+r.broadcast+'</b></div>'+
+    '<div class="row"><span>عنوان Wildcard</span><b>'+r.wildcard+'</b></div>'+
     '<div class="row"><span>إجمالي العناوين</span><b>'+total.toLocaleString('en-US')+'</b></div>'+
-    '<div class="row"><span>الأجهزة القابلة للاستخدام</span><b>'+usable.toLocaleString('en-US')+'</b></div>'+
-    '<div class="row"><span>أول جهاز</span><b>'+first+'</b></div>'+
-    '<div class="row"><span>آخر جهاز</span><b>'+last+'</b></div>'+
+    '<div class="row"><span>الأجهزة القابلة للاستخدام</span><b>'+r.hosts+'</b></div>'+
+    '<div class="row"><span>أول جهاز</span><b>'+r.first+'</b></div>'+
+    '<div class="row"><span>آخر جهاز</span><b>'+r.last+'</b></div>'+
+    '<div class="row"><span>فئة العنوان (Class)</span><b>'+r.cls+'</b></div>'+
+    '<div class="row"><span>نوع العنوان</span><b>'+r.type+'</b></div>'+
     (note?'<div class="note">'+note+'</div>':'');
 }
 
-/* ---------- practice quiz — questions verified by calculation / standard facts ---------- */
-const QUIZ=[
- {q:'كم عدد الأجهزة القابلة للاستخدام في الشبكة 192.168.1.10/26؟',o:['30','62','64','126'],a:1,ex:'‎/26‎ يعني 2^6 = 64 عنواناً، ناقص عنوان الشبكة وعنوان البث = 62 جهازاً.'},
- {q:'كم عدد الأجهزة القابلة للاستخدام في شبكة ‎/24‎؟',o:['254','255','256','512'],a:0,ex:'‎/24‎ يعني 2^8 = 256 عنواناً، ناقص 2 = 254 جهازاً.'},
- {q:'ما عنوان البث (Broadcast) للشبكة 192.168.1.0/26؟',o:['192.168.1.63','192.168.1.64','192.168.1.127','192.168.1.255'],a:0,ex:'الشبكة ‎/26‎ فيها 64 عنواناً: من ‎.0‎ إلى ‎.63‎، فالبث هو آخر عنوان ‎.63‎.'},
- {q:'في أي طبقة من طبقات OSI يعمل بروتوكول HTTP؟',o:['طبقة الشبكة (3)','طبقة النقل (4)','طبقة التطبيق (7)','طبقة ربط البيانات (2)'],a:2,ex:'HTTP بروتوكول تطبيق — الطبقة 7 في نموذج OSI.'},
- {q:'ما رقم الـ VLAN الافتراضية (Default VLAN) على سويتش Cisco؟',o:['VLAN 0','VLAN 1','VLAN 10','VLAN 100'],a:1,ex:'الـ Default VLAN على سويتشات Cisco هي VLAN 1.'},
- {q:'كم عدد البتات في عنوان IPv6؟',o:['32 بت','64 بت','128 بت','256 بت'],a:2,ex:'عنوان IPv6 طوله 128 بت، مقابل 32 بت في IPv4.'},
- {q:'كم شبكة ‎/24‎ يمكن تقسيم الشبكة 10.0.0.0/8 إليها؟',o:['256','4,096','65,536','16,777,216'],a:2,ex:'من ‎/8‎ إلى ‎/24‎ الفرق 16 بت، أي 2^16 = 65,536 شبكة فرعية.'},
- {q:'ما قناع الشبكة (Subnet Mask) للـ ‎/26‎؟',o:['255.255.255.0','255.255.255.128','255.255.255.192','255.255.255.224'],a:2,ex:'‎/26‎ = 26 بت واحدات: 11111111.11111111.11111111.11000000 = 255.255.255.192.'}
-];
-let qi=0,score=0;
-function startQuiz(){qi=0;score=0;document.getElementById('quizScore').textContent='';showQ();}
+/* ---------- full question bank (data/ccna-bank-v1.json) ---------- */
+const BANK_URL='data/ccna-bank-v1.json';
+const BANK_CACHE_KEY='ccna-learn-bank-cache-v1';
+const PROG_KEY='ccna-learn-progress-v1';
+const DAILY_KEY='ccna-learn-daily-v1';
+const MODE_KEY='ccna-learn-mode-v1';
+const SIZE_KEY='ccna-learn-daily-size-v1';
+let BANK=null;
+let quizPool=[],quizSet=[],qi=0,qscore=0,quizAnswers=[],quizActive=false,quizKind='random';
+function lsGet(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function bankCounts(){if(!BANK)return{total:0,v2:0};return{total:BANK.length,v2:BANK.filter(function(q){return !q.v11}).length}}
+function currentMode(){return lsGet(MODE_KEY)||'v2'}
+function currentPool(){return currentMode()==='all'?BANK.slice():BANK.filter(function(q){return !q.v11})}
+function dailySize(){const s=lsGet(SIZE_KEY);return [20,25,30,50].indexOf(s)>=0?s:25}
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function yesterdayStr(){const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffled(arr,seed){const a=arr.slice();const r=mulberry32(seed);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
+function renderBankCounts(){
+  const el=document.getElementById('bankCounts');if(!el)return;
+  if(!BANK){el.textContent='جارٍ تحميل بنك الأسئلة…';return;}
+  const c=bankCounts();
+  el.innerHTML='البنك الكامل: <b>'+c.total.toLocaleString('en-US')+' سؤالاً</b> · في وضع v2.0: <b>'+c.v2.toLocaleString('en-US')+' سؤالاً</b> (52 سؤالاً من v1.1 مستبعدة في وضع v2.0)';
+}
+function renderProg(){
+  const p=lsGet(PROG_KEY)||{xp:0,streak:0,answered:0,correct:0,sets:0,lastDay:''};
+  const el=document.getElementById('progLine');if(!el)return;
+  el.innerHTML='⭐ نقاط الخبرة (XP): <b>'+p.xp+'</b> · 🔥 الأيام المتتالية: <b>'+p.streak+'</b> · أسئلة مجابة: <b>'+p.answered+'</b> · إجابات صحيحة: <b>'+p.correct+'</b> · مجموعات مكتملة: <b>'+p.sets+'</b>';
+}
+function saveDaily(){
+  if(quizKind!=='daily')return;
+  lsSet(DAILY_KEY,{date:todayStr(),size:dailySize(),mode:currentMode(),
+    bankIdx:quizSet.map(function(q){return BANK.indexOf(q)}),
+    answers:quizAnswers.map(function(a){return a?a.choice:null}),done:false});
+}
+function resumeDaily(){
+  const d=lsGet(DAILY_KEY);
+  if(!d||d.done||d.date!==todayStr()||!Array.isArray(d.bankIdx)||!d.bankIdx.length)return false;
+  if(d.size!==dailySize()||d.mode!==currentMode())return false;
+  quizSet=d.bankIdx.map(function(i){return BANK[i]}).filter(Boolean);
+  if(!quizSet.length)return false;
+  quizAnswers=(d.answers||[]).map(function(c){return c==null?null:{choice:c}});
+  qi=quizAnswers.findIndex(function(a){return !a});if(qi<0)qi=quizAnswers.length;
+  qscore=quizAnswers.reduce(function(s,a,idx){return s+((a&&a.choice===quizSet[idx].a)?1:0)},0);
+  quizKind='daily';quizActive=true;
+  document.getElementById('quizReview').innerHTML='';
+  document.getElementById('quizScore').textContent='';
+  if(qi>=quizSet.length){finishQuiz();}else{showQ();}
+  return true;
+}
+function initQuizUI(){
+  const sizeSel=document.getElementById('dailySize');if(sizeSel)sizeSel.value=String(dailySize());
+  const modeSel=document.getElementById('quizMode');if(modeSel)modeSel.value=currentMode();
+  renderProg();
+  if(!resumeDaily()){
+    document.getElementById('quizBox').innerHTML='<p>اختر حجم المجموعة اليومية (20 / 25 / 30 / 50 — الافتراضي 25)، ثم اضغط «ابدأ مجموعة اليوم» أو «تدريب عشوائي». أسئلة اليوم ثابتة لنفس اليوم، فتقدر تكملها في أي وقت.</p>';
+  }
+}
+function startDaily(){
+  if(!BANK)return;
+  const size=dailySize(),pool=currentPool();
+  const seed=hashStr(todayStr()+'|'+currentMode()+'|'+size);
+  const order=shuffled(pool.map(function(q,i){return i}),seed).slice(0,Math.min(size,pool.length));
+  quizSet=order.map(function(i){return pool[i]});
+  quizKind='daily';beginQuiz();
+}
+function startRandom(){
+  if(!BANK)return;
+  const size=dailySize(),pool=currentPool();
+  const order=shuffled(pool.map(function(q,i){return i}),(Math.random()*1e9)|0).slice(0,Math.min(size,pool.length));
+  quizSet=order.map(function(i){return pool[i]});
+  quizKind='random';beginQuiz();
+}
+function beginQuiz(){
+  qi=0;qscore=0;quizAnswers=[];quizActive=true;
+  document.getElementById('quizReview').innerHTML='';
+  document.getElementById('quizScore').textContent='';
+  showQ();
+}
 function showQ(){
   const box=document.getElementById('quizBox');
-  document.getElementById('quizBar').style.width=(qi/QUIZ.length*100)+'%';
-  if(qi>=QUIZ.length){
-    document.getElementById('quizBar').style.width='100%';
-    box.innerHTML='<p style="font-size:1.1rem">خلصت! 🎉</p>';
-    const s=document.getElementById('quizScore');
-    s.textContent='نتيجتك: '+score+' من '+QUIZ.length+(score===QUIZ.length?' — ممتاز، انت جاهز للبنك الكامل!':score>=6?' — كويس جداً، راجع الغلطات وكمل.':' — راجع الشرح فوق وحاول تاني.');
-    return;
-  }
-  const item=QUIZ[qi];
-  box.innerHTML='<p class="quiz-q">سؤال '+(qi+1)+' من '+QUIZ.length+': '+item.q+'</p>'+
-    item.o.map((op,i)=>'<button type="button" class="opt" onclick="answer('+i+',this)">'+op+'</button>').join('')+
+  document.getElementById('quizBar').style.width=(quizSet.length?(qi/quizSet.length*100):0)+'%';
+  if(qi>=quizSet.length){finishQuiz();return;}
+  const item=quizSet[qi];
+  box.innerHTML='<p class="quiz-q">سؤال '+(qi+1)+' من '+quizSet.length+' · <span class="tag">'+esc(item.t)+'</span></p>'+
+    '<p class="quiz-q" dir="ltr" style="text-align:left">'+esc(item.q)+'</p>'+
+    item.o.map(function(op,i){return '<button type="button" class="opt" dir="ltr" style="text-align:left" onclick="answer('+i+',this)">'+esc(op)+'</button>'}).join('')+
     '<div id="qExplain"></div>';
 }
 function answer(i,btn){
-  const item=QUIZ[qi];
+  const item=quizSet[qi];
   const btns=document.querySelectorAll('#quizBox .opt');
-  btns.forEach(b=>b.disabled=true);
-  if(i===item.a){score++;btn.classList.add('correct');}
+  btns.forEach(function(b){b.disabled=true});
+  quizAnswers[qi]={choice:i};
+  if(i===item.a){qscore++;btn.classList.add('correct');}
   else{btn.classList.add('wrong');btns[item.a].classList.add('correct');}
-  document.getElementById('qExplain').innerHTML='<div class="explain">'+(i===item.a?'✅ صحيح! ':'❌ الإجابة الصحيحة مظللة بالأخضر. ')+item.ex+'</div>'+
+  saveDaily();
+  document.getElementById('qExplain').innerHTML='<div class="explain">'+(i===item.a?'✅ صحيح! ':'❌ الإجابة الصحيحة مظللة بالأخضر. ')+esc(item.e||'')+'</div>'+
     '<div style="margin-top:12px"><button class="btn primary" type="button" onclick="qi++;showQ()">السؤال التالي ←</button></div>';
 }
-startQuiz();
+function finishQuiz(){
+  quizActive=false;
+  document.getElementById('quizBar').style.width='100%';
+  const total=quizSet.length;
+  const p=lsGet(PROG_KEY)||{xp:0,streak:0,answered:0,correct:0,sets:0,lastDay:''};
+  p.xp+=qscore*10;p.answered+=total;p.correct+=qscore;p.sets+=1;
+  const t=todayStr();
+  if(p.lastDay!==t){p.streak=(p.lastDay===yesterdayStr())?p.streak+1:1;p.lastDay=t;}
+  lsSet(PROG_KEY,p);renderProg();
+  const d=lsGet(DAILY_KEY);if(d&&d.date===t){d.done=true;lsSet(DAILY_KEY,d);}
+  document.getElementById('quizBox').innerHTML='<p style="font-size:1.1rem">خلصت! 🎉</p>';
+  const s=document.getElementById('quizScore');
+  s.textContent='نتيجتك: '+qscore+' من '+total+(qscore===total?' — ممتاز، انت جاهز للبنك الكامل!':qscore>=Math.ceil(total*0.8)?' — كويس جداً، راجع الغلطات وكمل.':' — راجع الشرح وحاول تاني.');
+  let h='<h3 style="margin:16px 0 8px">مراجعة الإجابات</h3>';
+  quizSet.forEach(function(item,idx){
+    const ans=quizAnswers[idx];
+    const ok=ans&&ans.choice===item.a;
+    h+='<div class="card review-card"><p><b>'+(idx+1)+'.</b> <span dir="ltr">'+esc(item.q)+'</span> '+(ok?'✅':'❌')+'</p>'+
+    '<p>إجابتك: <b dir="ltr">'+esc(ans?item.o[ans.choice]:'— لم تجب —')+'</b></p>'+
+    '<p>الإجابة الصحيحة: <b dir="ltr">'+esc(item.o[item.a])+'</b></p>'+
+    '<p style="font-size:.95rem">'+esc(item.e||'')+'</p></div>';
+  });
+  document.getElementById('quizReview').innerHTML=h;
+}
+async function loadBank(){
+  const cached=lsGet(BANK_CACHE_KEY);
+  if(cached&&Array.isArray(cached)&&cached.length>1000){BANK=cached;renderBankCounts();initQuizUI();}
+  try{
+    const r=await fetch(BANK_URL);
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const data=await r.json();
+    if(!Array.isArray(data)||data.length<1000)throw new Error('bad bank');
+    BANK=data;lsSet(BANK_CACHE_KEY,data);renderBankCounts();initQuizUI();
+  }catch(e){
+    if(!BANK){
+      document.getElementById('bankStatus').innerHTML='<div class="error">تعذّر تحميل بنك الأسئلة (2,198 سؤالاً) — تحقق من اتصالك وأعد تحميل الصفحة. الحاسبة وباقي أقسام الموقع تعمل بشكل طبيعي.</div>';
+      document.getElementById('quizBox').innerHTML='<p>بنك الأسئلة غير متاح حالياً.</p>';
+    }
+  }
+}
+document.getElementById('quizMode').addEventListener('change',function(e){lsSet(MODE_KEY,e.target.value);});
+document.getElementById('dailySize').addEventListener('change',function(e){lsSet(SIZE_KEY,parseInt(e.target.value,10));});
+
+/* ---------- salary ladder (data/salary-ladder-v1.json, Hub DEF_RANGES authoritative) ---------- */
+async function loadSalary(){
+  const el=document.getElementById('salaryLadder');if(!el)return;
+  try{
+    const r=await fetch('data/salary-ladder-v1.json');
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    let h='<h3>سلّم المرتبات في مصر (دعم فني — بداية)</h3><ul class="checklist">';
+    d.hubRangesVerbatim.filter(function(x){return x.id==='eg'||x.id==='egbpo'||x.id==='egfr'}).forEach(function(x){
+      h+='<li><b>'+esc(x.role)+':</b> '+esc(x.val)+' — '+esc(x.note)+'</li>';
+    });
+    h+='<li><b>8,500 جنيه</b> هو الحد الأدنى القانوني للقطاع الخاص من <b>1 يناير 2027</b></li>';
+    h+='<li>⚠️ <b>الشهادات لا تضيف علاوة أجر موثقة</b> — '+esc(d.certificates.note)+'</li></ul>';
+    h+='<h3 style="margin-top:16px">الخليج — دعم فني (أرقام استرشادية)</h3><table><tr><th>الدولة</th><th>المرتب الشهري</th><th>ملاحظة</th></tr>';
+    d.gulf.forEach(function(g){
+      h+='<tr><td>'+esc(g.region)+'</td><td><span class="nw" dir="ltr">'+g.range.min.toLocaleString('en-US')+' – '+g.range.max.toLocaleString('en-US')+'</span> '+esc(g.currency)+'</td><td>'+esc(g.note)+(g.confidence==='LOW'?' (ثقة منخفضة — استرشادي فقط)':'')+'</td></tr>';
+    });
+    h+='</table><p style="margin-top:10px;font-size:.92rem;color:var(--muted)">المصدر: محاكي المسار المهني في Job Hunt Hub (DEF_RANGES — المصدر المعتمد)؛ أرقام الخليج استرشادية وتتغير حسب الإعلان والخبرة — تحقق من الإعلان نفسه قبل التقديم.</p>';
+    el.innerHTML=h;
+  }catch(e){
+    const n=document.getElementById('salaryNote');
+    if(n)n.textContent='تعذّر تحميل ملف سلم المرتبات — الأرقام المعروضة أعلاه هي النسخة الاحتياطية من نفس المصدر.';
+  }
+}
+loadBank();
+loadSalary();
 calcSubnet();
+</script>
+<script>
+/* Firebase config — Amr Mahdey Apps (stats only; loaded on demand by the Amr Stats snippet). */
+var FB_CONFIG = {apiKey: '<redacted>', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: 'G-TYVZG08KG7'};
+</script>
+<script>
+/* ============ Amr Mahdey Stats — anonymous visit counter + dashboard ============
+   CANONICAL SNIPPET v2 — inline this whole block into every app and site file.
+   Worker replaces ccna and ar only ('en' for apps, 'ar' for sites).
+   App IDs: nettools | hub | hr | cvbuilder | english | portal |
+            ccna | cvsite | jobsearch | hrpersonnel | freetools | portfolio |
+            appsstore | englishsite
+   LAYOUT (v2): matches the preview mockup "معاينة لوحة الإحصائيات"
+   (artifact m-yn-lwh-l-hsy-yt) — navy/gold, Arabic RTL: 4 cards
+   (total visits / today's visits / unique visitors / regions count),
+   bar chart (last 7 days), regions list with relative bars, regions-in-Egypt
+   block, per-app breakdown, age-brackets section in its natural empty state
+   with explanation. Mockup numbers were illustrative only; this dashboard
+   shows REAL data from the counter below — never invented numbers.
+   HONEST DEFINITIONS (do not change):
+   - Total / today's visits: cloud totals when readable, else local loads.
+   - Unique visitors: UNIQUE DEVICES TODAY from the cloud day document
+     (the counter dedupes one device once per day per app). Local-only the
+     card shows "–" + the uniqueNeedCloud note — a local count cannot know
+     other devices. Never show local loads as "unique visitors".
+   - Regions count: number of distinct timezones seen (approximate regions).
+     Region is an APPROXIMATION from device timezone + language — labelled
+     as such, never an exact country.
+   - Regions-in-Egypt: only the Cairo-timezone count can be shown; a
+     governorate breakdown is NOT available from timezone data (note says so).
+   - Age: NEVER collected, NEVER invented. The age section shows the 5
+     brackets with empty bars + the explanation note until Firebase Analytics
+     reports brackets (only once traffic is high enough).
+   RULES (do not break):
+   - ZERO network at page load. No fetch, no script injection, no console
+     output of any kind at load. Counting is local-only at load.
+   - Cloud (Firestore) + Firebase Analytics load ONLY on first user
+     interaction (pointerdown / keydown / scroll, once per load) or when the
+     Stats panel / Account panel opens. On a blocked network that attempt
+     costs 1 console error (Chromium logs any failed fetch — round-32
+     precedent, same as the Account panel); in production (online visitors)
+     it costs nothing. Never attempt twice in one load.
+   - Anonymous only: no IP, no identifiers, no personal data.
+   - All failures silent (try/catch everywhere, no console.* calls).
+   - localStorage key: amr-stats-v1 (shared per origin across all apps/sites).
+   - Firestore (only when reachable AND the stats rules are applied in the
+     console): stats-v1/{appId} {totalVisits, regions, updatedAt} and
+     stats-v1/{appId}/days/{YYYY-MM-DD} {visits, regions}. Cloud counts one
+     device once per day per app (local dedupe flag). If the rules are not
+     applied yet, writes are denied silently and the dashboard stays local.
+   - Firebase Analytics: only if FB_CONFIG.measurementId is set (Amr enables
+     Analytics in the console and gives the ID). Otherwise the dashboard
+     shows the analyticsOff note. No measurementId => no analytics fetch.
+   ========================================================================== */
+(function () {
+  var APP_ID = 'ccna';
+  var DEFAULT_LANG = 'ar';
+  var LS_KEY = 'amr-stats-v1';
+  var SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  var cloudAttempted = false, cloudReady = false, analyticsDone = false;
+  var memFallback = null;
+  var cloudCache = null, cloudWeekCache = null;
+
+  var STRINGS = {
+    ar: { statsTitle: 'الإحصائيات', totalVisits: 'إجمالي الزيارات', todayVisits: 'زيارات اليوم', uniqueVisitors: 'زوار مميزون', regionsCount: 'عدد المناطق', daysVisited: 'أيام الزيارة', region: 'المنطقة (تقريبية)', thisDevice: 'هذا الجهاز', allDevices: 'كل الأجهزة', last7Days: 'زيارات آخر 7 أيام', ageTitle: 'الفئات العمرية', egyptRegions: 'مناطق في مصر', cairoLabel: 'القاهرة (توقيت)', egyptNote: 'التفصيل حسب المحافظة غير متاح — توقيت الجهاز وحده لا يحدد المحافظة.', uniqueNeedCloud: 'تظهر مع بيانات السحابة.', cloudUnavailable: 'بيانات السحابة غير متاحة حالياً — تُعرض بيانات هذا الجهاز فقط.', analyticsOff: 'تحليلات Firebase غير مفعّلة بعد — فعّل Analytics من الكونسول وأضف measurementId.', ageNote: 'الفئات العمرية (18-24، 25-34...) تأتي من Firebase Analytics فقط عندما يكون عدد الزوار كبيراً بما يكفي، وستكون فارغة في البداية. لا نعرف سن أي زائر.', refresh: 'تحديث من السحابة', noVisitsYet: 'لا توجد زيارات مسجلة بعد على هذا الجهاز.', visits: 'زيارة', cloudNote: 'العدّاد السحابي يعدّ جهازاً واحداً مرة واحدة في اليوم لكل تطبيق.' },
+    en: { statsTitle: 'Statistics', totalVisits: 'Total visits', todayVisits: "Today's visits", uniqueVisitors: 'Unique visitors', regionsCount: 'Regions', daysVisited: 'Days visited', region: 'Region (approximate)', thisDevice: 'This device', allDevices: 'All devices', last7Days: 'Visits — last 7 days', ageTitle: 'Age brackets', egyptRegions: 'Regions in Egypt', cairoLabel: 'Cairo (timezone)', egyptNote: 'Breakdown by governorate is not available — device timezone alone does not identify the governorate.', uniqueNeedCloud: 'Shown with cloud data.', cloudUnavailable: 'Cloud data unavailable right now — showing this device only.', analyticsOff: 'Firebase Analytics is not enabled yet — enable Analytics in the console and add the measurementId.', ageNote: 'Age brackets (18-24, 25-34...) come from Firebase Analytics only once traffic is high enough, and will be empty at first. We never know any visitor\'s age.', refresh: 'Refresh from cloud', noVisitsYet: 'No visits recorded on this device yet.', visits: 'visits', cloudNote: 'The cloud counter counts one device once per day per app.' },
+    fr: { statsTitle: 'Statistiques', totalVisits: 'Visites totales', todayVisits: 'Visites du jour', uniqueVisitors: 'Visiteurs uniques', regionsCount: 'Régions', daysVisited: 'Jours visités', region: 'Région (approximative)', thisDevice: 'Cet appareil', allDevices: 'Tous les appareils', last7Days: 'Visites — 7 derniers jours', ageTitle: 'Tranches d\'âge', egyptRegions: 'Régions en Égypte', cairoLabel: 'Le Caire (fuseau horaire)', egyptNote: 'Le détail par gouvernorat n\'est pas disponible — le fuseau horaire seul ne l\'identifie pas.', uniqueNeedCloud: 'Affiché avec les données cloud.', cloudUnavailable: 'Données cloud indisponibles — cet appareil uniquement.', analyticsOff: 'Firebase Analytics n\'est pas encore activé — activez Analytics dans la console et ajoutez le measurementId.', ageNote: 'Les tranches d\'âge (18-24, 25-34...) proviennent de Firebase Analytics uniquement lorsque le trafic est suffisant, et seront vides au début. Nous ne connaissons l\'âge d\'aucun visiteur.', refresh: 'Actualiser depuis le cloud', noVisitsYet: 'Aucune visite enregistrée sur cet appareil.', visits: 'visites', cloudNote: 'Le compteur cloud compte un appareil une fois par jour par application.' },
+    it: { statsTitle: 'Statistiche', totalVisits: 'Visite totali', todayVisits: 'Visite di oggi', uniqueVisitors: 'Visitatori unici', regionsCount: 'Regioni', daysVisited: 'Giorni visitati', region: 'Regione (approssimativa)', thisDevice: 'Questo dispositivo', allDevices: 'Tutti i dispositivi', last7Days: 'Visite — ultimi 7 giorni', ageTitle: 'Fasce d\'età', egyptRegions: 'Regioni in Egitto', cairoLabel: 'Il Cairo (fuso orario)', egyptNote: 'Il dettaglio per governatorato non è disponibile — il fuso orario da solo non lo identifica.', uniqueNeedCloud: 'Mostrato con i dati cloud.', cloudUnavailable: 'Dati cloud non disponibili — solo questo dispositivo.', analyticsOff: 'Firebase Analytics non è ancora attivo — attivalo dalla console e aggiungi il measurementId.', ageNote: 'Le fasce d\'età (18-24, 25-34...) provengono da Firebase Analytics solo quando il traffico è sufficiente, e all\'inizio saranno vuote. Non conosciamo l\'età di nessun visitatore.', refresh: 'Aggiorna dal cloud', noVisitsYet: 'Nessuna visita registrata su questo dispositivo.', visits: 'visite', cloudNote: 'Il contatore cloud conta un dispositivo una volta al giorno per app.' },
+    es: { statsTitle: 'Estadísticas', totalVisits: 'Visitas totales', todayVisits: 'Visitas de hoy', uniqueVisitors: 'Visitantes únicos', regionsCount: 'Regiones', daysVisited: 'Días visitados', region: 'Región (aproximada)', thisDevice: 'Este dispositivo', allDevices: 'Todos los dispositivos', last7Days: 'Visitas — últimos 7 días', ageTitle: 'Grupos de edad', egyptRegions: 'Regiones en Egipto', cairoLabel: 'El Cairo (zona horaria)', egyptNote: 'El desglose por gobernación no está disponible — la zona horaria por sí sola no la identifica.', uniqueNeedCloud: 'Se muestra con los datos en la nube.', cloudUnavailable: 'Datos en la nube no disponibles — solo este dispositivo.', analyticsOff: 'Firebase Analytics aún no está activado — actívalo en la consola y añade el measurementId.', ageNote: 'Los grupos de edad (18-24, 25-34...) provienen de Firebase Analytics solo cuando el tráfico es suficiente, y estarán vacíos al principio. Nunca conocemos la edad de ningún visitante.', refresh: 'Actualizar desde la nube', noVisitsYet: 'Aún no hay visitas registradas en este dispositivo.', visits: 'visitas', cloudNote: 'El contador en la nube cuenta un dispositivo una vez al día por aplicación.' },
+    de: { statsTitle: 'Statistiken', totalVisits: 'Besuche gesamt', todayVisits: 'Besuche heute', uniqueVisitors: 'Einzelbesucher', regionsCount: 'Regionen', daysVisited: 'Besuchte Tage', region: 'Region (ungefähr)', thisDevice: 'Dieses Gerät', allDevices: 'Alle Geräte', last7Days: 'Besuche — letzte 7 Tage', ageTitle: 'Altersgruppen', egyptRegions: 'Regionen in Ägypten', cairoLabel: 'Kairo (Zeitzone)', egyptNote: 'Aufschlüsselung nach Gouvernorat nicht verfügbar — die Zeitzone allein identifiziert es nicht.', uniqueNeedCloud: 'Wird mit Cloud-Daten angezeigt.', cloudUnavailable: 'Cloud-Daten derzeit nicht verfügbar — nur dieses Gerät.', analyticsOff: 'Firebase Analytics ist noch nicht aktiviert — aktiviere Analytics in der Konsole und füge die measurementId hinzu.', ageNote: 'Altersgruppen (18-24, 25-34...) stammen nur aus Firebase Analytics, sobald der Traffic hoch genug ist, und sind anfangs leer. Wir kennen das Alter keines Besuchers.', refresh: 'Aus der Cloud aktualisieren', noVisitsYet: 'Noch keine Besuche auf diesem Gerät.', visits: 'Besuche', cloudNote: 'Der Cloud-Zähler zählt ein Gerät einmal pro Tag pro App.' },
+    tr: { statsTitle: 'İstatistikler', totalVisits: 'Toplam ziyaret', todayVisits: 'Bugünkü ziyaretler', uniqueVisitors: 'Benzersiz ziyaretçi', regionsCount: 'Bölgeler', daysVisited: 'Ziyaret edilen günler', region: 'Bölge (yaklaşık)', thisDevice: 'Bu cihaz', allDevices: 'Tüm cihazlar', last7Days: 'Ziyaretler — son 7 gün', ageTitle: 'Yaş aralıkları', egyptRegions: 'Mısır\'daki bölgeler', cairoLabel: 'Kahire (saat dilimi)', egyptNote: 'İllere göre ayrım mevcut değil — cihaz saat dilimi tek başına ili belirlemez.', uniqueNeedCloud: 'Bulut verileriyle gösterilir.', cloudUnavailable: 'Bulut verileri şu anda yok — yalnızca bu cihaz.', analyticsOff: 'Firebase Analytics henüz etkin değil — konsoldan Analytics\'i etkinleştirip measurementId ekleyin.', ageNote: 'Yaş aralıkları (18-24, 25-34...) yalnızca trafik yeterli olduğunda Firebase Analytics\'ten gelir ve başlangıçta boş olur. Hiçbir ziyaretçinin yaşını bilmiyoruz.', refresh: 'Buluttan yenile', noVisitsYet: 'Bu cihazda henüz ziyaret kaydedilmedi.', visits: 'ziyaret', cloudNote: 'Bulut sayacı, uygulama başına günde bir kez bir cihaz sayar.' }
+  };
+  var AGE_BRACKETS = ['18-24', '25-34', '35-44', '45-54', '55+'];
+  var APP_NAMES = { nettools: 'NetTools', hub: 'Job Hunt Hub', hr: 'HR', cvbuilder: 'CV Builder', english: 'English', portal: 'Portal', ccna: 'CCNA', cvsite: 'CV Builder site', jobsearch: 'Job Search', hrpersonnel: 'HR Personnel', freetools: 'Free Tools', portfolio: 'Portfolio', appsstore: 'Apps Store', englishsite: 'English Learn' };
+  var APP_IDS = ['nettools', 'hub', 'hr', 'cvbuilder', 'english', 'portal', 'ccna', 'cvsite', 'jobsearch', 'hrpersonnel', 'freetools', 'portfolio', 'appsstore', 'englishsite'];
+
+  function lang() {
+    try {
+      var l = localStorage.getItem('amr-lang-v1') || document.documentElement.lang || DEFAULT_LANG || 'ar';
+      l = String(l).toLowerCase().slice(0, 2);
+      return STRINGS[l] ? l : (DEFAULT_LANG === 'ar' ? 'ar' : 'en');
+    } catch (e) { return DEFAULT_LANG === 'ar' ? 'ar' : 'en'; }
+  }
+  function t(k) { var l = lang(); return (STRINGS[l] && STRINGS[l][k]) || STRINGS.en[k] || STRINGS.ar[k] || k; }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function todayStr() { try { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); } catch (e) { return 'unknown'; } }
+  function lastNDays(n) {
+    var out = [];
+    try {
+      var d = new Date();
+      for (var i = n - 1; i >= 0; i--) {
+        var x = new Date(d.getFullYear(), d.getMonth(), d.getDate() - i);
+        out.push(x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2));
+      }
+    } catch (e) {}
+    return out;
+  }
+  function regionInfo() {
+    var tz = 'unknown', lg = 'unknown';
+    try { tz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || 'unknown'; } catch (e) {}
+    try { lg = navigator.language || 'unknown'; } catch (e) {}
+    return { tz: tz, lang: lg, key: String(tz).replace(/[^A-Za-z0-9]/g, '_') };
+  }
+
+  function loadStore() {
+    try { var raw = localStorage.getItem(LS_KEY); if (raw) { var o = JSON.parse(raw); if (o && typeof o === 'object') return o; } } catch (e) {}
+    if (memFallback) return memFallback;
+    memFallback = { apps: {}, cloud: {} };
+    return memFallback;
+  }
+  function saveStore(o) {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(o)); } catch (e) { memFallback = o; }
+  }
+  function appStore(o) {
+    if (!o.apps) o.apps = {};
+    if (!o.apps[APP_ID]) o.apps[APP_ID] = { total: 0, days: {}, regions: {} };
+    var a = o.apps[APP_ID];
+    if (typeof a.total !== 'number') a.total = 0;
+    if (!a.days) a.days = {};
+    if (!a.regions) a.regions = {};
+    return a;
+  }
+
+  /* Local counting — runs at load, no network. */
+  function recordLoad() {
+    try {
+      var o = loadStore(), a = appStore(o), r = regionInfo(), d = todayStr();
+      a.total += 1;
+      a.days[d] = (a.days[d] || 0) + 1;
+      a.regions[r.tz] = (a.regions[r.tz] || 0) + 1;
+      saveStore(o);
+    } catch (e) {}
+  }
+
+  function localStats() {
+    try {
+      var o = loadStore(), a = appStore(o), d = todayStr();
+      var days = Object.keys(a.days || {}).length;
+      var regions = [];
+      for (var k in a.regions) regions.push([k, a.regions[k]]);
+      regions.sort(function (x, y) { return y[1] - x[1]; });
+      return { total: a.total || 0, today: (a.days[d] || 0), days: days, regions: regions, daysMap: a.days || {} };
+    } catch (e) { return { total: 0, today: 0, days: 0, regions: [], daysMap: {} }; }
+  }
+
+  /* ---------- Cloud (on demand only) ---------- */
+  function fbConfig() {
+    try {
+      if (typeof FB_CONFIG !== 'undefined' && FB_CONFIG && FB_CONFIG.projectId) return FB_CONFIG;
+    } catch (e) {}
+    return { apiKey: '<redacted>', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: 'G-TYVZG08KG7' };
+  }
+  function measurementId() { try { var c = fbConfig(); return c.measurementId || ''; } catch (e) { return ''; } }
+
+  function loadScript(src, next) {
+    try {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = function () { next(true); };
+      s.onerror = function () { next(false); };
+      document.head.appendChild(s);
+    } catch (e) { next(false); }
+  }
+  function ensureFirebase(done) {
+    try {
+      if (typeof firebase !== 'undefined' && firebase && firebase.apps && firebase.apps.length) { done(true); return; }
+      if (typeof fbLoadCloud === 'function') { try { fbLoadCloud(function (ok) { done(!!ok); }); return; } catch (e) {} }
+      /* Own minimal loader (files without fbLoadCloud): probe first so a
+         blocked network fails silently without creating <script> tags. */
+      var sig = (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(5000) : undefined;
+      var cfg = fbConfig();
+      fetch(SDK + 'firebase-app-compat.js', { method: 'GET', mode: 'no-cors', signal: sig }).then(function () {
+        loadScript(SDK + 'firebase-app-compat.js', function (ok1) {
+          if (!ok1) { done(false); return; }
+          loadScript(SDK + 'firebase-auth-compat.js', function (ok2) {
+            if (!ok2) { done(false); return; }
+            loadScript(SDK + 'firebase-firestore-compat.js', function (ok3) {
+              if (!ok3) { done(false); return; }
+              try {
+                if (!firebase.apps.length) firebase.initializeApp(cfg);
+                if (typeof fbInit === 'function') { try { fbInit(); } catch (e) {} }
+                done(true);
+              } catch (e) { done(false); }
+            });
+          });
+        });
+      }).catch(function () { done(false); });
+    } catch (e) { done(false); }
+  }
+  function ensureAnalytics() {
+    if (analyticsDone) return;
+    analyticsDone = true;
+    try {
+      if (!measurementId()) return;
+      if (typeof firebase === 'undefined' || !firebase || !firebase.apps || !firebase.apps.length) return;
+      if (typeof firebase.analytics === 'function') {
+        try { firebase.analytics(); firebase.analytics().logEvent('page_view', { app: APP_ID }); } catch (e) {}
+        return;
+      }
+      loadScript(SDK + 'firebase-analytics-compat.js', function (ok) {
+        try { if (ok && typeof firebase.analytics === 'function') { firebase.analytics(); firebase.analytics().logEvent('page_view', { app: APP_ID }); } } catch (e) {}
+      });
+    } catch (e) {}
+  }
+
+  function syncCloudVisit() {
+    try {
+      if (typeof firebase === 'undefined' || !firebase || !firebase.apps || !firebase.apps.length) return;
+      var o = loadStore();
+      if (!o.cloud) o.cloud = {};
+      var d = todayStr();
+      if (o.cloud[APP_ID] === d) return; /* already counted this device today */
+      var db = firebase.firestore();
+      var inc = firebase.firestore.FieldValue.increment(1);
+      var ts = firebase.firestore.FieldValue.serverTimestamp();
+      var r = regionInfo();
+      var rollup = { totalVisits: inc, updatedAt: ts };
+      rollup['regions.' + r.key] = inc;
+      var day = { visits: inc };
+      day['regions.' + r.key] = inc;
+      var b = db.batch();
+      b.set(db.collection('stats-v1').doc(APP_ID), rollup, { merge: true });
+      b.set(db.collection('stats-v1').doc(APP_ID).collection('days').doc(d), day, { merge: true });
+      b.commit().then(function () {
+        try { o.cloud[APP_ID] = d; saveStore(o); } catch (e) {}
+        try { renderAll(); } catch (e) {}
+      }).catch(function () { /* rules not applied / offline: stay local-only, silent */ });
+    } catch (e) {}
+  }
+
+  function readCloud(cb) {
+    try {
+      if (typeof firebase === 'undefined' || !firebase || !firebase.apps || !firebase.apps.length) { cb(null); return; }
+      var db = firebase.firestore();
+      var d = todayStr();
+      db.collection('stats-v1').doc(APP_ID).get().then(function (snap) {
+        var roll = snap && snap.exists ? snap.data() : null;
+        db.collection('stats-v1').doc(APP_ID).collection('days').doc(d).get().then(function (dsnap) {
+          var day = dsnap && dsnap.exists ? dsnap.data() : null;
+          cb({ total: roll && typeof roll.totalVisits === 'number' ? roll.totalVisits : 0, today: day && typeof day.visits === 'number' ? day.visits : 0, regions: roll && roll.regions ? roll.regions : {}, hasData: !!(roll || day) });
+        }).catch(function () { cb(roll ? { total: roll.totalVisits || 0, today: 0, regions: roll.regions || {}, hasData: true } : null); });
+      }).catch(function () { cb(null); });
+    } catch (e) { cb(null); }
+  }
+  function readCloudWeek(cb) {
+    try {
+      if (typeof firebase === 'undefined' || !firebase || !firebase.apps || !firebase.apps.length) { cb(null); return; }
+      var db = firebase.firestore();
+      var days = lastNDays(7);
+      var col = db.collection('stats-v1').doc(APP_ID).collection('days');
+      var jobs = days.map(function (dd) { return col.doc(dd).get(); });
+      Promise.all(jobs).then(function (snaps) {
+        var vals = [], any = false;
+        for (var i = 0; i < snaps.length; i++) {
+          var v = 0;
+          try { if (snaps[i] && snaps[i].exists && typeof snaps[i].data().visits === 'number') { v = snaps[i].data().visits; any = true; } } catch (e) {}
+          vals.push(v);
+        }
+        cb(any ? { days: days, values: vals } : null);
+      }).catch(function () { cb(null); });
+    } catch (e) { cb(null); }
+  }
+
+  function cloudNow() {
+    if (cloudAttempted) { try { renderAll(); } catch (e) {} return; }
+    cloudAttempted = true;
+    try {
+      ensureFirebase(function (ok) {
+        try {
+          if (ok) {
+            cloudReady = true; ensureAnalytics(); syncCloudVisit();
+            readCloud(function (c) { try { cloudCache = c; renderAll(); } catch (e) {} });
+            readCloudWeek(function (w) { try { cloudWeekCache = w; renderAll(); } catch (e) {} });
+          } else { try { renderAll(); } catch (e) {} }
+        } catch (e) {}
+      });
+    } catch (e) {}
+  }
+
+  /* ---------- Dashboard rendering (mockup layout) ---------- */
+  function statCard(label, val, sub) {
+    return '<div class="amr-stats-card"><div class="amr-stats-num">' + esc(val) + '</div><div class="amr-stats-lbl">' + esc(label) + '</div>' + (sub ? '<div class="amr-stats-sub">' + esc(sub) + '</div>' : '') + '</div>';
+  }
+  function barRows(items, maxVal) {
+    /* items: [[label, value]] — relative bars, value labels. */
+    if (!items || !items.length) return '<p class="amr-stats-empty">' + esc(t('noVisitsYet')) + '</p>';
+    var max = maxVal || 0;
+    for (var i = 0; i < items.length; i++) if (items[i][1] > max) max = items[i][1];
+    if (max <= 0) max = 1;
+    var h = '<ul class="amr-stats-bars">';
+    for (var j = 0; j < items.length; j++) {
+      var w = Math.round((items[j][1] / max) * 100);
+      h += '<li><span class="amr-stats-bar-lbl">' + esc(items[j][0]) + '</span><span class="amr-stats-bar-track"><span class="amr-stats-bar-fill" style="width:' + w + '%"></span></span><b>' + items[j][1] + '</b></li>';
+    }
+    return h + '</ul>';
+  }
+  function chartHtml(L) {
+    var days = lastNDays(7);
+    var vals = [], srcLocal = true;
+    if (cloudWeekCache && cloudWeekCache.values) { vals = cloudWeekCache.values; srcLocal = false; }
+    else { for (var i = 0; i < days.length; i++) vals.push((L.daysMap[days[i]] || 0)); }
+    var max = 0;
+    for (var j = 0; j < vals.length; j++) if (vals[j] > max) max = vals[j];
+    if (max <= 0) max = 1;
+    var h = '<h4>' + esc(t('last7Days')) + ' <span class="amr-stats-sub">(' + esc(srcLocal ? t('thisDevice') : t('allDevices')) + ')</span></h4><div class="amr-stats-chart">';
+    for (var k = 0; k < days.length; k++) {
+      var pct = Math.round((vals[k] / max) * 100);
+      h += '<div class="amr-stats-chart-col"><span class="amr-stats-chart-val">' + vals[k] + '</span><span class="amr-stats-chart-bar" style="height:' + Math.max(pct, 2) + '%"></span><span class="amr-stats-chart-lbl">' + esc(days[k].slice(5)) + '</span></div>';
+    }
+    return h + '</div>';
+  }
+  function ageHtml() {
+    var h = '<h4>' + esc(t('ageTitle')) + '</h4><ul class="amr-stats-agebars">';
+    for (var i = 0; i < AGE_BRACKETS.length; i++) {
+      h += '<li><span class="amr-stats-bar-lbl">' + esc(AGE_BRACKETS[i]) + '</span><span class="amr-stats-bar-track"><span class="amr-stats-bar-fill" style="width:0%"></span></span><b>–</b></li>';
+    }
+    return h + '</ul><p class="amr-stats-age">' + esc(t('ageNote')) + '</p>';
+  }
+  function egyptHtml(regions) {
+    var cairo = 0;
+    for (var i = 0; i < regions.length; i++) if (regions[i][0] === 'Africa/Cairo') cairo = regions[i][1];
+    if (!cairo) return '';
+    return '<h4>' + esc(t('egyptRegions')) + '</h4><ul class="amr-stats-bars"><li><span class="amr-stats-bar-lbl">' + esc(t('cairoLabel')) + '</span><span class="amr-stats-bar-track"><span class="amr-stats-bar-fill" style="width:100%"></span></span><b>' + cairo + '</b></li></ul><p class="amr-stats-note">' + esc(t('egyptNote')) + '</p>';
+  }
+  function perAppHtml(store) {
+    var h = '<ul class="amr-stats-bars">';
+    for (var i = 0; i < APP_IDS.length; i++) {
+      var a = store.apps && store.apps[APP_IDS[i]];
+      h += '<li><span class="amr-stats-bar-lbl">' + esc(APP_NAMES[APP_IDS[i]] || APP_IDS[i]) + '</span><b>' + (a ? (a.total || 0) : 0) + ' ' + esc(t('visits')) + '</b></li>';
+    }
+    return h + '</ul>';
+  }
+  function cloudRegionsObj(obj) {
+    var out = [];
+    try { for (var k in obj) out.push([k.replace(/_/g, '/'), obj[k]]); } catch (e) {}
+    out.sort(function (x, y) { return y[1] - x[1]; });
+    return out.slice(0, 5);
+  }
+  function renderInto(el) {
+    try {
+      if (!el) return;
+      var L = localStats();
+      var store = loadStore();
+      var mid = measurementId();
+      var c = cloudCache;
+      var total = (c && c.hasData) ? c.total : L.total;
+      var today = (c && c.hasData) ? c.today : L.today;
+      var unique = (c && c.hasData) ? c.today : '–';
+      var regions = (c && c.hasData && c.regions) ? cloudRegionsObj(c.regions) : L.regions.slice(0, 5);
+      var regionCount = (c && c.hasData && c.regions) ? Object.keys(c.regions).length : L.regions.length;
+      var src = (c && c.hasData) ? t('allDevices') : t('thisDevice');
+
+      var h = '<div class="amr-stats" dir="auto">';
+      h += '<h3 class="amr-stats-title">' + esc(t('statsTitle')) + '</h3>';
+      h += '<p class="amr-stats-daysline">' + esc(t('daysVisited')) + ': <b>' + L.days + '</b> · ' + esc(src) + '</p>';
+      h += '<div class="amr-stats-cards">';
+      h += statCard(t('totalVisits'), total, src);
+      h += statCard(t('todayVisits'), today, src);
+      h += statCard(t('uniqueVisitors'), unique, (c && c.hasData) ? '' : t('uniqueNeedCloud'));
+      h += statCard(t('regionsCount'), regionCount, '');
+      h += '</div>';
+      h += chartHtml(L);
+      h += '<h4>' + esc(t('region')) + '</h4>' + barRows(regions);
+      h += egyptHtml(regions);
+      h += '<h4>' + esc(APP_NAMES[APP_ID] || APP_ID) + ' — ' + esc(t('statsTitle')) + '</h4>' + perAppHtml(store);
+      h += ageHtml();
+      h += '<div class="amr-stats-cloud" data-amr-stats-cloud>';
+      if (!cloudReady) h += '<p class="amr-stats-note">' + esc(t('cloudUnavailable')) + '</p>';
+      else h += '<p class="amr-stats-note">' + esc(t('cloudNote')) + '</p>';
+      h += '<button type="button" class="amr-stats-refresh" data-amr-stats-refresh>' + esc(t('refresh')) + '</button></div>';
+      if (!mid) h += '<p class="amr-stats-note">' + esc(t('analyticsOff')) + '</p>';
+      h += '</div>';
+      el.innerHTML = h;
+      var btn = el.querySelector('[data-amr-stats-refresh]');
+      if (btn) btn.addEventListener('click', function () { try { cloudNow(); } catch (e) {} });
+    } catch (e) {}
+  }
+  function renderAggregate(el) {
+    try {
+      var store = loadStore();
+      var mid = measurementId();
+      var tot = 0, tod = 0, d = todayStr();
+      for (var k in (store.apps || {})) { tot += (store.apps[k].total || 0); tod += ((store.apps[k].days && store.apps[k].days[d]) || 0); }
+      var h = '<div class="amr-stats" dir="auto"><h3 class="amr-stats-title">' + esc(t('statsTitle')) + '</h3>';
+      h += '<div class="amr-stats-cards">'
+        + statCard(t('totalVisits'), tot, t('thisDevice'))
+        + statCard(t('todayVisits'), tod, t('thisDevice'))
+        + statCard(t('uniqueVisitors'), '–', t('uniqueNeedCloud'))
+        + statCard(t('regionsCount'), countRegions(store), '')
+        + '</div>';
+      h += '<h4>' + esc(t('statsTitle')) + '</h4>' + perAppHtml(store);
+      h += ageHtml();
+      h += '<div class="amr-stats-cloud" data-amr-stats-cloud><p class="amr-stats-note">' + esc(t('cloudUnavailable')) + '</p>'
+        + '<button type="button" class="amr-stats-refresh" data-amr-stats-refresh>' + esc(t('refresh')) + '</button></div>';
+      if (!mid) h += '<p class="amr-stats-note">' + esc(t('analyticsOff')) + '</p>';
+      h += '</div>';
+      el.innerHTML = h;
+      var btn = el.querySelector('[data-amr-stats-refresh]');
+      if (btn) btn.addEventListener('click', function () { try { cloudNow(); } catch (e) {} });
+    } catch (e) {}
+    function countRegions(s) { var seen = {}; try { for (var k in (s.apps || {})) { var r = s.apps[k].regions || {}; for (var z in r) seen[z] = 1; } } catch (e) {} var n = 0; for (var q in seen) n++; return n; }
+  }
+  function renderAll() {
+    try {
+      var els = document.querySelectorAll('[data-amr-stats]');
+      for (var i = 0; i < els.length; i++) renderInto(els[i]);
+      var aggs = document.querySelectorAll('[data-amr-stats-all]');
+      for (var j = 0; j < aggs.length; j++) renderAggregate(aggs[j]);
+    } catch (e) {}
+  }
+
+  /* Init: record the visit locally, render any stats containers, arm the
+     one-time first-interaction cloud trigger. No network here. */
+  try { recordLoad(); } catch (e) {}
+  try {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { try { renderAll(); } catch (e) {} });
+    } else { renderAll(); }
+  } catch (e) {}
+  try {
+    var armed = false;
+    var arm = function () {
+      if (armed) return; armed = true;
+      try { cloudNow(); } catch (e) {}
+    };
+    if (typeof window.addEventListener === 'function') {
+      window.addEventListener('pointerdown', arm, { once: true, passive: true });
+      window.addEventListener('keydown', arm, { once: true });
+      window.addEventListener('scroll', arm, { once: true, passive: true });
+    }
+    window.amrStatsCloudNow = function () { try { cloudNow(); } catch (e) {} };
+    window.amrStatsRender = function () { try { renderAll(); } catch (e) {} };
+    window.amrStatsAppId = APP_ID;
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
