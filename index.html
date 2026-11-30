@@ -31,10 +31,11 @@ nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
 nav a{color:#CFE0F2;padding:6px 10px;border-radius:8px;font-size:.95rem}
 nav a:hover{background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
 .btn{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer;font-size:.9rem;font-family:inherit}
+html[data-theme="dark"] header .btn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45);color:#fff}
 .btn.primary{background:var(--gold-500);border-color:var(--gold-500);color:#1A1405;font-weight:700}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#1A1405;font-weight:700}
 .hero{background:linear-gradient(135deg,var(--navy-900),var(--navy-800));color:#fff;padding:48px 0 56px;text-align:center}
-.hero h1{font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.4}
+.hero h1{font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.4;color:#fff}
 .hero h1 span{color:var(--gold)}
 .hero p{color:#CFE0F2;max-width:720px;margin:14px auto 0}
 .hero .cta{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
@@ -42,7 +43,7 @@ nav a:hover{background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
 .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:14px}
 .stat b{display:block;font-size:1.5rem;color:var(--gold)}
 .stat span{font-size:.9rem;color:#CFE0F2}
-section{padding:36px 0}
+section{padding:36px 0;scroll-margin-top:96px}
 h2{font-size:1.5rem;margin-bottom:6px}
 .lead{color:var(--muted);margin-bottom:18px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
@@ -50,9 +51,10 @@ h2{font-size:1.5rem;margin-bottom:6px}
 .grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .grid.cols-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .step{position:relative}
-.step .num{background:var(--brand);color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:10px}
+.step .num{background:var(--brand);color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:10px;margin-inline-end:auto}
 .step h3{margin-bottom:4px}
 .tag{display:inline-block;background:var(--gold-soft);color:var(--gold-text);border-radius:20px;padding:2px 10px;font-size:.8rem;font-weight:700}
+.nw{white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:.95rem}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:start}
 th{background:var(--surface-2)}
@@ -79,7 +81,7 @@ footer a{color:var(--gold)}
 .week b{background:var(--navy-800);color:#fff;border-radius:8px;padding:2px 10px;white-space:nowrap}
 .checklist li{margin-bottom:6px}
 ul{padding-inline-start:20px}
-@media(max-width:560px){.hero{padding:32px 0 40px}nav{width:100%}}
+@media(max-width:560px){.hero{padding:32px 0 40px}nav{width:100%}section{scroll-margin-top:180px}}
 </style>
 </head>
 <body>
@@ -90,9 +92,9 @@ ul{padding-inline-start:20px}
       <a href="#path" data-en="Learning path" data-ar="مسار التعلم">مسار التعلم</a>
       <a href="#calc" data-en="Subnetting" data-ar="حاسبة Subnetting">حاسبة Subnetting</a>
       <a href="#quiz" data-en="Practice" data-ar="تدرّب">تدرّب</a>
-      <a href="#exam" data-en="Exam" data-ar="الامتحان</a>
-      <a href="#plan" data-en="Study plan" data-ar="خطة الدراسة</a>
-      <a href="#career" data-en="Career &amp; salary" data-ar="الشغل والمرتب</a>
+      <a href="#exam" data-en="Exam" data-ar="الامتحان">الامتحان</a>
+      <a href="#plan" data-en="Study plan" data-ar="خطة الدراسة">خطة الدراسة</a>
+      <a href="#career" data-en="Career &amp; salary" data-ar="الشغل والمرتب">الشغل والمرتب</a>
     </nav>
     <button class="btn" id="themeBtn" type="button">🌙 ليلي</button>
     <button class="btn" id="langBtn" type="button">English</button>
@@ -187,7 +189,7 @@ ul{padding-inline-start:20px}
           <tr><th>الامتحان</th><td>200-301 CCNA — امتحان واحد، بلا شروط مسبقة</td></tr>
           <tr><th>الرسوم</th><td>$300 (القائمة الأمريكية، تختلف بالعملة والضرائب — تأكد عند الحجز)</td></tr>
           <tr><th>المدة والصلاحية</th><td>120 دقيقة · الشهادة صالحة 3 سنوات</td></tr>
-          <tr><th>الإصدار</th><td>v1.1 آخر موعد اختبار 2 فبراير 2027 · <b>v2.0 من 3 فبراير 2027</b> (نفس الكود 200-301)</td></tr>
+          <tr><th>الإصدار</th><td>v1.1 آخر موعد اختبار <span class="nw">2 فبراير 2027</span> · <b>v2.0 من <span class="nw">3 فبراير 2027</span></b> (نفس الكود 200-301)</td></tr>
           <tr><th>مكان الامتحان</th><td>مراكز Pearson VUE في مصر أو OnVUE أونلاين بمراقبة</td></tr>
         </table>
         <p style="margin-top:10px;font-size:.92rem;color:var(--muted)">المصدر: صفحة Cisco الرسمية + تقارير بحث موثقة (29 نوفمبر 2026). الأسعار تتغير — تحقق عند الحجز.</p>
@@ -235,7 +237,7 @@ ul{padding-inline-start:20px}
         <h3>تكلفة الشهادات (قائمة أمريكية، 2026)</h3>
         <table>
           <tr><th>الشهادة</th><th>الرسوم</th></tr>
-          <tr><td>CompTIA A+ (امتحانان)</td><td>$274 × 2 = $548</td></tr>
+          <tr><td><span dir="ltr">CompTIA A+</span> (امتحانان)</td><td>$274 × 2 = $548</td></tr>
           <tr><td>CompTIA Network+ (N10-009)</td><td>$399</td></tr>
           <tr><td>Cisco CCNA (200-301)</td><td>$300</td></tr>
         </table>
