@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تعلّم CCNA بالعربي — Amr Mahdey</title>
+<meta name="description" content="موقع مجاني لتعلم CCNA 200-301 بالعربي: مسار تعلم، حاسبة Subnetting، بنك أسئلة، محاكي امتحان، وخطة دراسة أسبوعية.">
+<style>
+:root{
+  --navy-950:#0A1B33; --navy-900:#10233F; --navy-800:#16365C; --brand:#1F4E8C; --brand-2:#2E6DB4;
+  --gold:#FFD666; --gold-500:#E9B949; --gold-text:#92600A; --gold-soft:#FEF3C7;
+  --bg:#EEF2F7; --surface:#FFFFFF; --surface-2:#F5F8FB; --ink:#17222E; --muted:#5B6B7C;
+  --line:#DBE2EA; --line-strong:#C3CEDB; --good:#067647; --good-bg:#DCFAE6;
+  --bad:#B42318; --bad-bg:#FEF3F2; --accent:#0EA5E9; --radius:14px;
+}
+html[data-theme="dark"]{
+  --bg:#0B1424; --surface:#152238; --surface-2:#1B2C47; --ink:#E6EDF5; --muted:#93A3B8;
+  --line:#27394F; --line-strong:#3A4F6A; --brand:#3B82F6; --brand-2:#60A5FA;
+  --gold-text:#FFD666; --gold-soft:#2A2410; --good-bg:#0E3B2C; --bad-bg:#3B1414;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,var(--navy-900),var(--navy-950));color:#fff;position:sticky;top:0;z-index:10}
+.topbar{display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.25rem;color:#fff}
+.brand span{color:var(--gold)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+nav a{color:#CFE0F2;padding:6px 10px;border-radius:8px;font-size:.95rem}
+nav a:hover{background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
+.btn{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer;font-size:.9rem;font-family:inherit}
+.btn.primary{background:var(--gold-500);border-color:var(--gold-500);color:#1A1405;font-weight:700}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1A1405;font-weight:700}
+.hero{background:linear-gradient(135deg,var(--navy-900),var(--navy-800));color:#fff;padding:48px 0 56px;text-align:center}
+.hero h1{font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.4}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#CFE0F2;max-width:720px;margin:14px auto 0}
+.hero .cta{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:28px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:14px}
+.stat b{display:block;font-size:1.5rem;color:var(--gold)}
+.stat span{font-size:.9rem;color:#CFE0F2}
+section{padding:36px 0}
+h2{font-size:1.5rem;margin-bottom:6px}
+.lead{color:var(--muted);margin-bottom:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.grid{display:grid;gap:14px}
+.grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.grid.cols-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.step{position:relative}
+.step .num{background:var(--brand);color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:10px}
+.step h3{margin-bottom:4px}
+.tag{display:inline-block;background:var(--gold-soft);color:var(--gold-text);border-radius:20px;padding:2px 10px;font-size:.8rem;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start}
+th{background:var(--surface-2)}
+input,select{width:100%;padding:10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:1rem}
+label{font-weight:700;display:block;margin-bottom:4px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.result{margin-top:14px}
+.result .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+.result .row b{font-family:monospace;direction:ltr}
+.error{color:var(--bad);background:var(--bad-bg);border-radius:8px;padding:8px 12px;margin-top:10px}
+.note{background:var(--gold-soft);border:1px solid var(--gold-500);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.95rem}
+.quiz-q{font-weight:700;font-size:1.1rem;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:start;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font-family:inherit;font-size:1rem;color:var(--ink)}
+.opt:hover{border-color:var(--brand)}
+.opt.correct{background:var(--good-bg);border-color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt:disabled{cursor:default;opacity:.85}
+.explain{background:var(--surface-2);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:.95rem}
+.progress{height:10px;background:var(--surface-2);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.progress i{display:block;height:100%;background:var(--gold-500);width:0}
+footer{background:var(--navy-950);color:#CFE0F2;padding:28px 0;text-align:center}
+footer a{color:var(--gold)}
+.week{display:flex;gap:12px;align-items:flex-start}
+.week b{background:var(--navy-800);color:#fff;border-radius:8px;padding:2px 10px;white-space:nowrap}
+.checklist li{margin-bottom:6px}
+ul{padding-inline-start:20px}
+@media(max-width:560px){.hero{padding:32px 0 40px}nav{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="#top">شبكات مع عمرو <span>CCNA</span></a>
+    <nav>
+      <a href="#path" data-en="Learning path" data-ar="مسار التعلم">مسار التعلم</a>
+      <a href="#calc" data-en="Subnetting" data-ar="حاسبة Subnetting">حاسبة Subnetting</a>
+      <a href="#quiz" data-en="Practice" data-ar="تدرّب">تدرّب</a>
+      <a href="#exam" data-en="Exam" data-ar="الامتحان</a>
+      <a href="#plan" data-en="Study plan" data-ar="خطة الدراسة</a>
+      <a href="#career" data-en="Career &amp; salary" data-ar="الشغل والمرتب</a>
+    </nav>
+    <button class="btn" id="themeBtn" type="button">🌙 ليلي</button>
+    <button class="btn" id="langBtn" type="button">English</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1>تعلّم <span>CCNA 200-301</span> بالعربي — من الصفر لحد الامتحان</h1>
+    <p>موقع مجاني بالكامل: مسار تعلم مرتب، حاسبة Subnetting، بنك أسئلة، ومحاكي امتحان — من غير تسجيل ومن غير فلوس، ويشتغل من المتصفح على الموبايل والكمبيوتر.</p>
+    <div class="cta">
+      <a class="btn gold" href="https://amrmahdey3-dotcom.github.io/apps/nettools.html">ابدأ التدرّب في NetTools ←</a>
+      <a class="btn" href="https://amrmahdey3-dotcom.github.io/apps/" style="color:#fff;background:transparent;border-color:#fff">كل التطبيقات</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>2,070</b><span>سؤال CCNA موثّق في بنك الأسئلة</span></div>
+      <div class="stat"><b>12</b><span>موضوعاً — من Subnetting لحد Automation</span></div>
+      <div class="stat"><b>60 سؤالاً</b><span>في محاكي الامتحان الكامل</span></div>
+      <div class="stat"><b>$300</b><span>رسوم امتحان CCNA 200-301</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="path">
+  <div class="wrap">
+    <h2>🗺️ مسار التعلم — 6 مراحل بالترتيب</h2>
+    <p class="lead">ماتبدأش بالحفظ. امشِ بالترتيب ده، وكل مرحلة ليها أداة تدرّب عليها في NetTools.</p>
+    <div class="grid cols-2">
+      <div class="card step"><div class="num">1</div><h3>أساسيات الشبكات و OSI</h3><p>يعني إيه شبكة؟ طبقات OSI السبع، TCP/IP، والفرق بين Switch و Router. <span class="tag">164 سؤالاً في بنك الأسئلة</span></p></div>
+      <div class="card step"><div class="num">2</div><h3>عناوين IP و Subnetting</h3><p>أهم مرحلة في CCNA كلها. افهم القاعدة: عدد الأجهزة = 2^(32 − الـ mask) − 2. مثال: ‎192.168.1.10/26‎ = <b>62 جهازاً</b>. <span class="tag">320 سؤالاً</span></p></div>
+      <div class="card step"><div class="num">3</div><h3>VLANs و Switching</h3><p>الـ VLAN الافتراضية رقم 1، الـ Trunk، و Spanning Tree. جرّبها في معمل VLAN. <span class="tag">128 سؤالاً</span></p></div>
+      <div class="card step"><div class="num">4</div><h3>Routing و OSPF</h3><p>الـ Static Routing، وبعدها OSPF — بروتوكول التوجيه الأهم في الامتحان. <span class="tag">OSPF: 171 سؤالاً · Routing: 176</span></p></div>
+      <div class="card step"><div class="num">5</div><h3>ACLs و NAT والأمن</h3><p>قوائم التحكم في الوصول، ترجمة العناوين NAT، وأساسيات أمن الشبكة. <span class="tag">ACLs: 190 · NAT: 174 · Security: 128</span></p></div>
+      <div class="card step"><div class="num">6</div><h3>IPv6 و Automation والخدمات</h3><p>عناوين IPv6 بطول 128 بت، وخدمات IP، وأتمتة الشبكات — مواضيع v2.0 الجديدة. <span class="tag">IPv6: 270 · Automation: 129 · IP Services: 115</span></p></div>
+    </div>
+    <div class="note">💡 أرقام الأسئلة من بنك أسئلة CCNA في NetTools بعد توسعة الجولة 30: من 200 إلى <b>2,070 سؤالاً موثقاً</b> في 12 موضوعاً، وكل سؤال بأربعة خيارات وشرح بالعربي والإيطالي.</div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap">
+    <h2>🧮 حاسبة Subnetting — جرّب بنفسك</h2>
+    <p class="lead">اكتب أي عنوان IP والـ mask، والحاسبة تطلع لك الشبكة والبث وعدد الأجهزة. كل الحسابات بتتم على جهازك، من غير سيرفر.</p>
+    <div class="card">
+      <div class="calc-grid">
+        <div><label for="ipIn">عنوان IP</label><input id="ipIn" type="text" value="192.168.1.10" dir="ltr" placeholder="192.168.1.10"></div>
+        <div><label for="cidrIn">الـ CIDR (‎/mask)</label><input id="cidrIn" type="number" min="0" max="32" value="26" dir="ltr"></div>
+      </div>
+      <div style="margin-top:14px"><button class="btn primary" type="button" onclick="calcSubnet()">احسب</button></div>
+      <div id="calcErr"></div>
+      <div class="result" id="calcOut"></div>
+      <div class="note">القاعدة: عدد الأجهزة القابلة للاستخدام = 2^(32 − mask) − 2 (بنطرح عنوان الشبكة وعنوان البث). مثال: ‎/26‎ يعني 2^6 = 64 عنواناً، ناقص 2 = <b>62 جهازاً</b>. للـ ‎/31‎ فيه حالتان خاصتان (RFC 3021) وللـ ‎/32‎ عنوان واحد فقط — الحاسبة توضح ذلك.</div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <h2>✏️ تدرّب الآن — 8 أسئلة سريعة</h2>
+    <p class="lead">أسئلة من أساسيات CCNA، كل إجابة معها الشرح. جاوب، وبعدها شوف نتيجتك. للبنك الكامل (2,070 سؤالاً) ادخل NetTools.</p>
+    <div class="card">
+      <div class="progress"><i id="quizBar"></i></div>
+      <div id="quizBox"></div>
+      <div id="quizScore" style="margin-top:14px;font-weight:700"></div>
+      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn primary" type="button" onclick="startQuiz()">ابدأ / أعد الاختبار</button>
+        <a class="btn" href="https://amrmahdey3-dotcom.github.io/apps/nettools.html">بنك الأسئلة الكامل في NetTools ←</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="exam">
+  <div class="wrap">
+    <h2>🎓 محاكي الامتحان ومعلومات الامتحان الحقيقي</h2>
+    <p class="lead">درّب نفسك بنفس ظروف الامتحان قبل ما تدفع أي فلوس.</p>
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>محاكي الامتحان في NetTools</h3>
+        <ul class="checklist">
+          <li><b>60 سؤالاً</b> — 10 أسئلة لكل مجال من مجالات CCNA</li>
+          <li>مؤقت <b>90 دقيقة</b>، والنجاح من <b>48/60</b></li>
+          <li>تقرير بعد الامتحان بدرجتك في كل مجال + مراجعة كاملة للإجابات</li>
+          <li>محاكي امتحان شفوي: 36 سؤال شرح، وتحدٍّ أسبوعي بمجموعة أسئلة يومية (25 افتراضياً)</li>
+        </ul>
+        <p style="margin-top:12px"><a class="btn primary" href="https://amrmahdey3-dotcom.github.io/apps/nettools.html">افتح محاكي الامتحان ←</a></p>
+      </div>
+      <div class="card">
+        <h3>الامتحان الحقيقي — CCNA 200-301</h3>
+        <table>
+          <tr><th>الامتحان</th><td>200-301 CCNA — امتحان واحد، بلا شروط مسبقة</td></tr>
+          <tr><th>الرسوم</th><td>$300 (القائمة الأمريكية، تختلف بالعملة والضرائب — تأكد عند الحجز)</td></tr>
+          <tr><th>المدة والصلاحية</th><td>120 دقيقة · الشهادة صالحة 3 سنوات</td></tr>
+          <tr><th>الإصدار</th><td>v1.1 آخر موعد اختبار 2 فبراير 2027 · <b>v2.0 من 3 فبراير 2027</b> (نفس الكود 200-301)</td></tr>
+          <tr><th>مكان الامتحان</th><td>مراكز Pearson VUE في مصر أو OnVUE أونلاين بمراقبة</td></tr>
+        </table>
+        <p style="margin-top:10px;font-size:.92rem;color:var(--muted)">المصدر: صفحة Cisco الرسمية + تقارير بحث موثقة (29 نوفمبر 2026). الأسعار تتغير — تحقق عند الحجز.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="wrap">
+    <h2>📅 خطة دراسة 8 أسابيع — ساعة كل يوم</h2>
+    <p class="lead">خطة مقترحة (ليست خطة Cisco الرسمية): ساعة مذاكرة + حل أسئلة كل يوم، وامتحان تجريبي في النهاية.</p>
+    <div class="card">
+      <div class="grid cols-2">
+        <div class="week"><b>الأسبوع 1</b><span>أساسيات الشبكات ونموذج OSI — وحل أسئلة OSI (164 سؤالاً في البنك).</span></div>
+        <div class="week"><b>الأسبوع 2</b><span>عناوين IP و Subnetting — احفظ القاعدة ودرّب عليها بالحاسبة اللي فوق كل يوم.</span></div>
+        <div class="week"><b>الأسبوع 3</b><span>VLANs و Switching و Spanning Tree — معمل VLAN في NetTools.</span></div>
+        <div class="week"><b>الأسبوع 4</b><span>Routing و OSPF — افهم التكلفة والـ Areas، وحل أسئلة OSPF.</span></div>
+        <div class="week"><b>الأسبوع 5</b><span>ACLs و NAT وأمن الشبكات — اكتب قواعد بنفسك وجرّبها.</span></div>
+        <div class="week"><b>الأسبوع 6</b><span>IPv6 وخدمات IP — راجع الفرق بين IPv4 و IPv6.</span></div>
+        <div class="week"><b>الأسبوع 7</b><span>Automation وأساسيات البرمجة للشبكات — مواضيع v2.0 الجديدة.</span></div>
+        <div class="week"><b>الأسبوع 8</b><span>مراجعة شاملة + محاكي الامتحان الكامل (60 سؤالاً / 90 دقيقة) — لو جبت 48 أو أكثر، انت جاهز تحجز.</span></div>
+      </div>
+      <div class="note">💡 نصيحة مجرّبة: الحل هو اللي بيثبّت المعلومة، مش القراءة بس. بعد كل درس، حل 10 أسئلة على نفس الموضوع قبل ما تنتقل للي بعده.</div>
+    </div>
+  </div>
+</section>
+
+<section id="career">
+  <div class="wrap">
+    <h2>💼 بعد CCNA — الشغل والمرتب</h2>
+    <p class="lead">أرقام موثقة من بحث سوق العمل (نوفمبر 2026) — سلم مرتبات، الحد الأدنى أولاً، ومن غير أي رقم مخترع.</p>
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>سلّم المرتبات في مصر (دعم فني — بداية)</h3>
+        <ul class="checklist">
+          <li>يبدأ من <b>5,000 أو 7,000 أو 8,500 جنيه</b> حسب الشركة</li>
+          <li><b>8,500 جنيه</b> هو الحد الأدنى القانوني للقطاع الخاص من <b>1 يناير 2027</b></li>
+          <li>يصعد تدريجياً إلى <b>15,000 جنيه</b>، وأحياناً <b>20,000</b> بعد سنة أو سنتين خبرة</li>
+          <li>مسار منفصل: الـ BPO بالإنجليزي (B2/C1) — <b>19,000–19,500 جنيه صافي</b> شامل الحوافز</li>
+          <li>⚠️ <b>الشهادات لا تضيف علاوة أجر موثقة</b> — الحاسبة لا تضيف شيئاً للشهادات؛ اللي بيزود المرتب هو الخبرة العملية والإنجليزي.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>تكلفة الشهادات (قائمة أمريكية، 2026)</h3>
+        <table>
+          <tr><th>الشهادة</th><th>الرسوم</th></tr>
+          <tr><td>CompTIA A+ (امتحانان)</td><td>$274 × 2 = $548</td></tr>
+          <tr><td>CompTIA Network+ (N10-009)</td><td>$399</td></tr>
+          <tr><td>Cisco CCNA (200-301)</td><td>$300</td></tr>
+        </table>
+        <p style="margin-top:10px;font-size:.95rem">⚠️ 548 دولاراً لـ A+ وحدها تعادل عدة أشهر من مرتب بداية مصري — لا تدفع قبل أن تتأكد أن الإعلانات المستهدفة تطلبها فعلاً. وإن كان هدفك الشبكات حصراً، فكّر في تخطّي A+ إلى CCNA (امتحان واحد).</p>
+      </div>
+    </div>
+    <div class="note">📚 موارد مجانية موثقة من البحث: Cisco NetAcad (ساعات تعلم مجانية)، وProfessor Messer، وExamCompass، وشهادة Google IT Support. استخدمها مع بنك الأسئلة هنا، وكلها مجانية.</div>
+  </div>
+</section>
+
+<section id="links">
+  <div class="wrap">
+    <h2>🔗 كمّل من هنا</h2>
+    <div class="grid cols-3">
+      <div class="card"><h3>NetTools</h3><p>بنك الأسئلة الكامل (2,070 سؤالاً)، محاكي الامتحان، المعامل، وحاسبات الشبكات.</p><p><a href="https://amrmahdey3-dotcom.github.io/apps/nettools.html">افتح NetTools ←</a></p></div>
+      <div class="card"><h3>البوابة الرئيسية</h3><p>كل التطبيقات: NetTools و Job Hunt Hub وتطبيق HR وباني السيرة الذاتية.</p><p><a href="https://amrmahdey3-dotcom.github.io/apps/">افتح البوابة ←</a></p></div>
+      <div class="card"><h3>قناة يوتيوب</h3><p>«شبكات مع عمرو» — شرح Subnetting والشبكات بالعربي، فيديو 8–10 دقائق كل أسبوع.</p><p>الفيديو الأول: «إيه هو الـ Subnetting؟ شرح من الصفر» — قريباً.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Developed by Amr Mahdey</b></p>
+    <p>تعلّم CCNA بالعربي — موقع مجاني، يعمل من المتصفح، من غير سيرفر ولا اشتراك.</p>
+    <p><a href="https://amrmahdey3-dotcom.github.io/apps/">amrmahdey3-dotcom.github.io/apps</a> · <a href="https://www.linkedin.com/in/amr-osama-mahdey-029868418">LinkedIn</a> · <a href="https://github.com/amrmahdey3-dotcom/it-support-portfolio">GitHub</a></p>
+  </div>
+</footer>
+
+<script>
+/* ---------- theme ---------- */
+const root=document.documentElement;
+document.getElementById('themeBtn').addEventListener('click',()=>{
+  const dark=root.getAttribute('data-theme')==='dark';
+  root.setAttribute('data-theme',dark?'light':'dark');
+  document.getElementById('themeBtn').textContent=dark?'🌙 ليلي':'☀️ نهاري';
+  try{localStorage.setItem('ccna-theme',dark?'light':'dark')}catch(e){}
+});
+try{if(localStorage.getItem('ccna-theme')==='dark'){root.setAttribute('data-theme','dark');document.getElementById('themeBtn').textContent='☀️ نهاري'}}catch(e){}
+
+/* ---------- language toggle (chrome strings only) ---------- */
+let lang='ar';
+document.getElementById('langBtn').addEventListener('click',()=>{
+  lang=lang==='ar'?'en':'ar';
+  document.getElementById('langBtn').textContent=lang==='ar'?'English':'عربي';
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    el.textContent=lang==='en'?el.getAttribute('data-en'):el.getAttribute('data-ar');
+  });
+  root.setAttribute('lang',lang);
+  root.setAttribute('dir',lang==='ar'?'rtl':'ltr');
+});
+
+/* ---------- subnetting calculator ---------- */
+function ipToInt(parts){return ((parts[0]<<24)>>>0)+((parts[1]<<16)>>>0)+((parts[2]<<8)>>>0)+(parts[3]>>>0);}
+function intToIp(n){return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.');}
+function calcSubnet(){
+  const err=document.getElementById('calcErr'),out=document.getElementById('calcOut');
+  err.innerHTML='';out.innerHTML='';
+  const ip=document.getElementById('ipIn').value.trim();
+  const cidr=parseInt(document.getElementById('cidrIn').value,10);
+  const parts=ip.split('.');
+  if(parts.length!==4||parts.some(p=>p===''||isNaN(p)||+p<0||+p>255||!/^\d+$/.test(p))){
+    err.innerHTML='<div class="error">عنوان IP غير صحيح — اكتب 4 أرقام بين 0 و 255 مفصولة بنقاط، مثال: 192.168.1.10</div>';return;
+  }
+  if(isNaN(cidr)||cidr<0||cidr>32){err.innerHTML='<div class="error">الـ CIDR لازم يكون رقماً بين 0 و 32.</div>';return;}
+  const mask=cidr===0?0:((0xFFFFFFFF<<(32-cidr))>>>0);
+  const ipInt=ipToInt(parts.map(Number));
+  const net=(ipInt&mask)>>>0;
+  const bcast=(net|(~mask>>>0))>>>0;
+  const total=Math.pow(2,32-cidr);
+  let usable,first,last,note='';
+  if(cidr===32){usable=1;first=intToIp(net);last=intToIp(net);note='‎/32‎ عنوان مضيف واحد فقط.';}
+  else if(cidr===31){usable=2;first=intToIp(net);last=intToIp(bcast);note='‎/31‎ حالة خاصة (RFC 3021): العنوانان قابلان للاستخدام، بلا عنوان شبكة أو بث.';}
+  else{usable=total-2;first=intToIp(net+1);last=intToIp(bcast-1);}
+  out.innerHTML=
+    '<div class="row"><span>قناع الشبكة (Mask)</span><b>'+intToIp(mask)+'</b></div>'+
+    '<div class="row"><span>عنوان الشبكة (Network)</span><b>'+intToIp(net)+'</b></div>'+
+    '<div class="row"><span>عنوان البث (Broadcast)</span><b>'+intToIp(bcast)+'</b></div>'+
+    '<div class="row"><span>إجمالي العناوين</span><b>'+total.toLocaleString('en-US')+'</b></div>'+
+    '<div class="row"><span>الأجهزة القابلة للاستخدام</span><b>'+usable.toLocaleString('en-US')+'</b></div>'+
+    '<div class="row"><span>أول جهاز</span><b>'+first+'</b></div>'+
+    '<div class="row"><span>آخر جهاز</span><b>'+last+'</b></div>'+
+    (note?'<div class="note">'+note+'</div>':'');
+}
+
+/* ---------- practice quiz — questions verified by calculation / standard facts ---------- */
+const QUIZ=[
+ {q:'كم عدد الأجهزة القابلة للاستخدام في الشبكة 192.168.1.10/26؟',o:['30','62','64','126'],a:1,ex:'‎/26‎ يعني 2^6 = 64 عنواناً، ناقص عنوان الشبكة وعنوان البث = 62 جهازاً.'},
+ {q:'كم عدد الأجهزة القابلة للاستخدام في شبكة ‎/24‎؟',o:['254','255','256','512'],a:0,ex:'‎/24‎ يعني 2^8 = 256 عنواناً، ناقص 2 = 254 جهازاً.'},
+ {q:'ما عنوان البث (Broadcast) للشبكة 192.168.1.0/26؟',o:['192.168.1.63','192.168.1.64','192.168.1.127','192.168.1.255'],a:0,ex:'الشبكة ‎/26‎ فيها 64 عنواناً: من ‎.0‎ إلى ‎.63‎، فالبث هو آخر عنوان ‎.63‎.'},
+ {q:'في أي طبقة من طبقات OSI يعمل بروتوكول HTTP؟',o:['طبقة الشبكة (3)','طبقة النقل (4)','طبقة التطبيق (7)','طبقة ربط البيانات (2)'],a:2,ex:'HTTP بروتوكول تطبيق — الطبقة 7 في نموذج OSI.'},
+ {q:'ما رقم الـ VLAN الافتراضية (Default VLAN) على سويتش Cisco؟',o:['VLAN 0','VLAN 1','VLAN 10','VLAN 100'],a:1,ex:'الـ Default VLAN على سويتشات Cisco هي VLAN 1.'},
+ {q:'كم عدد البتات في عنوان IPv6؟',o:['32 بت','64 بت','128 بت','256 بت'],a:2,ex:'عنوان IPv6 طوله 128 بت، مقابل 32 بت في IPv4.'},
+ {q:'كم شبكة ‎/24‎ يمكن تقسيم الشبكة 10.0.0.0/8 إليها؟',o:['256','4,096','65,536','16,777,216'],a:2,ex:'من ‎/8‎ إلى ‎/24‎ الفرق 16 بت، أي 2^16 = 65,536 شبكة فرعية.'},
+ {q:'ما قناع الشبكة (Subnet Mask) للـ ‎/26‎؟',o:['255.255.255.0','255.255.255.128','255.255.255.192','255.255.255.224'],a:2,ex:'‎/26‎ = 26 بت واحدات: 11111111.11111111.11111111.11000000 = 255.255.255.192.'}
+];
+let qi=0,score=0;
+function startQuiz(){qi=0;score=0;document.getElementById('quizScore').textContent='';showQ();}
+function showQ(){
+  const box=document.getElementById('quizBox');
+  document.getElementById('quizBar').style.width=(qi/QUIZ.length*100)+'%';
+  if(qi>=QUIZ.length){
+    document.getElementById('quizBar').style.width='100%';
+    box.innerHTML='<p style="font-size:1.1rem">خلصت! 🎉</p>';
+    const s=document.getElementById('quizScore');
+    s.textContent='نتيجتك: '+score+' من '+QUIZ.length+(score===QUIZ.length?' — ممتاز، انت جاهز للبنك الكامل!':score>=6?' — كويس جداً، راجع الغلطات وكمل.':' — راجع الشرح فوق وحاول تاني.');
+    return;
+  }
+  const item=QUIZ[qi];
+  box.innerHTML='<p class="quiz-q">سؤال '+(qi+1)+' من '+QUIZ.length+': '+item.q+'</p>'+
+    item.o.map((op,i)=>'<button type="button" class="opt" onclick="answer('+i+',this)">'+op+'</button>').join('')+
+    '<div id="qExplain"></div>';
+}
+function answer(i,btn){
+  const item=QUIZ[qi];
+  const btns=document.querySelectorAll('#quizBox .opt');
+  btns.forEach(b=>b.disabled=true);
+  if(i===item.a){score++;btn.classList.add('correct');}
+  else{btn.classList.add('wrong');btns[item.a].classList.add('correct');}
+  document.getElementById('qExplain').innerHTML='<div class="explain">'+(i===item.a?'✅ صحيح! ':'❌ الإجابة الصحيحة مظللة بالأخضر. ')+item.ex+'</div>'+
+    '<div style="margin-top:12px"><button class="btn primary" type="button" onclick="qi++;showQ()">السؤال التالي ←</button></div>';
+}
+startQuiz();
+calcSubnet();
+</script>
+</body>
+</html>
