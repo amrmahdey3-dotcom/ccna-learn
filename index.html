@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
+<script>/* pre-paint: apply saved language before first paint (shared key amr-lang-v1, default en) */try{var __l=localStorage.getItem("amr-lang-v1")||"en";if(["ar","en","fr","it","es","de","tr"].indexOf(__l)<0)__l="en";document.documentElement.lang=__l;document.documentElement.dir=__l==="ar"?"rtl":"ltr";}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تعلّم CCNA بالعربي — Amr Mahdey</title>
+<title>Learn CCNA — Amr Mahdey</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A1B33'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23FFD666' font-family='sans-serif' font-weight='bold'%3E%D9%85%3C/text%3E%3C/svg%3E">
-<meta name="description" content="موقع مجاني لتعلم CCNA 200-301 بالعربي: مسار تعلم، حاسبة Subnetting، بنك أسئلة، محاكي امتحان، وخطة دراسة أسبوعية.">
+<meta name="description" content="Free site to learn CCNA 200-301: learning path, Subnetting calculator, question bank, exam simulator, and a weekly study plan.">
 <style>
 :root{
   --navy-950:#0A1B33; --navy-900:#10233F; --navy-800:#16365C; --brand:#1F4E8C; --brand-2:#2E6DB4;
@@ -83,6 +84,14 @@ footer a{color:var(--gold)}
 .checklist li{margin-bottom:6px}
 ul{padding-inline-start:20px}
 @media(max-width:560px){.hero{padding:32px 0 40px}nav{width:100%}section{scroll-margin-top:180px}}
+/* LANG-MENU v1: 7-language dropdown (portal pattern, round 22). */
+.lang-wrap{position:relative;flex:none}
+#langBtn::after{content:"\25be";font-size:11px;line-height:1}
+.lang-menu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;min-width:190px;max-width:calc(100vw - 24px);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 24px rgba(10,27,51,.25);padding:6px;z-index:50}
+.lang-menu [role="menuitemradio"]{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0 12px;background:none;border:0;border-radius:8px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;text-align:start;font-family:inherit}
+.lang-menu [role="menuitemradio"]:hover,.lang-menu [role="menuitemradio"]:focus-visible{background:var(--surface-2)}
+.lang-menu [role="menuitemradio"] .lang-check{visibility:hidden;color:var(--brand);font-weight:800}
+.lang-menu [role="menuitemradio"].on .lang-check{visibility:visible}
 /* AMUI:START */
 /* AMUI:START — Amr Mahdey UI shared snippet v1 (extracted 2026-11-30)
    Source: ~/workspace/apps/template/amr-mahdey-ui.css v7.0 (round 31 / publish 19).
@@ -241,115 +250,115 @@ html[data-theme="dark"] .amr-stats-age{color:var(--gold-text,#FFD666)}
 </head>
 <body>
 <!-- Compact cross-links header row. On the CURRENT site's link, add aria-current="page". -->
-<nav class="amui-xnav" aria-label="مواقع عمرو مهدي">
+<nav class="amui-xnav" data-i18n-aria="xnavAria" aria-label="Amr Mahdey's sites">
   <div class="amui-xnav-row">
-    <a class="amui-xnav-brand" href="https://amrmahdey3-dotcom.github.io/apps/">عمرو مهدي <span>• تطبيقات</span></a>
+    <a class="amui-xnav-brand" href="https://amrmahdey3-dotcom.github.io/apps/" data-i18n="xnavBrand">Amr Mahdey <span>• Apps</span></a>
     <span class="amui-xnav-sep" aria-hidden="true">|</span>
-    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/ccna-learn/" aria-current="page">تعلم CCNA</a>
-    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/cv-builder-site/">باني السيرة الذاتية</a>
-    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/job-search/">البحث عن شغل</a>
-    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/hr-personnel/">شؤون الموظفين</a>
-    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/free-tools/">أدوات مجانية</a>
-    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/personal-portfolio/">الملف الشخصي</a>
-    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/apps-store/">متجر التطبيقات</a>
-    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/English-Learn/">تعلم الإنجليزية</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/ccna-learn/" aria-current="page" data-i18n="xnavCcna">Learn CCNA</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/cv-builder-site/" data-i18n="xnavCv">CV Builder</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/job-search/" data-i18n="xnavJob">Job Search</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/hr-personnel/" data-i18n="xnavHr">HR & Personnel</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/free-tools/" data-i18n="xnavTools">Free Tools</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/personal-portfolio/" data-i18n="xnavPortfolio">Portfolio</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/apps-store/" data-i18n="xnavStore">Apps Store</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/English-Learn/" data-i18n="xnavEnglish">Learn English</a>
   </div>
 </nav>
 <header>
   <div class="wrap topbar">
-    <a class="brand" href="#top">شبكات مع عمرو <span>CCNA</span></a>
+    <a class="brand" href="#top" data-i18n="brand">Networks with Amr <span>CCNA</span></a>
     <nav>
-      <a href="#path" data-en="Learning path" data-ar="مسار التعلم">مسار التعلم</a>
-      <a href="#calc" data-en="Subnetting" data-ar="حاسبة Subnetting">حاسبة Subnetting</a>
-      <a href="#quiz" data-en="Practice" data-ar="تدرّب">تدرّب</a>
-      <a href="#exam" data-en="Exam" data-ar="الامتحان">الامتحان</a>
-      <a href="#plan" data-en="Study plan" data-ar="خطة الدراسة">خطة الدراسة</a>
-      <a href="#career" data-en="Career &amp; salary" data-ar="الشغل والمرتب">الشغل والمرتب</a>
+      <a href="#path" data-i18n="navPath">Learning path</a>
+      <a href="#calc" data-i18n="navCalc">Subnetting</a>
+      <a href="#quiz" data-i18n="navQuiz">Practice</a>
+      <a href="#exam" data-i18n="navExam">Exam</a>
+      <a href="#plan" data-i18n="navPlan">Study plan</a>
+      <a href="#career" data-i18n="navCareer">Career & salary</a>
     </nav>
-    <button class="btn" id="themeBtn" type="button">🌙 ليلي</button>
-    <button class="btn" id="langBtn" type="button">English</button>
+    <button class="btn" id="themeBtn" type="button"><span id="themeLabel">🌙 Dark</span></button>
+    <div class="lang-wrap"><button class="btn" id="langBtn" type="button" aria-label="Language" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu"><span id="langLabel">English</span></button><div id="langMenu" class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" role="menuitemradio" aria-checked="false" data-lang="ar">العربية<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="en">English<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr">Français<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="it">Italiano<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="es">Español<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="de">Deutsch<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="tr">Türkçe<span class="lang-check" aria-hidden="true">✓</span></button></div></div>
   </div>
 </header>
 
 <main id="top">
 <section class="hero">
   <div class="wrap">
-    <h1>تعلّم <span>CCNA 200-301</span> بالعربي — من الصفر لحد الامتحان</h1>
-    <p>موقع مجاني بالكامل: مسار تعلم مرتب، حاسبة Subnetting، بنك أسئلة، ومحاكي امتحان — من غير تسجيل ومن غير فلوس، ويشتغل من المتصفح على الموبايل والكمبيوتر.</p>
+    <h1 data-i18n="heroTitle">Learn <span>CCNA 200-301</span> — from zero to the exam</h1>
+    <p data-i18n="heroLead">A completely free site: an organized learning path, a Subnetting calculator, a question bank, and an exam simulator — no sign-up, no payment, and it runs in the browser on mobile and computer.</p>
     <div class="cta">
-      <a class="btn gold" href="https://amrmahdey3-dotcom.github.io/apps/nettools.html">ابدأ التدرّب في NetTools ←</a>
-      <a class="btn" href="https://amrmahdey3-dotcom.github.io/apps/" style="color:#fff;background:transparent;border-color:#fff">كل التطبيقات</a>
+      <a class="btn gold" href="https://amrmahdey3-dotcom.github.io/apps/nettools.html" data-i18n="heroCta1">Start practicing in NetTools →</a>
+      <a class="btn" href="https://amrmahdey3-dotcom.github.io/apps/" style="color:#fff;background:transparent;border-color:#fff" data-i18n="heroCta2">All apps</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>2,198</b><span>سؤال CCNA موثّق في بنك الأسئلة</span></div>
-      <div class="stat"><b>14</b><span>موضوعاً — من Subnetting لحد Automation</span></div>
-      <div class="stat"><b>60 سؤالاً</b><span>في محاكي الامتحان الكامل</span></div>
-      <div class="stat"><b>$300</b><span>رسوم امتحان CCNA 200-301</span></div>
+      <div class="stat"><b>2,198</b><span data-i18n="stat1">documented CCNA questions in the question bank</span></div>
+      <div class="stat"><b>14</b><span data-i18n="stat2">topics — from Subnetting to Automation</span></div>
+      <div class="stat"><b>60</b><span data-i18n="stat3">questions in the full exam simulator</span></div>
+      <div class="stat"><b>$300</b><span data-i18n="stat4">CCNA 200-301 exam fee</span></div>
     </div>
   </div>
 </section>
 
 <section id="path">
   <div class="wrap">
-    <h2>🗺️ مسار التعلم — 6 مراحل بالترتيب</h2>
-    <p class="lead">ماتبدأش بالحفظ. امشِ بالترتيب ده، وكل مرحلة ليها أداة تدرّب عليها في NetTools.</p>
+    <h2 data-i18n="pathH2">🗺️ Learning path — 6 steps in order</h2>
+    <p class="lead" data-i18n="pathLead">Don’t start by memorizing. Follow this order, and each step has a tool to practice with in NetTools.</p>
     <div class="grid cols-2">
-      <div class="card step"><div class="num">1</div><h3>أساسيات الشبكات و OSI</h3><p>يعني إيه شبكة؟ طبقات OSI السبع، TCP/IP، والفرق بين Switch و Router. <span class="tag">164 سؤالاً في بنك الأسئلة</span></p></div>
-      <div class="card step"><div class="num">2</div><h3>عناوين IP و Subnetting</h3><p>أهم مرحلة في CCNA كلها. افهم القاعدة: عدد الأجهزة = 2^(32 − الـ mask) − 2. مثال: ‎192.168.1.10/26‎ = <b>62 جهازاً</b>. <span class="tag">320 سؤالاً</span></p></div>
-      <div class="card step"><div class="num">3</div><h3>VLANs و Switching</h3><p>الـ VLAN الافتراضية رقم 1، الـ Trunk، و Spanning Tree. جرّبها في معمل VLAN. <span class="tag">136 سؤالاً</span></p></div>
-      <div class="card step"><div class="num">4</div><h3>Routing و OSPF</h3><p>الـ Static Routing، وبعدها OSPF — بروتوكول التوجيه الأهم في الامتحان. <span class="tag">OSPF: 181 سؤالاً · Routing: 184</span></p></div>
-      <div class="card step"><div class="num">5</div><h3>ACLs و NAT والأمن</h3><p>قوائم التحكم في الوصول، ترجمة العناوين NAT، وأساسيات أمن الشبكة. <span class="tag">ACLs: 190 · NAT: 180 · Security: 144</span></p></div>
-      <div class="card step"><div class="num">6</div><h3>IPv6 و Automation والخدمات</h3><p>عناوين IPv6 بطول 128 بت، وخدمات IP، وأتمتة الشبكات — والأتمتة موجودة في v1.1 أيضاً، فهي ليست جديدة في v2.0؛ الجديد في v2.0 هو مجال الذكاء الاصطناعي في عمليات الشبكات، وOSPFv3، وVRRP، وتشخيص سجلات DNS، وSFTP/SCP، وشبكات IPsec VPN، وأمن الطبقة الثانية. <span class="tag">IPv6: 270 · Automation: 137 · IP Services: 137</span></p></div>
+      <div class="card step"><div class="num">1</div><h3 data-i18n="step1h">Network basics &amp; OSI</h3><p data-i18n="step1p">What is a network? The seven OSI layers, TCP/IP, and the difference between a Switch and a Router. <span class="tag">164 questions in the question bank</span></p></div>
+      <div class="card step"><div class="num">2</div><h3 data-i18n="step2h">IP addresses &amp; Subnetting</h3><p data-i18n="step2p">The most important step in all of CCNA. Learn the rule: hosts = 2^(32 − mask) − 2. Example: 192.168.1.10/26 = <b>62 hosts</b>. <span class="tag">320 questions</span></p></div>
+      <div class="card step"><div class="num">3</div><h3 data-i18n="step3h">VLANs &amp; Switching</h3><p data-i18n="step3p">The default VLAN is 1, Trunk, and Spanning Tree. Try it in the VLAN lab. <span class="tag">136 questions</span></p></div>
+      <div class="card step"><div class="num">4</div><h3 data-i18n="step4h">Routing &amp; OSPF</h3><p data-i18n="step4p">Static Routing first, then OSPF — the most important routing protocol in the exam. <span class="tag">OSPF: 181 questions · Routing: 184</span></p></div>
+      <div class="card step"><div class="num">5</div><h3 data-i18n="step5h">ACLs, NAT &amp; Security</h3><p data-i18n="step5p">Access Control Lists, Network Address Translation (NAT), and network security basics. <span class="tag">ACLs: 190 · NAT: 180 · Security: 144</span></p></div>
+      <div class="card step"><div class="num">6</div><h3 data-i18n="step6h">IPv6, Automation &amp; Services</h3><p data-i18n="step6p">IPv6 addresses are 128 bits long, plus IP services and network automation — automation was already in v1.1, so it is not new in v2.0; what is new in v2.0 is the AI in network operations domain, OSPFv3, VRRP, DNS record troubleshooting, SFTP/SCP, IPsec VPN networks, and Layer 2 security. <span class="tag">IPv6: 270 · Automation: 137 · IP Services: 137</span></p></div>
     </div>
-    <div class="note">💡 أرقام الأسئلة من بنك أسئلة CCNA في NetTools بعد توسعة الجولة 30: من 200 إلى <b>2,198 سؤالاً موثقاً</b> في 14 موضوعاً، وكل سؤال بأربعة خيارات وشرح بالعربي والإيطالي.</div>
+    <div class="note" data-i18n="noteBank">💡 Question counts are from the CCNA question bank in NetTools after the round-30 expansion: from 200 to <b>2,198 documented questions</b> in 14 topics, each question with four options and an explanation in Arabic and Italian.</div>
   </div>
 </section>
 
 <section id="calc">
   <div class="wrap">
-    <h2>🧮 حاسبة Subnetting — جرّب بنفسك</h2>
-    <p class="lead">اكتب أي عنوان IP والـ mask، والحاسبة تطلع لك الشبكة والبث وعدد الأجهزة. كل الحسابات بتتم على جهازك، من غير سيرفر.</p>
+    <h2 data-i18n="calcH2">🧮 Subnetting calculator — try it yourself</h2>
+    <p class="lead" data-i18n="calcLead">Type any IP address and mask, and the calculator shows the network, broadcast and host count. All calculations happen on your device — no server.</p>
     <div class="card">
       <div class="calc-grid">
-        <div><label for="ipIn">عنوان IP</label><input id="ipIn" type="text" value="192.168.1.10" dir="ltr" placeholder="192.168.1.10"></div>
-        <div><label for="cidrIn">الـ CIDR (‎/mask)</label><input id="cidrIn" type="number" min="0" max="32" value="26" dir="ltr"></div>
+        <div><label for="ipIn" data-i18n="calcIpLabel">IP address</label><input id="ipIn" type="text" value="192.168.1.10" dir="ltr" placeholder="192.168.1.10"></div>
+        <div><label for="cidrIn" data-i18n="calcCidrLabel">CIDR (/mask)</label><input id="cidrIn" type="number" min="0" max="32" value="26" dir="ltr"></div>
       </div>
-      <div style="margin-top:14px"><button class="btn primary" type="button" onclick="calcSubnet()">احسب</button></div>
+      <div style="margin-top:14px"><button class="btn primary" type="button" onclick="calcSubnet()" data-i18n="calcBtn">Calculate</button></div>
       <div id="calcErr"></div>
       <div class="result" id="calcOut"></div>
-      <div class="note">القاعدة: عدد الأجهزة القابلة للاستخدام = 2^(32 − mask) − 2 (بنطرح عنوان الشبكة وعنوان البث). مثال: ‎/26‎ يعني 2^6 = 64 عنواناً، ناقص 2 = <b>62 جهازاً</b>. للـ ‎/31‎ فيه حالتان خاصتان (RFC 3021) وللـ ‎/32‎ عنوان واحد فقط — الحاسبة توضح ذلك.</div>
+      <div class="note" data-i18n="calcNote">The rule: usable hosts = 2^(32 − mask) − 2 (we subtract the network address and the broadcast address). Example: /26 means 2^6 = 64 addresses, minus 2 = <b>62 hosts</b>. For /31 there are two special cases (RFC 3021) and for /32 a single address only — the calculator shows that.</div>
     </div>
   </div>
 </section>
 
 <section id="quiz">
   <div class="wrap">
-    <h2>✏️ تدرّب الآن — بنك الأسئلة الكامل</h2>
-    <p class="lead">كل أسئلة البنك هنا على الموقع نفسه — <span id="bankCounts">جارٍ تحميل بنك الأسئلة…</span></p>
+    <h2 data-i18n="quizH2">✏️ Practice now — the full question bank</h2>
+    <p class="lead"><span data-i18n="quizLead">The full bank is right here on the site — </span><span id="bankCounts">Loading the question bank…</span></p>
     <div class="card">
       <div id="bankStatus"></div>
       <div class="quiz-controls">
-        <div><label for="quizMode">وضع الامتحان</label>
+        <div><label for="quizMode" data-i18n="quizModeLabel">Exam mode</label>
           <select id="quizMode">
-            <option value="v2">v2.0 (من 3 فبراير 2027) — 2,146 سؤالاً</option>
-            <option value="all">كل الأسئلة — 2,198 سؤالاً</option>
+            <option value="v2" data-i18n="quizModeV2">v2.0 (from 3 February 2027) — 2,146 questions</option>
+            <option value="all" data-i18n="quizModeAll">All questions — 2,198 questions</option>
           </select></div>
-        <div><label for="dailySize">حجم المجموعة اليومية</label>
+        <div><label for="dailySize" data-i18n="dailySizeLabel">Daily set size</label>
           <select id="dailySize">
-            <option value="20">20 سؤالاً</option>
-            <option value="25" selected>25 سؤالاً</option>
-            <option value="30">30 سؤالاً</option>
-            <option value="50">50 سؤالاً</option>
+            <option value="20" data-i18n="size20">20 questions</option>
+            <option value="25" selected data-i18n="size25">25 questions</option>
+            <option value="30" data-i18n="size30">30 questions</option>
+            <option value="50" data-i18n="size50">50 questions</option>
           </select></div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-        <button class="btn primary" type="button" onclick="startDaily()">ابدأ مجموعة اليوم</button>
-        <button class="btn" type="button" onclick="startRandom()">تدريب عشوائي</button>
-        <a class="btn" href="https://amrmahdey3-dotcom.github.io/apps/nettools.html">بنك الأسئلة الكامل في NetTools ←</a>
+        <button class="btn primary" type="button" onclick="startDaily()" data-i18n="startDaily">Start today's set</button>
+        <button class="btn" type="button" onclick="startRandom()" data-i18n="startRandom">Random practice</button>
+        <a class="btn" href="https://amrmahdey3-dotcom.github.io/apps/nettools.html" data-i18n="bankLink">Full question bank in NetTools →</a>
       </div>
       <p id="progLine" style="font-size:.95rem;color:var(--muted);margin-bottom:10px"></p>
       <div class="progress"><i id="quizBar"></i></div>
-      <div id="quizBox"><p>اختر حجم المجموعة اليومية (20 / 25 / 30 / 50 — الافتراضي 25)، ثم اضغط «ابدأ مجموعة اليوم» أو «تدريب عشوائي». أسئلة اليوم ثابتة لنفس اليوم، فتقدر تكملها في أي وقت.</p></div>
+      <div id="quizBox"><p data-i18n="quizIntro">Choose the daily set size (20 / 25 / 30 / 50 — default 25), then press “Start today's set” or “Random practice”. Today's set is fixed for the same day, so you can continue it any time.</p></div>
       <div id="quizScore" style="margin-top:14px;font-weight:700"></div>
       <div id="quizReview"></div>
     </div>
@@ -358,138 +367,138 @@ html[data-theme="dark"] .amr-stats-age{color:var(--gold-text,#FFD666)}
 
 <section id="exam">
   <div class="wrap">
-    <h2>🎓 محاكي الامتحان ومعلومات الامتحان الحقيقي</h2>
-    <p class="lead">درّب نفسك بنفس ظروف الامتحان قبل ما تدفع أي فلوس.</p>
+    <h2 data-i18n="examH2">🎓 Exam simulator &amp; real exam information</h2>
+    <p class="lead" data-i18n="examLead">Practice under real exam conditions before you pay any money.</p>
     <div class="grid cols-2">
       <div class="card">
-        <h3>محاكي الامتحان في NetTools</h3>
+        <h3 data-i18n="simH">Exam simulator in NetTools</h3>
         <ul class="checklist">
-          <li><b>60 سؤالاً</b> — 10 أسئلة لكل مجال من مجالات CCNA</li>
-          <li>مؤقت <b>90 دقيقة</b>، والنجاح من <b>48/60</b></li>
-          <li>تقرير بعد الامتحان بدرجتك في كل مجال + مراجعة كاملة للإجابات</li>
-          <li>محاكي امتحان شفوي: 36 سؤال شرح، وتحدٍّ أسبوعي بمجموعة أسئلة يومية (25 افتراضياً)</li>
+          <li data-i18n="simQ"><b>60 questions</b> — 10 questions for each CCNA domain</li>
+          <li data-i18n="simTimer">A <b>90-minute</b> timer, and passing is <b>48/60</b></li>
+          <li data-i18n="simReport">A report after the exam with your score in each domain + a full review of the answers</li>
+          <li data-i18n="simOral">Oral exam simulator: 36 explanation questions, and a weekly challenge with a daily question set (25 by default)</li>
         </ul>
-        <p style="margin-top:10px;font-size:.95rem">⚠️ تنبيه: «60 سؤالاً / 90 دقيقة / النجاح من 48» هي قواعد محاكي التدريب هنا فقط، وليست قواعد Cisco. الامتحان الحقيقي مدته 120 دقيقة، وCisco لا تنشر عدد أسئلة ولا درجة نجاح — التقييم «ناجح / راسب» فقط، والنتيجة تظهر أونلاين خلال 48 ساعة.</p>
-        <p style="margin-top:12px"><a class="btn primary" href="https://amrmahdey3-dotcom.github.io/apps/nettools.html">افتح محاكي الامتحان ←</a></p>
+        <p style="margin-top:10px;font-size:.95rem" data-i18n="simWarn">⚠️ Note: “60 questions / 90 minutes / pass at 48” are the rules of the practice simulator here only — not Cisco's rules. The real exam is 120 minutes, and Cisco does not publish a question count or a passing score — the result is “pass / fail” only, and it appears online within 48 hours.</p>
+        <p style="margin-top:12px"><a class="btn primary" href="https://amrmahdey3-dotcom.github.io/apps/nettools.html" data-i18n="simBtn">Open the exam simulator →</a></p>
       </div>
       <div class="card">
-        <h3>الامتحان الحقيقي — CCNA 200-301</h3>
+        <h3 data-i18n="realH">The real exam — CCNA 200-301</h3>
         <table>
-          <tr><th>الامتحان</th><td>200-301 CCNA — امتحان واحد، بلا شروط مسبقة</td></tr>
-          <tr><th>الرسوم</th><td>$300 (القائمة الأمريكية، تختلف بالعملة والضرائب — تأكد عند الحجز)</td></tr>
-          <tr><th>المدة والصلاحية</th><td>120 دقيقة · الشهادة صالحة 3 سنوات</td></tr>
-          <tr><th>الإصدار</th><td>v1.1 آخر موعد اختبار <span class="nw">2 فبراير 2027</span> · <b>v2.0 من <span class="nw">3 فبراير 2027</span></b> (نفس الكود 200-301)</td></tr>
-          <tr><th>مكان الامتحان</th><td>مراكز Pearson VUE في مصر أو OnVUE أونلاين بمراقبة</td></tr>
+          <tr><th data-i18n="thExam">Exam</th><td data-i18n="realExam">200-301 CCNA — one exam, no prerequisites</td></tr>
+          <tr><th data-i18n="thFee">Fee</th><td data-i18n="realFee">$300 (US list price; varies by currency and taxes — check when booking)</td></tr>
+          <tr><th data-i18n="thDur">Duration &amp; validity</th><td data-i18n="realDur">120 minutes · Certificate valid for 3 years</td></tr>
+          <tr><th data-i18n="thVer">Version</th><td data-i18n="realVer">v1.1 last test date <span class="nw">2 February 2027</span> · <b>v2.0 from <span class="nw">3 February 2027</span></b> (same code 200-301)</td></tr>
+          <tr><th data-i18n="thPlace">Exam location</th><td data-i18n="realPlace">Pearson VUE centers in Egypt or OnVUE online with proctoring</td></tr>
         </table>
-        <p style="margin-top:10px;font-size:.92rem;color:var(--muted)">المصدر: صفحة Cisco الرسمية + تقارير بحث موثقة (29 نوفمبر 2026). الأسعار تتغير — تحقق عند الحجز.</p>
+        <p style="margin-top:10px;font-size:.92rem;color:var(--muted)" data-i18n="realSource">Source: Cisco's official page + documented research reports (29 November 2026). Prices change — check when booking.</p>
       </div>
     </div>
     <div class="card" style="margin-top:14px">
-      <h3>📋 مجالات امتحان v2.0 الخمسة — من 3 فبراير 2027</h3>
-      <p>الامتحان الجديد له 5 مجالات بدل 6، و29 موضوعاً. وزّع وقت مذاكرتك حسب المجالات:</p>
+      <h3 data-i18n="domainsH">📋 The five v2.0 exam domains — from 3 February 2027</h3>
+      <p data-i18n="domainsLead">The new exam has 5 domains instead of 6, and 29 topics. Split your study time by domain:</p>
       <table>
-        <tr><th>المجال</th><th>أهم ما فيه</th></tr>
-        <tr><td>1. البنية التحتية للشبكة والاتصال</td><td>تشخيص أعطال الكابلات والواجهات، IPv4 وIPv6، الواي فاي، DHCPv4</td></tr>
-        <tr><td>2. التبديل والوصول للشبكة</td><td>VLANs وTrunk وLACP وSVI، أوامر show وping وtraceroute، Rapid PVST+</td></tr>
-        <tr><td>3. التوجيه IP</td><td>قراءة جدول التوجيه، التوجيه الثابت، OSPFv2 وOSPFv3، ‏HSRP وVRRP</td></tr>
-        <tr><td>4. خدمات الشبكة والأمن</td><td>AAA وNAT/PAT وDNS وIPsec VPN وACLs وأمن الطبقة الثانية</td></tr>
-        <tr><td>5. الذكاء الاصطناعي، وعمليات الشبكة وإدارتها</td><td>الذكاء الاصطناعي الوكيل، اختيار Prompt، ‏SNMP وAnsible وsyslog</td></tr>
+        <tr><th data-i18n="thDomain">Domain</th><th data-i18n="thKey">What matters most in it</th></tr>
+        <tr><td data-i18n="dom1n">1. Network Infrastructure &amp; Connectivity</td><td data-i18n="dom1d">Troubleshooting cable and interface faults, IPv4 and IPv6, Wi-Fi, DHCPv4</td></tr>
+        <tr><td data-i18n="dom2n">2. Switching &amp; Network Access</td><td data-i18n="dom2d">VLANs, Trunk, LACP and SVI, show, ping and traceroute commands, Rapid PVST+</td></tr>
+        <tr><td data-i18n="dom3n">3. IP Routing</td><td data-i18n="dom3d">Reading the routing table, static routing, OSPFv2 and OSPFv3, HSRP and VRRP</td></tr>
+        <tr><td data-i18n="dom4n">4. Network Services &amp; Security</td><td data-i18n="dom4d">AAA, NAT/PAT, DNS, IPsec VPN, ACLs and Layer 2 security</td></tr>
+        <tr><td data-i18n="dom5n">5. AI, Network Operations &amp; Management</td><td data-i18n="dom5d">Agentic AI, choosing a Prompt, SNMP, Ansible and syslog</td></tr>
       </table>
-      <p style="margin-top:10px;font-size:.92rem;color:var(--muted)">المصدر: صفحة مواضيع CCNA v2.0 الرسمية على Cisco Learning Network (أُعيد فحصها 30 نوفمبر 2026 — الصفحة تسرد المجالات والمواضيع ولا تعرض نسب أوزان، فتحقق من ملف المواضيع الرسمي قبل الحجز، لأن Cisco قد تغيّر المواضيع في أي وقت).</p>
+      <p style="margin-top:10px;font-size:.92rem;color:var(--muted)" data-i18n="domainsSource">Source: the official CCNA v2.0 topics page on Cisco Learning Network (re-checked 30 November 2026 — the page lists the domains and topics and shows no weight percentages, so check the official topics file before booking, because Cisco may change the topics at any time).</p>
     </div>
     <div class="card" style="margin-top:14px">
-      <h3>🔄 ماذا يتغير في v2.0؟ (من 3 فبراير 2027)</h3>
-      <p><b>جديد أو موسّع:</b> مجال كامل للذكاء الاصطناعي في عمليات الشبكات واختيار Prompt مناسب؛ OSPFv3 للـ IPv6 بجانب OSPFv2؛ بروتوكول VRRP بجانب HSRP؛ تشخيص سجلات DNS ‏(A, AAAA, CNAME, MX, NS, PTR)؛ نقل الملفات الآمن SFTP/SCP؛ شبكات IPsec VPN؛ وأمن الطبقة الثانية (DHCP snooping, Storm control, RA guard, Port security).</p>
-      <p><b>لم يعد مذكوراً في قائمة مواضيع v2.0:</b> جودة الخدمة QoS، وبروتوكول الوقت NTP، وواجهات REST APIs، وصيغة JSON، وبنية SDN. (Cisco نفسها تقول إن المواضيع دليل عام وقد تظهر مواضيع مرتبطة أخرى في الامتحان — فلا تعتبر الحذف وعداً نهائياً. وهذه القائمة من ملخصات مستقلة لملف v2.0 الرسمي، لا من نص صفحة Cisco المقروء مباشرة.)</p>
-      <p><b>نصيحتي لك:</b> إذا كنت ستمتحن قبل 3 فبراير 2027، ذاكر على v1.1 (المسار الست مراحل فوق). وإذا كان موعدك بعد ذلك، ركّز على المجالات الخمسة الجديدة — وخاصة المجالين الأول والثاني.</p>
+      <h3 data-i18n="changesH">🔄 What changes in v2.0? (from 3 February 2027)</h3>
+      <p data-i18n="changesNew"><b>New or expanded:</b> a full domain for AI in network operations and choosing a suitable Prompt; OSPFv3 for IPv6 alongside OSPFv2; the VRRP protocol alongside HSRP; troubleshooting DNS records (A, AAAA, CNAME, MX, NS, PTR); secure file transfer SFTP/SCP; IPsec VPN networks; and Layer 2 security (DHCP snooping, Storm control, RA guard, Port security).</p>
+      <p data-i18n="changesGone"><b>No longer listed in the v2.0 topics list:</b> Quality of Service (QoS), the NTP time protocol, REST APIs, the JSON format, and SDN architecture. (Cisco itself says the topics are a general guide and other related topics may appear in the exam — so do not take the removal as a final promise. And this list comes from independent summaries of the official v2.0 file, not from the text of Cisco's page read directly.)</p>
+      <p data-i18n="changesAdvice"><b>My advice:</b> if you will take the exam before 3 February 2027, study v1.1 (the six-step path above). If your date is after that, focus on the five new domains — especially the first and second.</p>
     </div>
     <div class="card" style="margin-top:14px">
-      <h3>🪪 يوم الامتحان — جهّز نفسك</h3>
-      <p><b>في مركز Pearson VUE أو أونلاين (OnVUE)، القواعد من Cisco وPearson VUE:</b></p>
+      <h3 data-i18n="examDayH">🪪 Exam day — get ready</h3>
+      <p data-i18n="examDayLead"><b>At a Pearson VUE center or online (OnVUE), the rules are from Cisco and Pearson VUE:</b></p>
       <ul class="checklist">
-        <li>بطاقة هوية حكومية سارية غير منتهية، والاسم عليها مطابق تماماً للاسم في حجزك — أي اختلاف في الاسم قد يلغي امتحانك وتخسر الرسوم.</li>
-        <li>أونلاين: غرفة مغلقة بباب مغلق، وحدك تماماً في الغرفة، ومكتب نظيف بلا كتب أو أوراق أو أقلام في متناول يدك، والشاشات الإضافية مفصولة ومطفأة.</li>
-        <li>ابدأ تسجيل الدخول قبل موعدك بـ 30 دقيقة — انتظار المراقب قد يصل إلى 30 دقيقة، فلا تغادر الجلسة.</li>
-        <li>جرّب اختبار النظام (System Test) قبلها على نفس الجهاز والشبكة اللذين ستستخدمهما يوم الامتحان، وأغلق كل التطبيقات غير الضرورية.</li>
-        <li>لو رسبت، تنتظر 5 أيام تقويمية قبل إعادة الامتحان. ولو نجحت، شهادتك صالحة 3 سنوات، ولتجديدها تجتاز الامتحان الحالي أو امتحاناً أعلى، أو تجمع 30 ساعة تعليم مستمر.</li>
-        <li>خيار أمان: Exam Safeguard Plus بـ 450 دولاراً يعطيك محاولة ثانية إذا لم تنجح في الأولى خلال 90 يوماً. وقسيمة الامتحان (Voucher) بـ 300 دولار صالحة 365 يوماً من الشراء.</li>
+        <li data-i18n="examDay1">A valid, unexpired government ID, with the name on it exactly matching the name on your booking — any name mismatch may cancel your exam and you lose the fee.</li>
+        <li data-i18n="examDay2">Online: a closed room with a closed door, completely alone in the room, a clean desk with no books, papers or pens within reach, and extra screens disconnected and off.</li>
+        <li data-i18n="examDay3">Start check-in 30 minutes before your appointment — waiting for the proctor can take up to 30 minutes, so do not leave the session.</li>
+        <li data-i18n="examDay4">Try the System Test beforehand on the same device and network you will use on exam day, and close all unnecessary applications.</li>
+        <li data-i18n="examDay5">If you fail, wait 5 calendar days before retaking the exam. If you pass, your certificate is valid for 3 years; to renew it, pass the current exam or a higher one, or collect 30 continuing-education hours.</li>
+        <li data-i18n="examDay6">Safety option: Exam Safeguard Plus for $450 gives you a second attempt if you do not pass the first within 90 days. An exam voucher for $300 is valid for 365 days from purchase.</li>
       </ul>
-      <p style="margin-top:10px;font-size:.92rem;color:var(--muted)">المصدر: صفحة Cisco الرسمية للشهادة + أسئلة Cisco الشائعة للاختبار أونلاين. الأسعار تتغير — تحقق عند الحجز.</p>
+      <p style="margin-top:10px;font-size:.92rem;color:var(--muted)" data-i18n="examDaySource">Source: Cisco's official certification page + Cisco's FAQ for online testing. Prices change — check when booking.</p>
     </div>
   </div>
 </section>
 
 <section id="plan">
   <div class="wrap">
-    <h2>📅 خطة دراسة 8 أسابيع — ساعة كل يوم</h2>
-    <p class="lead">خطة مقترحة (ليست خطة Cisco الرسمية): ساعة مذاكرة + حل أسئلة كل يوم، وامتحان تجريبي في النهاية.</p>
+    <h2 data-i18n="planH2">📅 8-week study plan — one hour a day</h2>
+    <p class="lead" data-i18n="planLead">A suggested plan (not Cisco's official plan): one hour of study + questions every day, and a practice exam at the end.</p>
     <div class="card">
       <div class="grid cols-2">
-        <div class="week"><b>الأسبوع 1</b><span>أساسيات الشبكات ونموذج OSI — وحل أسئلة OSI (164 سؤالاً في البنك).</span></div>
-        <div class="week"><b>الأسبوع 2</b><span>عناوين IP و Subnetting — احفظ القاعدة ودرّب عليها بالحاسبة اللي فوق كل يوم.</span></div>
-        <div class="week"><b>الأسبوع 3</b><span>VLANs و Switching و Spanning Tree — معمل VLAN في NetTools.</span></div>
-        <div class="week"><b>الأسبوع 4</b><span>Routing و OSPF — افهم التكلفة والـ Areas، وحل أسئلة OSPF.</span></div>
-        <div class="week"><b>الأسبوع 5</b><span>ACLs و NAT وأمن الشبكات — اكتب قواعد بنفسك وجرّبها.</span></div>
-        <div class="week"><b>الأسبوع 6</b><span>IPv6 وخدمات IP — راجع الفرق بين IPv4 و IPv6.</span></div>
-        <div class="week"><b>الأسبوع 7</b><span>Automation وأساسيات البرمجة للشبكات — وفي v2.0 أضف: أساسيات الذكاء الاصطناعي الوكيل في عمليات الشبكات وكيفية اختيار Prompt مناسب، وSNMP وAnsible وsyslog. راجع صفحة مواضيع v2.0 الرسمية قبل أن تبدأ هذا الأسبوع.</span></div>
-        <div class="week"><b>الأسبوع 8</b><span>مراجعة شاملة + محاكي الامتحان الكامل (60 سؤالاً / 90 دقيقة) — لو جبت 48 أو أكثر، انت جاهز تحجز.</span></div>
+        <div class="week"><b data-i18n="week1b">Week 1</b><span data-i18n="week1">Network basics and the OSI model — and solve the OSI questions (164 questions in the bank).</span></div>
+        <div class="week"><b data-i18n="week2b">Week 2</b><span data-i18n="week2">IP addresses and Subnetting — memorize the rule and practice with the calculator above every day.</span></div>
+        <div class="week"><b data-i18n="week3b">Week 3</b><span data-i18n="week3">VLANs, Switching and Spanning Tree — the VLAN lab in NetTools.</span></div>
+        <div class="week"><b data-i18n="week4b">Week 4</b><span data-i18n="week4">Routing and OSPF — understand cost and Areas, and solve the OSPF questions.</span></div>
+        <div class="week"><b data-i18n="week5b">Week 5</b><span data-i18n="week5">ACLs, NAT and network security — write rules yourself and try them.</span></div>
+        <div class="week"><b data-i18n="week6b">Week 6</b><span data-i18n="week6">IPv6 and IP services — review the difference between IPv4 and IPv6.</span></div>
+        <div class="week"><b data-i18n="week7b">Week 7</b><span data-i18n="week7">Automation and programming basics for networks — and in v2.0 add: agentic AI basics in network operations and how to choose a suitable Prompt, plus SNMP, Ansible and syslog. Review the official v2.0 topics page before you start this week.</span></div>
+        <div class="week"><b data-i18n="week8b">Week 8</b><span data-i18n="week8">Full review + the complete exam simulator (60 questions / 90 minutes) — if you score 48 or more, you are ready to book.</span></div>
       </div>
-      <div class="note">💡 نصيحة مجرّبة: الحل هو اللي بيثبّت المعلومة، مش القراءة بس. بعد كل درس، حل 10 أسئلة على نفس الموضوع قبل ما تنتقل للي بعده.</div>
+      <div class="note" data-i18n="planTip">💡 A tried tip: solving questions is what fixes the information, not reading alone. After each lesson, solve 10 questions on the same topic before moving to the next one.</div>
     </div>
   </div>
 </section>
 
 <section id="career">
   <div class="wrap">
-    <h2>💼 بعد CCNA — الشغل والمرتب</h2>
-    <p class="lead">أرقام موثقة من بحث سوق العمل (نوفمبر 2026) — سلم مرتبات، الحد الأدنى أولاً، ومن غير أي رقم مخترع.</p>
+    <h2 data-i18n="careerH2">💼 After CCNA — work &amp; salary</h2>
+    <p class="lead" data-i18n="careerLead">Documented numbers from job-market research (November 2026) — a salary ladder, minimum first, with no invented number.</p>
     <div class="grid cols-2">
       <div class="card">
         <div id="salaryLadder">
-        <h3>سلّم المرتبات في مصر (دعم فني — بداية)</h3>
+        <h3 data-i18n="ladderH">Salary ladder in Egypt (IT support — starting)</h3>
         <ul class="checklist">
-          <li>يبدأ من <b>5,000 أو 7,000 أو 8,500 جنيه</b> حسب الشركة</li>
-          <li><b>8,500 جنيه</b> هو الحد الأدنى القانوني للقطاع الخاص من <b>1 يناير 2027</b></li>
-          <li>يصعد تدريجياً إلى <b>15,000 جنيه</b>، وأحياناً <b>20,000</b> بعد سنة أو سنتين خبرة</li>
-          <li>مسار منفصل: الـ BPO بالإنجليزي (B2/C1) — <b>19,000–19,500 جنيه صافي</b> شامل الحوافز</li>
-          <li>⚠️ <b>الشهادات لا تضيف علاوة أجر موثقة</b> — الحاسبة لا تضيف شيئاً للشهادات؛ اللي بيزود المرتب هو الخبرة العملية والإنجليزي.</li>
+          <li data-i18n="lad1">Starts at <b>EGP 5,000, 7,000 or 8,500</b> depending on the company</li>
+          <li data-i18n="lad2"><b>EGP 8,500</b> is the legal minimum for the private sector from <b>1 January 2027</b></li>
+          <li data-i18n="lad3">Climbs gradually to <b>EGP 15,000</b>, and sometimes <b>20,000</b> after one or two years of experience</li>
+          <li data-i18n="lad4">Separate track: BPO in English (B2/C1) — <b>EGP 19,000–19,500 net</b> including incentives</li>
+          <li data-i18n="lad5">⚠️ <b>Certificates add no documented pay premium</b> — the calculator adds nothing for certificates; what raises the salary is practical experience and English.</li>
         </ul>
         </div>
         <p id="salaryNote" style="font-size:.92rem;color:var(--muted)"></p>
       </div>
       <div class="card">
-        <h3>تكلفة الشهادات (قائمة أمريكية، 2026)</h3>
+        <h3 data-i18n="certH">Certificate costs (US list, 2026)</h3>
         <table>
-          <tr><th>الشهادة</th><th>الرسوم</th></tr>
-          <tr><td><span dir="ltr">CompTIA A+</span> (امتحانان)</td><td>$274 × 2 = $548</td></tr>
+          <tr><th data-i18n="thCert">Certificate</th><th data-i18n="thFee">Fee</th></tr>
+          <tr><td><span dir="ltr">CompTIA A+</span> <span data-i18n="certAplus">(2 exams)</span></td><td>$274 × 2 = $548</td></tr>
           <tr><td>CompTIA Network+ (N10-009)</td><td>$399</td></tr>
           <tr><td>Cisco CCNA (200-301)</td><td>$300</td></tr>
         </table>
-        <p style="margin-top:10px;font-size:.95rem">⚠️ 548 دولاراً لـ A+ وحدها تعادل عدة أشهر من مرتب بداية مصري — لا تدفع قبل أن تتأكد أن الإعلانات المستهدفة تطلبها فعلاً. وإن كان هدفك الشبكات حصراً، فكّر في تخطّي A+ إلى CCNA (امتحان واحد).</p>
+        <p style="margin-top:10px;font-size:.95rem" data-i18n="certWarn">⚠️ $548 for A+ alone equals several months of an Egyptian starting salary — do not pay before you confirm that the ads you target actually ask for it. And if your goal is networking only, consider skipping A+ and going to CCNA (one exam).</p>
       </div>
     </div>
     <div class="card" style="margin-top:14px">
-      <h3>📚 مصادر رسمية مجانية فقط — لا تدفع قبل أن تجرّب المجاني</h3>
+      <h3 data-i18n="sourcesH">📚 Official free sources only — don't pay before you try the free ones</h3>
       <ul class="checklist">
-        <li><b>صفحة مواضيع الامتحان الرسمية (PDF):</b> هذه خريطة مذاكرتك الأولى والأخيرة — كل سؤال في الامتحان يرجع إليها.</li>
-        <li><b>Cisco Networking Academy:</b> دورات مجانية ذاتية — Networking Basics ‏(22 ساعة)، Introduction to Cybersecurity ‏(6 ساعات)، Python Essentials 1 ‏(30 ساعة)، وGetting Started with Cisco Packet Tracer ‏(ساعتان)، ومسار CCNA الكامل من 3 دورات.</li>
-        <li><b>Packet Tracer:</b> محاكي شبكات مجاني من Cisco — نزّله بحساب NetAcad مجاني، ودرّب عليه كل أوامر الامتحان.</li>
-        <li><b>Cisco Learning Network:</b> مجتمع Cisco الرسمي — اسأل، واقرأ تجارب من اجتازوا الامتحان.</li>
-        <li><b>Cisco U.:</b> مسار CCNA التعليمي بخطط دراسة وتقييمات ومعامل عملية — وفيه طبقة مجانية.</li>
-        <li><b>الكتاب الرسمي (مدفوع):</b> CCNA 200-301 Official Cert Guide للمؤلف Wendell Odom ‏(Cisco Press) — تحقق من سعره في المتجر قبل الشراء.</li>
+        <li data-i18n="src1"><b>Official exam topics page (PDF):</b> your first and last study map — every exam question goes back to it.</li>
+        <li data-i18n="src2"><b>Cisco Networking Academy:</b> free self-paced courses — Networking Basics (22 hours), Introduction to Cybersecurity (6 hours), Python Essentials 1 (30 hours), Getting Started with Cisco Packet Tracer (2 hours), and the full CCNA path of 3 courses.</li>
+        <li data-i18n="src3"><b>Packet Tracer:</b> Cisco's free network simulator — download it with a free NetAcad account, and practice every exam command on it.</li>
+        <li data-i18n="src4"><b>Cisco Learning Network:</b> Cisco's official community — ask questions, and read the experiences of people who passed the exam.</li>
+        <li data-i18n="src5"><b>Cisco U.:</b> the CCNA learning path with study plans, assessments and hands-on labs — with a free tier.</li>
+        <li data-i18n="src6"><b>The official book (paid):</b> CCNA 200-301 Official Cert Guide by Wendell Odom (Cisco Press) — check its price in the store before buying.</li>
       </ul>
-      <p style="margin-top:10px">نصيحة Cisco نفسها: ركّز على مواضيع الامتحان الرسمية وأوزانها، ودرّب عملياً على أجهزة حقيقية أو محاكاة — لا تنجح في CCNA بالقراءة وحدها.</p>
+      <p style="margin-top:10px" data-i18n="sourcesTip">Cisco's own advice: focus on the official exam topics and their weights, and practice on real devices or simulation — you do not pass CCNA by reading alone.</p>
     </div>
   </div>
 </section>
 
 <section id="links">
   <div class="wrap">
-    <h2>🔗 كمّل من هنا</h2>
+    <h2 data-i18n="linksH2">🔗 Continue from here</h2>
     <div class="grid cols-3">
-      <div class="card"><h3>NetTools</h3><p>بنك الأسئلة الكامل (2,198 سؤالاً)، محاكي الامتحان، المعامل، وحاسبات الشبكات.</p><p><a href="https://amrmahdey3-dotcom.github.io/apps/nettools.html">افتح NetTools ←</a></p></div>
-      <div class="card"><h3>البوابة الرئيسية</h3><p>كل التطبيقات: NetTools و Job Hunt Hub وتطبيق HR وباني السيرة الذاتية.</p><p><a href="https://amrmahdey3-dotcom.github.io/apps/">افتح البوابة ←</a></p></div>
-      <div class="card"><h3>قناة يوتيوب</h3><p>«شبكات مع عمرو» — شرح Subnetting والشبكات بالعربي، فيديو 8–10 دقائق كل أسبوع.</p><p>الفيديو الأول: «إيه هو الـ Subnetting؟ شرح من الصفر» — قريباً.</p></div>
+      <div class="card"><h3 data-i18n="linksNetH">NetTools</h3><p data-i18n="linksNetP">The full question bank (2,198 questions), the exam simulator, the labs, and the network calculators.</p><p><a href="https://amrmahdey3-dotcom.github.io/apps/nettools.html" data-i18n="linksNetL">Open NetTools →</a></p></div>
+      <div class="card"><h3 data-i18n="linksPortalH">Main portal</h3><p data-i18n="linksPortalP">All the apps: NetTools, Job Hunt Hub, the HR app, and the CV Builder.</p><p><a href="https://amrmahdey3-dotcom.github.io/apps/" data-i18n="linksPortalL">Open the portal →</a></p></div>
+      <div class="card"><h3 data-i18n="linksYtH">YouTube channel</h3><p data-i18n="linksYtP">«شبكات مع عمرو» — Subnetting and networking explained in Arabic, one 8–10 minute video every week.</p><p data-i18n="linksYtNote">First video: “What is Subnetting? Explained from zero” — coming soon.</p></div>
     </div>
   </div>
 </section>
@@ -498,7 +507,7 @@ html[data-theme="dark"] .amr-stats-age{color:var(--gold-text,#FFD666)}
 <!-- Shared footer. -->
 
 <!-- Statistics (Amr Stats — anonymous visit counter). -->
-<section class="amr-stats-section" aria-label="الإحصائيات">
+<section class="amr-stats-section" data-i18n-aria="statsAria" aria-label="Statistics">
   <div class="wrap">
     <div data-amr-stats="ccna"></div>
   </div>
@@ -507,15 +516,15 @@ html[data-theme="dark"] .amr-stats-age{color:var(--gold-text,#FFD666)}
 <footer class="amui-xfoot">
   <div class="amui-xfoot-inner">
     <div class="amui-xfoot-links">
-      <a href="https://amrmahdey3-dotcom.github.io/apps/">بوابة التطبيقات</a>
-      <a href="https://amrmahdey3-dotcom.github.io/ccna-learn/">تعلم CCNA</a>
-      <a href="https://amrmahdey3-dotcom.github.io/cv-builder-site/">باني السيرة الذاتية</a>
-      <a href="https://amrmahdey3-dotcom.github.io/job-search/">البحث عن شغل</a>
-      <a href="https://amrmahdey3-dotcom.github.io/hr-personnel/">شؤون الموظفين</a>
-      <a href="https://amrmahdey3-dotcom.github.io/free-tools/">أدوات مجانية</a>
-      <a href="https://amrmahdey3-dotcom.github.io/personal-portfolio/">الملف الشخصي</a>
-      <a href="https://amrmahdey3-dotcom.github.io/apps-store/">متجر التطبيقات</a>
-      <a href="https://amrmahdey3-dotcom.github.io/English-Learn/">تعلم الإنجليزية</a>
+      <a href="https://amrmahdey3-dotcom.github.io/apps/" data-i18n="footApps">Apps portal</a>
+      <a href="https://amrmahdey3-dotcom.github.io/ccna-learn/" data-i18n="xnavCcna">Learn CCNA</a>
+      <a href="https://amrmahdey3-dotcom.github.io/cv-builder-site/" data-i18n="xnavCv">CV Builder</a>
+      <a href="https://amrmahdey3-dotcom.github.io/job-search/" data-i18n="xnavJob">Job Search</a>
+      <a href="https://amrmahdey3-dotcom.github.io/hr-personnel/" data-i18n="xnavHr">HR & Personnel</a>
+      <a href="https://amrmahdey3-dotcom.github.io/free-tools/" data-i18n="xnavTools">Free Tools</a>
+      <a href="https://amrmahdey3-dotcom.github.io/personal-portfolio/" data-i18n="xnavPortfolio">Portfolio</a>
+      <a href="https://amrmahdey3-dotcom.github.io/apps-store/" data-i18n="xnavStore">Apps Store</a>
+      <a href="https://amrmahdey3-dotcom.github.io/English-Learn/" data-i18n="xnavEnglish">Learn English</a>
       <a href="https://www.linkedin.com/in/amr-osama-mahdey-029868418">LinkedIn</a>
       <a href="https://github.com/amrmahdey3-dotcom">GitHub</a>
     </div>
@@ -527,25 +536,102 @@ html[data-theme="dark"] .amr-stats-age{color:var(--gold-text,#FFD666)}
 <script>
 /* ---------- theme ---------- */
 const root=document.documentElement;
+function updateThemeLabel(){
+  var lab=document.getElementById('themeLabel');if(!lab)return;
+  var dark=root.getAttribute('data-theme')==='dark';
+  lab.textContent=t(currentLang,dark?'themeToLight':'themeToDark');
+}
 document.getElementById('themeBtn').addEventListener('click',()=>{
   const dark=root.getAttribute('data-theme')==='dark';
   root.setAttribute('data-theme',dark?'light':'dark');
-  document.getElementById('themeBtn').textContent=dark?'🌙 ليلي':'☀️ نهاري';
+  updateThemeLabel();
   try{localStorage.setItem('ccna-theme',dark?'light':'dark')}catch(e){}
 });
-try{if(localStorage.getItem('ccna-theme')==='dark'){root.setAttribute('data-theme','dark');document.getElementById('themeBtn').textContent='☀️ نهاري'}}catch(e){}
+try{if(localStorage.getItem('ccna-theme')==='dark'){root.setAttribute('data-theme','dark');}}catch(e){}
 
-/* ---------- language toggle (chrome strings only) ---------- */
-let lang='ar';
-document.getElementById('langBtn').addEventListener('click',()=>{
-  lang=lang==='ar'?'en':'ar';
-  document.getElementById('langBtn').textContent=lang==='ar'?'English':'عربي';
-  document.querySelectorAll('[data-en]').forEach(el=>{
-    el.textContent=lang==='en'?el.getAttribute('data-en'):el.getAttribute('data-ar');
+/* ---------- i18n: 7 languages, portal pattern (DICT + t() EN->AR fallback) ----------
+   Default EN; Arabic complete; FR/IT/ES/DE/TR chrome complete, long content
+   falls back to English (same t() rule as the portal). Shared key amr-lang-v1.
+   Quiz bank: questions/options are English (real exam language); explanations
+   ar=e, en=eEn, it=eIt (all 2,198 have qIt/eIt/eEn; oIt for 1,685, else EN options);
+   fr/es/de/tr explanations fall back to eEn. */
+var LANGS=['ar','en','fr','it','es','de','tr'];
+var LANG_NAMES={ar:'العربية',en:'English',fr:'Français',it:'Italiano',es:'Español',de:'Deutsch',tr:'Türkçe'};
+var DICT={"ar": {"pageTitle": "تعلّم CCNA بالعربي — Amr Mahdey", "pageDesc": "موقع مجاني لتعلم CCNA 200-301 بالعربي: مسار تعلم، حاسبة Subnetting، بنك أسئلة، محاكي امتحان، وخطة دراسة أسبوعية.", "xnavAria": "مواقع عمرو مهدي", "xnavBrand": "عمرو مهدي <span>• تطبيقات</span>", "xnavCcna": "تعلم CCNA", "xnavCv": "باني السيرة الذاتية", "xnavJob": "البحث عن شغل", "xnavHr": "شؤون الموظفين", "xnavTools": "أدوات مجانية", "xnavPortfolio": "الملف الشخصي", "xnavStore": "متجر التطبيقات", "xnavEnglish": "تعلم الإنجليزية", "brand": "شبكات مع عمرو <span>CCNA</span>", "navPath": "مسار التعلم", "navCalc": "حاسبة Subnetting", "navQuiz": "تدرّب", "navExam": "الامتحان", "navPlan": "خطة الدراسة", "navCareer": "الشغل والمرتب", "themeToDark": "🌙 ليلي", "themeToLight": "☀️ نهاري", "heroTitle": "تعلّم <span>CCNA 200-301</span> بالعربي — من الصفر لحد الامتحان", "heroLead": "موقع مجاني بالكامل: مسار تعلم مرتب، حاسبة Subnetting، بنك أسئلة، ومحاكي امتحان — من غير تسجيل ومن غير فلوس، ويشتغل من المتصفح على الموبايل والكمبيوتر.", "heroCta1": "ابدأ التدرّب في NetTools ←", "heroCta2": "كل التطبيقات", "stat1": "سؤال CCNA موثّق في بنك الأسئلة", "stat2": "موضوعاً — من Subnetting لحد Automation", "stat3": "سؤالاً في محاكي الامتحان الكامل", "stat4": "رسوم امتحان CCNA 200-301", "pathH2": "🗺️ مسار التعلم — 6 مراحل بالترتيب", "pathLead": "ماتبدأش بالحفظ. امشِ بالترتيب ده، وكل مرحلة ليها أداة تدرّب عليها في NetTools.", "step1h": "أساسيات الشبكات و OSI", "step1p": "يعني إيه شبكة؟ طبقات OSI السبع، TCP/IP، والفرق بين Switch و Router. <span class=\"tag\">164 سؤالاً في بنك الأسئلة</span>", "step2h": "عناوين IP و Subnetting", "step2p": "أهم مرحلة في CCNA كلها. افهم القاعدة: عدد الأجهزة = 2^(32 − الـ mask) − 2. مثال: 192.168.1.10/26 = <b>62 جهازاً</b>. <span class=\"tag\">320 سؤالاً</span>", "step3h": "VLANs و Switching", "step3p": "الـ VLAN الافتراضية رقم 1، الـ Trunk، و Spanning Tree. جرّبها في معمل VLAN. <span class=\"tag\">136 سؤالاً</span>", "step4h": "Routing و OSPF", "step4p": "الـ Static Routing، وبعدها OSPF — بروتوكول التوجيه الأهم في الامتحان. <span class=\"tag\">OSPF: 181 سؤالاً · Routing: 184</span>", "step5h": "ACLs و NAT والأمن", "step5p": "قوائم التحكم في الوصول، ترجمة العناوين NAT، وأساسيات أمن الشبكة. <span class=\"tag\">ACLs: 190 · NAT: 180 · Security: 144</span>", "step6h": "IPv6 و Automation والخدمات", "step6p": "عناوين IPv6 بطول 128 بت، وخدمات IP، وأتمتة الشبكات — والأتمتة موجودة في v1.1 أيضاً، فهي ليست جديدة في v2.0؛ الجديد في v2.0 هو مجال الذكاء الاصطناعي في عمليات الشبكات، وOSPFv3، وVRRP، وتشخيص سجلات DNS، وSFTP/SCP، وشبكات IPsec VPN، وأمن الطبقة الثانية. <span class=\"tag\">IPv6: 270 · Automation: 137 · IP Services: 137</span>", "noteBank": "💡 أرقام الأسئلة من بنك أسئلة CCNA في NetTools بعد توسعة الجولة 30: من 200 إلى <b>2,198 سؤالاً موثقاً</b> في 14 موضوعاً، وكل سؤال بأربعة خيارات وشرح بالعربي والإيطالي.", "calcH2": "🧮 حاسبة Subnetting — جرّب بنفسك", "calcLead": "اكتب أي عنوان IP والـ mask، والحاسبة تطلع لك الشبكة والبث وعدد الأجهزة. كل الحسابات بتتم على جهازك، من غير سيرفر.", "calcIpLabel": "عنوان IP", "calcCidrLabel": "الـ CIDR (/mask)", "calcBtn": "احسب", "calcNote": "القاعدة: عدد الأجهزة القابلة للاستخدام = 2^(32 − mask) − 2 (بنطرح عنوان الشبكة وعنوان البث). مثال: /26 يعني 2^6 = 64 عنواناً، ناقص 2 = <b>62 جهازاً</b>. للـ /31 فيه حالتان خاصتان (RFC 3021) وللـ /32 عنوان واحد فقط — الحاسبة توضح ذلك.", "calcMask": "قناع الشبكة (Mask)", "calcNetwork": "عنوان الشبكة (Network)", "calcBroadcast": "عنوان البث (Broadcast)", "calcWildcard": "عنوان Wildcard", "calcTotal": "إجمالي العناوين", "calcHosts": "الأجهزة القابلة للاستخدام", "calcFirst": "أول جهاز", "calcLast": "آخر جهاز", "calcClass": "فئة العنوان (Class)", "calcType": "نوع العنوان", "calcErr": "عنوان IP غير صحيح أو CIDR خارج النطاق — اكتب 4 أرقام بين 0 و 255 مفصولة بنقاط (مثال: 192.168.1.10) و CIDR بين 0 و 32.", "calcNote31": "/31 حالة خاصة (RFC 3021): العنوانان قابلان للاستخدام، بلا عنوان شبكة أو بث.", "calcNote32": "/32 عنوان مضيف واحد فقط.", "quizH2": "✏️ تدرّب الآن — بنك الأسئلة الكامل", "quizLead": "كل أسئلة البنك هنا على الموقع نفسه — ", "bankLoading": "جارٍ تحميل بنك الأسئلة…", "bankCountsTpl": "البنك الكامل: <b>{total} سؤالاً</b> · في وضع v2.0: <b>{v2} سؤالاً</b> (52 سؤالاً من v1.1 مستبعدة في وضع v2.0)", "quizModeLabel": "وضع الامتحان", "quizModeV2": "v2.0 (من 3 فبراير 2027) — 2,146 سؤالاً", "quizModeAll": "كل الأسئلة — 2,198 سؤالاً", "dailySizeLabel": "حجم المجموعة اليومية", "size20": "20 سؤالاً", "size25": "25 سؤالاً", "size30": "30 سؤالاً", "size50": "50 سؤالاً", "startDaily": "ابدأ مجموعة اليوم", "startRandom": "تدريب عشوائي", "bankLink": "بنك الأسئلة الكامل في NetTools ←", "quizIntro": "اختر حجم المجموعة اليومية (20 / 25 / 30 / 50 — الافتراضي 25)، ثم اضغط «ابدأ مجموعة اليوم» أو «تدريب عشوائي». أسئلة اليوم ثابتة لنفس اليوم، فتقدر تكملها في أي وقت.", "progXp": "⭐ نقاط الخبرة (XP)", "progStreak": "🔥 الأيام المتتالية", "progAnswered": "أسئلة مجابة", "progCorrect": "إجابات صحيحة", "progSets": "مجموعات مكتملة", "qOfTpl": "سؤال {i} من {n}", "nextQ": "السؤال التالي ←", "correctMsg": "✅ صحيح! ", "wrongMsg": "❌ الإجابة الصحيحة مظللة بالأخضر. ", "finished": "خلصت! 🎉", "scoreTpl": "نتيجتك: {s} من {t}", "scorePerfect": " — ممتاز، انت جاهز للبنك الكامل!", "scoreGood": " — كويس جداً، راجع الغلطات وكمل.", "scoreRetry": " — راجع الشرح وحاول تاني.", "reviewH": "مراجعة الإجابات", "yourAnswer": "إجابتك:", "correctAnswer": "الإجابة الصحيحة:", "notAnswered": "— لم تجب —", "bankErr": "تعذّر تحميل بنك الأسئلة (2,198 سؤالاً) — تحقق من اتصالك وأعد تحميل الصفحة. الحاسبة وباقي أقسام الموقع تعمل بشكل طبيعي.", "bankUnavailable": "بنك الأسئلة غير متاح حالياً.", "examH2": "🎓 محاكي الامتحان ومعلومات الامتحان الحقيقي", "examLead": "درّب نفسك بنفس ظروف الامتحان قبل ما تدفع أي فلوس.", "simH": "محاكي الامتحان في NetTools", "simQ": "<b>60 سؤالاً</b> — 10 أسئلة لكل مجال من مجالات CCNA", "simTimer": "مؤقت <b>90 دقيقة</b>، والنجاح من <b>48/60</b>", "simReport": "تقرير بعد الامتحان بدرجتك في كل مجال + مراجعة كاملة للإجابات", "simOral": "محاكي امتحان شفوي: 36 سؤال شرح، وتحدٍّ أسبوعي بمجموعة أسئلة يومية (25 افتراضياً)", "simWarn": "⚠️ تنبيه: «60 سؤالاً / 90 دقيقة / النجاح من 48» هي قواعد محاكي التدريب هنا فقط، وليست قواعد Cisco. الامتحان الحقيقي مدته 120 دقيقة، وCisco لا تنشر عدد أسئلة ولا درجة نجاح — التقييم «ناجح / راسب» فقط، والنتيجة تظهر أونلاين خلال 48 ساعة.", "simBtn": "افتح محاكي الامتحان ←", "realH": "الامتحان الحقيقي — CCNA 200-301", "thExam": "الامتحان", "thFee": "الرسوم", "thDur": "المدة والصلاحية", "thVer": "الإصدار", "thPlace": "مكان الامتحان", "realExam": "200-301 CCNA — امتحان واحد، بلا شروط مسبقة", "realFee": "$300 (القائمة الأمريكية، تختلف بالعملة والضرائب — تأكد عند الحجز)", "realDur": "120 دقيقة · الشهادة صالحة 3 سنوات", "realVer": "v1.1 آخر موعد اختبار <span class=\"nw\">2 فبراير 2027</span> · <b>v2.0 من <span class=\"nw\">3 فبراير 2027</span></b> (نفس الكود 200-301)", "realPlace": "مراكز Pearson VUE في مصر أو OnVUE أونلاين بمراقبة", "realSource": "المصدر: صفحة Cisco الرسمية + تقارير بحث موثقة (29 نوفمبر 2026). الأسعار تتغير — تحقق عند الحجز.", "domainsH": "📋 مجالات امتحان v2.0 الخمسة — من 3 فبراير 2027", "domainsLead": "الامتحان الجديد له 5 مجالات بدل 6، و29 موضوعاً. وزّع وقت مذاكرتك حسب المجالات:", "thDomain": "المجال", "thKey": "أهم ما فيه", "dom1n": "1. البنية التحتية للشبكة والاتصال", "dom1d": "تشخيص أعطال الكابلات والواجهات، IPv4 وIPv6، الواي فاي، DHCPv4", "dom2n": "2. التبديل والوصول للشبكة", "dom2d": "VLANs وTrunk وLACP وSVI، أوامر show وping وtraceroute، Rapid PVST+", "dom3n": "3. التوجيه IP", "dom3d": "قراءة جدول التوجيه، التوجيه الثابت، OSPFv2 وOSPFv3، HSRP وVRRP", "dom4n": "4. خدمات الشبكة والأمن", "dom4d": "AAA وNAT/PAT وDNS وIPsec VPN وACLs وأمن الطبقة الثانية", "dom5n": "5. الذكاء الاصطناعي، وعمليات الشبكة وإدارتها", "dom5d": "الذكاء الاصطناعي الوكيل، اختيار Prompt، SNMP وAnsible وsyslog", "domainsSource": "المصدر: صفحة مواضيع CCNA v2.0 الرسمية على Cisco Learning Network (أُعيد فحصها 30 نوفمبر 2026 — الصفحة تسرد المجالات والمواضيع ولا تعرض نسب أوزان، فتحقق من ملف المواضيع الرسمي قبل الحجز، لأن Cisco قد تغيّر المواضيع في أي وقت).", "changesH": "🔄 ماذا يتغير في v2.0؟ (من 3 فبراير 2027)", "changesNew": "<b>جديد أو موسّع:</b> مجال كامل للذكاء الاصطناعي في عمليات الشبكات واختيار Prompt مناسب؛ OSPFv3 للـ IPv6 بجانب OSPFv2؛ بروتوكول VRRP بجانب HSRP؛ تشخيص سجلات DNS (A, AAAA, CNAME, MX, NS, PTR)؛ نقل الملفات الآمن SFTP/SCP؛ شبكات IPsec VPN؛ وأمن الطبقة الثانية (DHCP snooping, Storm control, RA guard, Port security).", "changesGone": "<b>لم يعد مذكوراً في قائمة مواضيع v2.0:</b> جودة الخدمة QoS، وبروتوكول الوقت NTP، وواجهات REST APIs، وصيغة JSON، وبنية SDN. (Cisco نفسها تقول إن المواضيع دليل عام وقد تظهر مواضيع مرتبطة أخرى في الامتحان — فلا تعتبر الحذف وعداً نهائياً. وهذه القائمة من ملخصات مستقلة لملف v2.0 الرسمي، لا من نص صفحة Cisco المقروء مباشرة.)", "changesAdvice": "<b>نصيحتي لك:</b> إذا كنت ستمتحن قبل 3 فبراير 2027، ذاكر على v1.1 (المسار الست مراحل فوق). وإذا كان موعدك بعد ذلك، ركّز على المجالات الخمسة الجديدة — وخاصة المجالين الأول والثاني.", "examDayH": "🪪 يوم الامتحان — جهّز نفسك", "examDayLead": "<b>في مركز Pearson VUE أو أونلاين (OnVUE)، القواعد من Cisco وPearson VUE:</b>", "examDay1": "بطاقة هوية حكومية سارية غير منتهية، والاسم عليها مطابق تماماً للاسم في حجزك — أي اختلاف في الاسم قد يلغي امتحانك وتخسر الرسوم.", "examDay2": "أونلاين: غرفة مغلقة بباب مغلق، وحدك تماماً في الغرفة، ومكتب نظيف بلا كتب أو أوراق أو أقلام في متناول يدك، والشاشات الإضافية مفصولة ومطفأة.", "examDay3": "ابدأ تسجيل الدخول قبل موعدك بـ 30 دقيقة — انتظار المراقب قد يصل إلى 30 دقيقة، فلا تغادر الجلسة.", "examDay4": "جرّب اختبار النظام (System Test) قبلها على نفس الجهاز والشبكة اللذين ستستخدمهما يوم الامتحان، وأغلق كل التطبيقات غير الضرورية.", "examDay5": "لو رسبت، تنتظر 5 أيام تقويمية قبل إعادة الامتحان. ولو نجحت، شهادتك صالحة 3 سنوات، ولتجديدها تجتاز الامتحان الحالي أو امتحاناً أعلى، أو تجمع 30 ساعة تعليم مستمر.", "examDay6": "خيار أمان: Exam Safeguard Plus بـ 450 دولاراً يعطيك محاولة ثانية إذا لم تنجح في الأولى خلال 90 يوماً. وقسيمة الامتحان (Voucher) بـ 300 دولار صالحة 365 يوماً من الشراء.", "examDaySource": "المصدر: صفحة Cisco الرسمية للشهادة + أسئلة Cisco الشائعة للاختبار أونلاين. الأسعار تتغير — تحقق عند الحجز.", "planH2": "📅 خطة دراسة 8 أسابيع — ساعة كل يوم", "planLead": "خطة مقترحة (ليست خطة Cisco الرسمية): ساعة مذاكرة + حل أسئلة كل يوم، وامتحان تجريبي في النهاية.", "week1b": "الأسبوع 1", "week2b": "الأسبوع 2", "week3b": "الأسبوع 3", "week4b": "الأسبوع 4", "week5b": "الأسبوع 5", "week6b": "الأسبوع 6", "week7b": "الأسبوع 7", "week8b": "الأسبوع 8", "week1": "أساسيات الشبكات ونموذج OSI — وحل أسئلة OSI (164 سؤالاً في البنك).", "week2": "عناوين IP و Subnetting — احفظ القاعدة ودرّب عليها بالحاسبة اللي فوق كل يوم.", "week3": "VLANs و Switching و Spanning Tree — معمل VLAN في NetTools.", "week4": "Routing و OSPF — افهم التكلفة والـ Areas، وحل أسئلة OSPF.", "week5": "ACLs و NAT وأمن الشبكات — اكتب قواعد بنفسك وجرّبها.", "week6": "IPv6 وخدمات IP — راجع الفرق بين IPv4 و IPv6.", "week7": "Automation وأساسيات البرمجة للشبكات — وفي v2.0 أضف: أساسيات الذكاء الاصطناعي الوكيل في عمليات الشبكات وكيفية اختيار Prompt مناسب، وSNMP وAnsible وsyslog. راجع صفحة مواضيع v2.0 الرسمية قبل أن تبدأ هذا الأسبوع.", "week8": "مراجعة شاملة + محاكي الامتحان الكامل (60 سؤالاً / 90 دقيقة) — لو جبت 48 أو أكثر، انت جاهز تحجز.", "planTip": "💡 نصيحة مجرّبة: الحل هو اللي بيثبّت المعلومة، مش القراءة بس. بعد كل درس، حل 10 أسئلة على نفس الموضوع قبل ما تنتقل للي بعده.", "careerH2": "💼 بعد CCNA — الشغل والمرتب", "careerLead": "أرقام موثقة من بحث سوق العمل (نوفمبر 2026) — سلم مرتبات، الحد الأدنى أولاً، ومن غير أي رقم مخترع.", "ladderH": "سلّم المرتبات في مصر (دعم فني — بداية)", "lad1": "يبدأ من <b>5,000 أو 7,000 أو 8,500 جنيه</b> حسب الشركة", "lad2": "<b>8,500 جنيه</b> هو الحد الأدنى القانوني للقطاع الخاص من <b>1 يناير 2027</b>", "lad3": "يصعد تدريجياً إلى <b>15,000 جنيه</b>، وأحياناً <b>20,000</b> بعد سنة أو سنتين خبرة", "lad4": "مسار منفصل: الـ BPO بالإنجليزي (B2/C1) — <b>19,000–19,500 جنيه صافي</b> شامل الحوافز", "lad5": "⚠️ <b>الشهادات لا تضيف علاوة أجر موثقة</b> — الحاسبة لا تضيف شيئاً للشهادات؛ اللي بيزود المرتب هو الخبرة العملية والإنجليزي.", "salFallbackNote": "تعذّر تحميل ملف سلم المرتبات — الأرقام المعروضة أعلاه هي النسخة الاحتياطية من نفس المصدر.", "salGulfH": "الخليج — دعم فني (أرقام استرشادية)", "thCountry": "الدولة", "thSalary": "المرتب الشهري", "thNote": "ملاحظة", "salLowConf": " (ثقة منخفضة — استرشادي فقط)", "salSource": "المصدر: محاكي المسار المهني في Job Hunt Hub (DEF_RANGES — المصدر المعتمد)؛ أرقام الخليج استرشادية وتتغير حسب الإعلان والخبرة — تحقق من الإعلان نفسه قبل التقديم.", "salMinLine": "<b>8,500 جنيه</b> هو الحد الأدنى القانوني للقطاع الخاص من <b>1 يناير 2027</b>", "certH": "تكلفة الشهادات (قائمة أمريكية، 2026)", "thCert": "الشهادة", "certWarn": "⚠️ 548 دولاراً لـ A+ وحدها تعادل عدة أشهر من مرتب بداية مصري — لا تدفع قبل أن تتأكد أن الإعلانات المستهدفة تطلبها فعلاً. وإن كان هدفك الشبكات حصراً، فكّر في تخطّي A+ إلى CCNA (امتحان واحد).", "sourcesH": "📚 مصادر رسمية مجانية فقط — لا تدفع قبل أن تجرّب المجاني", "src1": "<b>صفحة مواضيع الامتحان الرسمية (PDF):</b> هذه خريطة مذاكرتك الأولى والأخيرة — كل سؤال في الامتحان يرجع إليها.", "src2": "<b>Cisco Networking Academy:</b> دورات مجانية ذاتية — Networking Basics (22 ساعة)، Introduction to Cybersecurity (6 ساعات)، Python Essentials 1 (30 ساعة)، وGetting Started with Cisco Packet Tracer (ساعتان)، ومسار CCNA الكامل من 3 دورات.", "src3": "<b>Packet Tracer:</b> محاكي شبكات مجاني من Cisco — نزّله بحساب NetAcad مجاني، ودرّب عليه كل أوامر الامتحان.", "src4": "<b>Cisco Learning Network:</b> مجتمع Cisco الرسمي — اسأل، واقرأ تجارب من اجتازوا الامتحان.", "src5": "<b>Cisco U.:</b> مسار CCNA التعليمي بخطط دراسة وتقييمات ومعامل عملية — وفيه طبقة مجانية.", "src6": "<b>الكتاب الرسمي (مدفوع):</b> CCNA 200-301 Official Cert Guide للمؤلف Wendell Odom (Cisco Press) — تحقق من سعره في المتجر قبل الشراء.", "sourcesTip": "نصيحة Cisco نفسها: ركّز على مواضيع الامتحان الرسمية وأوزانها، ودرّب عملياً على أجهزة حقيقية أو محاكاة — لا تنجح في CCNA بالقراءة وحدها.", "linksH2": "🔗 كمّل من هنا", "linksNetH": "NetTools", "linksNetP": "بنك الأسئلة الكامل (2,198 سؤالاً)، محاكي الامتحان، المعامل، وحاسبات الشبكات.", "linksNetL": "افتح NetTools ←", "linksPortalH": "البوابة الرئيسية", "linksPortalP": "كل التطبيقات: NetTools و Job Hunt Hub وتطبيق HR وباني السيرة الذاتية.", "linksPortalL": "افتح البوابة ←", "linksYtH": "قناة يوتيوب", "linksYtP": "«شبكات مع عمرو» — شرح Subnetting والشبكات بالعربي، فيديو 8–10 دقائق كل أسبوع.", "linksYtNote": "الفيديو الأول: «إيه هو الـ Subnetting؟ شرح من الصفر» — قريباً.", "statsAria": "الإحصائيات", "footApps": "بوابة التطبيقات", "certAplus": "(امتحانان)", "salCertBold": "الشهادات لا تضيف علاوة أجر موثقة"}, "en": {"pageTitle": "Learn CCNA — Amr Mahdey", "pageDesc": "Free site to learn CCNA 200-301: learning path, Subnetting calculator, question bank, exam simulator, and a weekly study plan.", "xnavAria": "Amr Mahdey's sites", "xnavBrand": "Amr Mahdey <span>• Apps</span>", "xnavCcna": "Learn CCNA", "xnavCv": "CV Builder", "xnavJob": "Job Search", "xnavHr": "HR & Personnel", "xnavTools": "Free Tools", "xnavPortfolio": "Portfolio", "xnavStore": "Apps Store", "xnavEnglish": "Learn English", "brand": "Networks with Amr <span>CCNA</span>", "navPath": "Learning path", "navCalc": "Subnetting", "navQuiz": "Practice", "navExam": "Exam", "navPlan": "Study plan", "navCareer": "Career & salary", "themeToDark": "🌙 Dark", "themeToLight": "☀️ Light", "heroTitle": "Learn <span>CCNA 200-301</span> — from zero to the exam", "heroLead": "A completely free site: an organized learning path, a Subnetting calculator, a question bank, and an exam simulator — no sign-up, no payment, and it runs in the browser on mobile and computer.", "heroCta1": "Start practicing in NetTools →", "heroCta2": "All apps", "stat1": "documented CCNA questions in the question bank", "stat2": "topics — from Subnetting to Automation", "stat3": "questions in the full exam simulator", "stat4": "CCNA 200-301 exam fee", "pathH2": "🗺️ Learning path — 6 steps in order", "pathLead": "Don’t start by memorizing. Follow this order, and each step has a tool to practice with in NetTools.", "step1h": "Network basics & OSI", "step1p": "What is a network? The seven OSI layers, TCP/IP, and the difference between a Switch and a Router. <span class=\"tag\">164 questions in the question bank</span>", "step2h": "IP addresses & Subnetting", "step2p": "The most important step in all of CCNA. Learn the rule: hosts = 2^(32 − mask) − 2. Example: 192.168.1.10/26 = <b>62 hosts</b>. <span class=\"tag\">320 questions</span>", "step3h": "VLANs & Switching", "step3p": "The default VLAN is 1, Trunk, and Spanning Tree. Try it in the VLAN lab. <span class=\"tag\">136 questions</span>", "step4h": "Routing & OSPF", "step4p": "Static Routing first, then OSPF — the most important routing protocol in the exam. <span class=\"tag\">OSPF: 181 questions · Routing: 184</span>", "step5h": "ACLs, NAT & Security", "step5p": "Access Control Lists, Network Address Translation (NAT), and network security basics. <span class=\"tag\">ACLs: 190 · NAT: 180 · Security: 144</span>", "step6h": "IPv6, Automation & Services", "step6p": "IPv6 addresses are 128 bits long, plus IP services and network automation — automation was already in v1.1, so it is not new in v2.0; what is new in v2.0 is the AI in network operations domain, OSPFv3, VRRP, DNS record troubleshooting, SFTP/SCP, IPsec VPN networks, and Layer 2 security. <span class=\"tag\">IPv6: 270 · Automation: 137 · IP Services: 137</span>", "noteBank": "💡 Question counts are from the CCNA question bank in NetTools after the round-30 expansion: from 200 to <b>2,198 documented questions</b> in 14 topics, each question with four options and an explanation in Arabic and Italian.", "calcH2": "🧮 Subnetting calculator — try it yourself", "calcLead": "Type any IP address and mask, and the calculator shows the network, broadcast and host count. All calculations happen on your device — no server.", "calcIpLabel": "IP address", "calcCidrLabel": "CIDR (/mask)", "calcBtn": "Calculate", "calcNote": "The rule: usable hosts = 2^(32 − mask) − 2 (we subtract the network address and the broadcast address). Example: /26 means 2^6 = 64 addresses, minus 2 = <b>62 hosts</b>. For /31 there are two special cases (RFC 3021) and for /32 a single address only — the calculator shows that.", "calcMask": "Subnet mask (Mask)", "calcNetwork": "Network address", "calcBroadcast": "Broadcast address", "calcWildcard": "Wildcard address", "calcTotal": "Total addresses", "calcHosts": "Usable hosts", "calcFirst": "First host", "calcLast": "Last host", "calcClass": "Address class", "calcType": "Address type", "calcErr": "Invalid IP address or CIDR out of range — enter 4 numbers between 0 and 255 separated by dots (example: 192.168.1.10) and a CIDR between 0 and 32.", "calcNote31": "/31 is a special case (RFC 3021): both addresses are usable, with no network or broadcast address.", "calcNote32": "/32 is a single host address only.", "quizH2": "✏️ Practice now — the full question bank", "quizLead": "The full bank is right here on the site — ", "bankLoading": "Loading the question bank…", "bankCountsTpl": "Full bank: <b>{total} questions</b> · in v2.0 mode: <b>{v2} questions</b> (52 v1.1 questions excluded in v2.0 mode)", "quizModeLabel": "Exam mode", "quizModeV2": "v2.0 (from 3 February 2027) — 2,146 questions", "quizModeAll": "All questions — 2,198 questions", "dailySizeLabel": "Daily set size", "size20": "20 questions", "size25": "25 questions", "size30": "30 questions", "size50": "50 questions", "startDaily": "Start today's set", "startRandom": "Random practice", "bankLink": "Full question bank in NetTools →", "quizIntro": "Choose the daily set size (20 / 25 / 30 / 50 — default 25), then press “Start today's set” or “Random practice”. Today's set is fixed for the same day, so you can continue it any time.", "progXp": "⭐ Experience points (XP)", "progStreak": "🔥 Streak (days)", "progAnswered": "Questions answered", "progCorrect": "Correct answers", "progSets": "Sets completed", "qOfTpl": "Question {i} of {n}", "nextQ": "Next question →", "correctMsg": "✅ Correct! ", "wrongMsg": "❌ The correct answer is highlighted in green. ", "finished": "Done! 🎉", "scoreTpl": "Your result: {s} out of {t}", "scorePerfect": " — Excellent, you're ready for the full bank!", "scoreGood": " — Very good, review your mistakes and keep going.", "scoreRetry": " — Review the explanations and try again.", "reviewH": "Answer review", "yourAnswer": "Your answer:", "correctAnswer": "Correct answer:", "notAnswered": "— not answered —", "bankErr": "Could not load the question bank (2,198 questions) — check your connection and reload the page. The calculator and the rest of the site work normally.", "bankUnavailable": "The question bank is not available right now.", "examH2": "🎓 Exam simulator & real exam information", "examLead": "Practice under real exam conditions before you pay any money.", "simH": "Exam simulator in NetTools", "simQ": "<b>60 questions</b> — 10 questions for each CCNA domain", "simTimer": "A <b>90-minute</b> timer, and passing is <b>48/60</b>", "simReport": "A report after the exam with your score in each domain + a full review of the answers", "simOral": "Oral exam simulator: 36 explanation questions, and a weekly challenge with a daily question set (25 by default)", "simWarn": "⚠️ Note: “60 questions / 90 minutes / pass at 48” are the rules of the practice simulator here only — not Cisco's rules. The real exam is 120 minutes, and Cisco does not publish a question count or a passing score — the result is “pass / fail” only, and it appears online within 48 hours.", "simBtn": "Open the exam simulator →", "realH": "The real exam — CCNA 200-301", "thExam": "Exam", "thFee": "Fee", "thDur": "Duration & validity", "thVer": "Version", "thPlace": "Exam location", "realExam": "200-301 CCNA — one exam, no prerequisites", "realFee": "$300 (US list price; varies by currency and taxes — check when booking)", "realDur": "120 minutes · Certificate valid for 3 years", "realVer": "v1.1 last test date <span class=\"nw\">2 February 2027</span> · <b>v2.0 from <span class=\"nw\">3 February 2027</span></b> (same code 200-301)", "realPlace": "Pearson VUE centers in Egypt or OnVUE online with proctoring", "realSource": "Source: Cisco's official page + documented research reports (29 November 2026). Prices change — check when booking.", "domainsH": "📋 The five v2.0 exam domains — from 3 February 2027", "domainsLead": "The new exam has 5 domains instead of 6, and 29 topics. Split your study time by domain:", "thDomain": "Domain", "thKey": "What matters most in it", "dom1n": "1. Network Infrastructure & Connectivity", "dom1d": "Troubleshooting cable and interface faults, IPv4 and IPv6, Wi-Fi, DHCPv4", "dom2n": "2. Switching & Network Access", "dom2d": "VLANs, Trunk, LACP and SVI, show, ping and traceroute commands, Rapid PVST+", "dom3n": "3. IP Routing", "dom3d": "Reading the routing table, static routing, OSPFv2 and OSPFv3, HSRP and VRRP", "dom4n": "4. Network Services & Security", "dom4d": "AAA, NAT/PAT, DNS, IPsec VPN, ACLs and Layer 2 security", "dom5n": "5. AI, Network Operations & Management", "dom5d": "Agentic AI, choosing a Prompt, SNMP, Ansible and syslog", "domainsSource": "Source: the official CCNA v2.0 topics page on Cisco Learning Network (re-checked 30 November 2026 — the page lists the domains and topics and shows no weight percentages, so check the official topics file before booking, because Cisco may change the topics at any time).", "changesH": "🔄 What changes in v2.0? (from 3 February 2027)", "changesNew": "<b>New or expanded:</b> a full domain for AI in network operations and choosing a suitable Prompt; OSPFv3 for IPv6 alongside OSPFv2; the VRRP protocol alongside HSRP; troubleshooting DNS records (A, AAAA, CNAME, MX, NS, PTR); secure file transfer SFTP/SCP; IPsec VPN networks; and Layer 2 security (DHCP snooping, Storm control, RA guard, Port security).", "changesGone": "<b>No longer listed in the v2.0 topics list:</b> Quality of Service (QoS), the NTP time protocol, REST APIs, the JSON format, and SDN architecture. (Cisco itself says the topics are a general guide and other related topics may appear in the exam — so do not take the removal as a final promise. And this list comes from independent summaries of the official v2.0 file, not from the text of Cisco's page read directly.)", "changesAdvice": "<b>My advice:</b> if you will take the exam before 3 February 2027, study v1.1 (the six-step path above). If your date is after that, focus on the five new domains — especially the first and second.", "examDayH": "🪪 Exam day — get ready", "examDayLead": "<b>At a Pearson VUE center or online (OnVUE), the rules are from Cisco and Pearson VUE:</b>", "examDay1": "A valid, unexpired government ID, with the name on it exactly matching the name on your booking — any name mismatch may cancel your exam and you lose the fee.", "examDay2": "Online: a closed room with a closed door, completely alone in the room, a clean desk with no books, papers or pens within reach, and extra screens disconnected and off.", "examDay3": "Start check-in 30 minutes before your appointment — waiting for the proctor can take up to 30 minutes, so do not leave the session.", "examDay4": "Try the System Test beforehand on the same device and network you will use on exam day, and close all unnecessary applications.", "examDay5": "If you fail, wait 5 calendar days before retaking the exam. If you pass, your certificate is valid for 3 years; to renew it, pass the current exam or a higher one, or collect 30 continuing-education hours.", "examDay6": "Safety option: Exam Safeguard Plus for $450 gives you a second attempt if you do not pass the first within 90 days. An exam voucher for $300 is valid for 365 days from purchase.", "examDaySource": "Source: Cisco's official certification page + Cisco's FAQ for online testing. Prices change — check when booking.", "planH2": "📅 8-week study plan — one hour a day", "planLead": "A suggested plan (not Cisco's official plan): one hour of study + questions every day, and a practice exam at the end.", "week1b": "Week 1", "week2b": "Week 2", "week3b": "Week 3", "week4b": "Week 4", "week5b": "Week 5", "week6b": "Week 6", "week7b": "Week 7", "week8b": "Week 8", "week1": "Network basics and the OSI model — and solve the OSI questions (164 questions in the bank).", "week2": "IP addresses and Subnetting — memorize the rule and practice with the calculator above every day.", "week3": "VLANs, Switching and Spanning Tree — the VLAN lab in NetTools.", "week4": "Routing and OSPF — understand cost and Areas, and solve the OSPF questions.", "week5": "ACLs, NAT and network security — write rules yourself and try them.", "week6": "IPv6 and IP services — review the difference between IPv4 and IPv6.", "week7": "Automation and programming basics for networks — and in v2.0 add: agentic AI basics in network operations and how to choose a suitable Prompt, plus SNMP, Ansible and syslog. Review the official v2.0 topics page before you start this week.", "week8": "Full review + the complete exam simulator (60 questions / 90 minutes) — if you score 48 or more, you are ready to book.", "planTip": "💡 A tried tip: solving questions is what fixes the information, not reading alone. After each lesson, solve 10 questions on the same topic before moving to the next one.", "careerH2": "💼 After CCNA — work & salary", "careerLead": "Documented numbers from job-market research (November 2026) — a salary ladder, minimum first, with no invented number.", "ladderH": "Salary ladder in Egypt (IT support — starting)", "lad1": "Starts at <b>EGP 5,000, 7,000 or 8,500</b> depending on the company", "lad2": "<b>EGP 8,500</b> is the legal minimum for the private sector from <b>1 January 2027</b>", "lad3": "Climbs gradually to <b>EGP 15,000</b>, and sometimes <b>20,000</b> after one or two years of experience", "lad4": "Separate track: BPO in English (B2/C1) — <b>EGP 19,000–19,500 net</b> including incentives", "lad5": "⚠️ <b>Certificates add no documented pay premium</b> — the calculator adds nothing for certificates; what raises the salary is practical experience and English.", "salFallbackNote": "Could not load the salary ladder file — the numbers shown above are the backup copy from the same source.", "salGulfH": "The Gulf — IT support (indicative numbers)", "thCountry": "Country", "thSalary": "Monthly salary", "thNote": "Note", "salLowConf": " (low confidence — indicative only)", "salSource": "Source: the career-path simulator in Job Hunt Hub (DEF_RANGES — the authoritative source); Gulf numbers are indicative and change by ad and experience — check the ad itself before applying.", "salMinLine": "<b>EGP 8,500</b> is the legal minimum for the private sector from <b>1 January 2027</b>", "certH": "Certificate costs (US list, 2026)", "thCert": "Certificate", "certWarn": "⚠️ $548 for A+ alone equals several months of an Egyptian starting salary — do not pay before you confirm that the ads you target actually ask for it. And if your goal is networking only, consider skipping A+ and going to CCNA (one exam).", "sourcesH": "📚 Official free sources only — don't pay before you try the free ones", "src1": "<b>Official exam topics page (PDF):</b> your first and last study map — every exam question goes back to it.", "src2": "<b>Cisco Networking Academy:</b> free self-paced courses — Networking Basics (22 hours), Introduction to Cybersecurity (6 hours), Python Essentials 1 (30 hours), Getting Started with Cisco Packet Tracer (2 hours), and the full CCNA path of 3 courses.", "src3": "<b>Packet Tracer:</b> Cisco's free network simulator — download it with a free NetAcad account, and practice every exam command on it.", "src4": "<b>Cisco Learning Network:</b> Cisco's official community — ask questions, and read the experiences of people who passed the exam.", "src5": "<b>Cisco U.:</b> the CCNA learning path with study plans, assessments and hands-on labs — with a free tier.", "src6": "<b>The official book (paid):</b> CCNA 200-301 Official Cert Guide by Wendell Odom (Cisco Press) — check its price in the store before buying.", "sourcesTip": "Cisco's own advice: focus on the official exam topics and their weights, and practice on real devices or simulation — you do not pass CCNA by reading alone.", "linksH2": "🔗 Continue from here", "linksNetH": "NetTools", "linksNetP": "The full question bank (2,198 questions), the exam simulator, the labs, and the network calculators.", "linksNetL": "Open NetTools →", "linksPortalH": "Main portal", "linksPortalP": "All the apps: NetTools, Job Hunt Hub, the HR app, and the CV Builder.", "linksPortalL": "Open the portal →", "linksYtH": "YouTube channel", "linksYtP": "«شبكات مع عمرو» — Subnetting and networking explained in Arabic, one 8–10 minute video every week.", "linksYtNote": "First video: “What is Subnetting? Explained from zero” — coming soon.", "statsAria": "Statistics", "footApps": "Apps portal", "certAplus": "(2 exams)", "salCertBold": "Certificates add no documented pay premium"}, "fr": {"pageTitle": "Apprendre CCNA — Amr Mahdey", "pageDesc": "Site gratuit pour apprendre CCNA 200-301 : parcours d’apprentissage, calculatrice de Subnetting, banque de questions, simulateur d’examen et plan d’étude hebdomadaire.", "xnavAria": "Sites d’Amr Mahdey", "xnavBrand": "Amr Mahdey <span>• Applis</span>", "xnavCcna": "Apprendre CCNA", "xnavCv": "Créateur de CV", "xnavJob": "Recherche d’emploi", "xnavHr": "RH & Personnel", "xnavTools": "Outils gratuits", "xnavPortfolio": "Portfolio", "xnavStore": "Boutique d’applis", "xnavEnglish": "Apprendre l’anglais", "brand": "Réseaux avec Amr <span>CCNA</span>", "navPath": "Parcours", "navCalc": "Subnetting", "navQuiz": "S’entraîner", "navExam": "Examen", "navPlan": "Plan d’étude", "navCareer": "Carrière & salaire", "themeToDark": "🌙 Sombre", "themeToLight": "☀️ Clair", "heroTitle": "Apprenez <span>CCNA 200-301</span> — de zéro à l’examen", "heroCta1": "Commencer à s’entraîner dans NetTools →", "heroCta2": "Toutes les applis", "stat1": "questions CCNA documentées dans la banque de questions", "stat2": "sujets — du Subnetting à l’automatisation", "stat3": "questions dans le simulateur d’examen complet", "stat4": "Frais d’examen CCNA 200-301", "pathH2": "🗺️ Parcours d’apprentissage — 6 étapes dans l’ordre", "step1h": "Bases des réseaux & OSI", "step2h": "Adresses IP & Subnetting", "step3h": "VLAN & Commutation", "step4h": "Routage & OSPF", "step5h": "ACL, NAT & Sécurité", "step6h": "IPv6, Automatisation & Services", "calcH2": "🧮 Calculatrice de Subnetting — essayez vous-même", "calcIpLabel": "Adresse IP", "calcCidrLabel": "CIDR (/masque)", "calcBtn": "Calculer", "calcMask": "Masque de sous-réseau", "calcNetwork": "Adresse réseau", "calcBroadcast": "Adresse de diffusion", "calcWildcard": "Adresse wildcard", "calcTotal": "Adresses totales", "calcHosts": "Hôtes utilisables", "calcFirst": "Premier hôte", "calcLast": "Dernier hôte", "calcClass": "Classe d’adresse", "calcType": "Type d’adresse", "calcErr": "Adresse IP invalide ou CIDR hors plage — saisissez 4 nombres entre 0 et 255 séparés par des points (exemple : 192.168.1.10) et un CIDR entre 0 et 32.", "calcNote31": "/31 est un cas spécial (RFC 3021) : les deux adresses sont utilisables, sans adresse réseau ni diffusion.", "calcNote32": "/32 est une seule adresse d’hôte.", "quizH2": "✏️ Entraînez-vous — la banque de questions complète", "bankLoading": "Chargement de la banque de questions…", "bankCountsTpl": "Banque complète : <b>{total} questions</b> · en mode v2.0 : <b>{v2} questions</b> (52 questions v1.1 exclues en mode v2.0)", "quizModeLabel": "Mode d’examen", "quizModeV2": "v2.0 (depuis le 3 février 2027) — 2 146 questions", "quizModeAll": "Toutes les questions — 2 198 questions", "dailySizeLabel": "Taille du lot quotidien", "size20": "20 questions", "size25": "25 questions", "size30": "30 questions", "size50": "50 questions", "startDaily": "Commencer le lot du jour", "startRandom": "Entraînement aléatoire", "bankLink": "Banque de questions complète dans NetTools →", "progXp": "⭐ Points d’expérience (XP)", "progStreak": "🔥 Série (jours)", "progAnswered": "Questions répondues", "progCorrect": "Bonnes réponses", "progSets": "Lots terminés", "qOfTpl": "Question {i} sur {n}", "nextQ": "Question suivante →", "correctMsg": "✅ Correct ! ", "wrongMsg": "❌ La bonne réponse est surlignée en vert. ", "finished": "Terminé ! 🎉", "scoreTpl": "Votre résultat : {s} sur {t}", "scorePerfect": " — Excellent, vous êtes prêt pour la banque complète !", "scoreGood": " — Très bien, revoyez vos erreurs et continuez.", "scoreRetry": " — Revoyez les explications et réessayez.", "reviewH": "Révision des réponses", "yourAnswer": "Votre réponse :", "correctAnswer": "Bonne réponse :", "notAnswered": "— sans réponse —", "bankUnavailable": "La banque de questions n’est pas disponible pour le moment.", "examH2": "🎓 Simulateur d’examen & informations sur le vrai examen", "simH": "Simulateur d’examen dans NetTools", "simBtn": "Ouvrir le simulateur d’examen →", "realH": "Le vrai examen — CCNA 200-301", "thExam": "Examen", "thFee": "Frais", "thDur": "Durée & validité", "thVer": "Version", "thPlace": "Lieu d’examen", "domainsH": "📋 Les cinq domaines de l’examen v2.0 — depuis le 3 février 2027", "thDomain": "Domaine", "thKey": "L’essentiel", "changesH": "🔄 Qu’est-ce qui change en v2.0 ? (depuis le 3 février 2027)", "examDayH": "🪪 Jour d’examen — préparez-vous", "planH2": "📅 Plan d’étude de 8 semaines — une heure par jour", "week1b": "Semaine 1", "week2b": "Semaine 2", "week3b": "Semaine 3", "week4b": "Semaine 4", "week5b": "Semaine 5", "week6b": "Semaine 6", "week7b": "Semaine 7", "week8b": "Semaine 8", "careerH2": "💼 Après CCNA — travail & salaire", "ladderH": "Échelle des salaires en Égypte (support IT — début)", "salFallbackNote": "Impossible de charger le fichier de l’échelle des salaires — les chiffres ci-dessus sont la copie de secours de la même source.", "salGulfH": "Le Golfe — support IT (chiffres indicatifs)", "thCountry": "Pays", "thSalary": "Salaire mensuel", "thNote": "Note", "salLowConf": " (faible confiance — indicatif seulement)", "certH": "Coûts des certifications (liste US, 2026)", "thCert": "Certification", "sourcesH": "📚 Sources officielles gratuites uniquement — ne payez pas avant d’avoir essayé le gratuit", "linksH2": "🔗 Continuez d’ici", "linksNetH": "NetTools", "linksNetL": "Ouvrir NetTools →", "linksPortalH": "Portail principal", "linksPortalL": "Ouvrir le portail →", "linksYtH": "Chaîne YouTube", "statsAria": "Statistiques", "footApps": "Portail des applis", "certAplus": "(2 examens)", "salCertBold": "Les certifications n’ajoutent aucune prime salariale documentée"}, "it": {"pageTitle": "Impara CCNA — Amr Mahdey", "pageDesc": "Sito gratuito per imparare CCNA 200-301: percorso di studio, calcolatrice Subnetting, banca di domande, simulatore d’esame e piano di studio settimanale.", "xnavAria": "Siti di Amr Mahdey", "xnavBrand": "Amr Mahdey <span>• App</span>", "xnavCcna": "Impara CCNA", "xnavCv": "Creatore di CV", "xnavJob": "Ricerca lavoro", "xnavHr": "HR e Personale", "xnavTools": "Strumenti gratuiti", "xnavPortfolio": "Portfolio", "xnavStore": "Store delle app", "xnavEnglish": "Impara l’inglese", "brand": "Reti con Amr <span>CCNA</span>", "navPath": "Percorso", "navCalc": "Subnetting", "navQuiz": "Esercitati", "navExam": "Esame", "navPlan": "Piano di studio", "navCareer": "Lavoro e stipendio", "themeToDark": "🌙 Scuro", "themeToLight": "☀️ Chiaro", "heroTitle": "Impara <span>CCNA 200-301</span> — da zero all’esame", "heroCta1": "Inizia a esercitarti in NetTools →", "heroCta2": "Tutte le app", "stat1": "domande CCNA documentate nella banca delle domande", "stat2": "argomenti — dal Subnetting all’automazione", "stat3": "domande nel simulatore d’esame completo", "stat4": "Costo dell’esame CCNA 200-301", "pathH2": "🗺️ Percorso di studio — 6 passi in ordine", "step1h": "Basi di rete e OSI", "step2h": "Indirizzi IP e Subnetting", "step3h": "VLAN e Switching", "step4h": "Routing e OSPF", "step5h": "ACL, NAT e Sicurezza", "step6h": "IPv6, Automazione e Servizi", "calcH2": "🧮 Calcolatrice Subnetting — provala tu stesso", "calcIpLabel": "Indirizzo IP", "calcCidrLabel": "CIDR (/mask)", "calcBtn": "Calcola", "calcMask": "Subnet mask", "calcNetwork": "Indirizzo di rete", "calcBroadcast": "Indirizzo broadcast", "calcWildcard": "Indirizzo wildcard", "calcTotal": "Indirizzi totali", "calcHosts": "Host utilizzabili", "calcFirst": "Primo host", "calcLast": "Ultimo host", "calcClass": "Classe dell’indirizzo", "calcType": "Tipo di indirizzo", "calcErr": "Indirizzo IP non valido o CIDR fuori intervallo — inserisci 4 numeri tra 0 e 255 separati da punti (esempio: 192.168.1.10) e un CIDR tra 0 e 32.", "calcNote31": "/31 è un caso speciale (RFC 3021): entrambi gli indirizzi sono utilizzabili, senza indirizzo di rete o broadcast.", "calcNote32": "/32 è un solo indirizzo host.", "quizH2": "✏️ Esercitati ora — la banca delle domande completa", "bankLoading": "Caricamento della banca delle domande…", "bankCountsTpl": "Banca completa: <b>{total} domande</b> · in modalità v2.0: <b>{v2} domande</b> (52 domande v1.1 escluse in modalità v2.0)", "quizModeLabel": "Modalità d’esame", "quizModeV2": "v2.0 (dal 3 febbraio 2027) — 2.146 domande", "quizModeAll": "Tutte le domande — 2.198 domande", "dailySizeLabel": "Dimensione del set giornaliero", "size20": "20 domande", "size25": "25 domande", "size30": "30 domande", "size50": "50 domande", "startDaily": "Inizia il set di oggi", "startRandom": "Esercizio casuale", "bankLink": "Banca delle domande completa in NetTools →", "progXp": "⭐ Punti esperienza (XP)", "progStreak": "🔥 Serie (giorni)", "progAnswered": "Domande con risposta", "progCorrect": "Risposte corrette", "progSets": "Set completati", "qOfTpl": "Domanda {i} di {n}", "nextQ": "Domanda successiva →", "correctMsg": "✅ Corretto! ", "wrongMsg": "❌ La risposta corretta è evidenziata in verde. ", "finished": "Fatto! 🎉", "scoreTpl": "Il tuo risultato: {s} su {t}", "scorePerfect": " — Ottimo, sei pronto per la banca completa!", "scoreGood": " — Molto bene, rivedi gli errori e continua.", "scoreRetry": " — Rileggi le spiegazioni e riprova.", "reviewH": "Revisione delle risposte", "yourAnswer": "La tua risposta:", "correctAnswer": "Risposta corretta:", "notAnswered": "— senza risposta —", "bankUnavailable": "La banca delle domande non è disponibile al momento.", "examH2": "🎓 Simulatore d’esame e informazioni sull’esame reale", "simH": "Simulatore d’esame in NetTools", "simBtn": "Apri il simulatore d’esame →", "realH": "L’esame reale — CCNA 200-301", "thExam": "Esame", "thFee": "Costo", "thDur": "Durata e validità", "thVer": "Versione", "thPlace": "Luogo d’esame", "domainsH": "📋 I cinque domini dell’esame v2.0 — dal 3 febbraio 2027", "thDomain": "Dominio", "thKey": "Cosa conta di più", "changesH": "🔄 Cosa cambia in v2.0? (dal 3 febbraio 2027)", "examDayH": "🪪 Giorno dell’esame — preparati", "planH2": "📅 Piano di studio di 8 settimane — un’ora al giorno", "week1b": "Settimana 1", "week2b": "Settimana 2", "week3b": "Settimana 3", "week4b": "Settimana 4", "week5b": "Settimana 5", "week6b": "Settimana 6", "week7b": "Settimana 7", "week8b": "Settimana 8", "careerH2": "💼 Dopo CCNA — lavoro e stipendio", "ladderH": "Scala stipendiale in Egitto (supporto IT — inizio)", "salFallbackNote": "Impossibile caricare il file della scala stipendiale — i numeri sopra sono la copia di riserva della stessa fonte.", "salGulfH": "Il Golfo — supporto IT (numeri indicativi)", "thCountry": "Paese", "thSalary": "Stipendio mensile", "thNote": "Nota", "salLowConf": " (bassa affidabilità — solo indicativo)", "certH": "Costi delle certificazioni (listino USA, 2026)", "thCert": "Certificazione", "sourcesH": "📚 Solo fonti ufficiali gratuite — non pagare prima di provare quelle gratuite", "linksH2": "🔗 Continua da qui", "linksNetH": "NetTools", "linksNetL": "Apri NetTools →", "linksPortalH": "Portale principale", "linksPortalL": "Apri il portale →", "linksYtH": "Canale YouTube", "statsAria": "Statistiche", "footApps": "Portale delle app", "certAplus": "(2 esami)", "salCertBold": "Le certificazioni non aggiungono alcun premio salariale documentato"}, "es": {"pageTitle": "Aprende CCNA — Amr Mahdey", "pageDesc": "Sitio gratuito para aprender CCNA 200-301: ruta de aprendizaje, calculadora de Subnetting, banco de preguntas, simulador de examen y plan de estudio semanal.", "xnavAria": "Sitios de Amr Mahdey", "xnavBrand": "Amr Mahdey <span>• Apps</span>", "xnavCcna": "Aprende CCNA", "xnavCv": "Creador de CV", "xnavJob": "Búsqueda de empleo", "xnavHr": "RR. HH. y Personal", "xnavTools": "Herramientas gratuitas", "xnavPortfolio": "Portafolio", "xnavStore": "Tienda de apps", "xnavEnglish": "Aprende inglés", "brand": "Redes con Amr <span>CCNA</span>", "navPath": "Ruta de aprendizaje", "navCalc": "Subnetting", "navQuiz": "Practica", "navExam": "Examen", "navPlan": "Plan de estudio", "navCareer": "Trabajo y salario", "themeToDark": "🌙 Oscuro", "themeToLight": "☀️ Claro", "heroTitle": "Aprende <span>CCNA 200-301</span> — de cero al examen", "heroCta1": "Empieza a practicar en NetTools →", "heroCta2": "Todas las apps", "stat1": "preguntas CCNA documentadas en el banco de preguntas", "stat2": "temas — de Subnetting a Automatización", "stat3": "preguntas en el simulador de examen completo", "stat4": "Tarifa del examen CCNA 200-301", "pathH2": "🗺️ Ruta de aprendizaje — 6 pasos en orden", "step1h": "Fundamentos de redes y OSI", "step2h": "Direcciones IP y Subnetting", "step3h": "VLAN y Switching", "step4h": "Routing y OSPF", "step5h": "ACL, NAT y Seguridad", "step6h": "IPv6, Automatización y Servicios", "calcH2": "🧮 Calculadora de Subnetting — pruébala tú mismo", "calcIpLabel": "Dirección IP", "calcCidrLabel": "CIDR (/máscara)", "calcBtn": "Calcular", "calcMask": "Máscara de subred", "calcNetwork": "Dirección de red", "calcBroadcast": "Dirección de difusión", "calcWildcard": "Dirección wildcard", "calcTotal": "Direcciones totales", "calcHosts": "Hosts utilizables", "calcFirst": "Primer host", "calcLast": "Último host", "calcClass": "Clase de dirección", "calcType": "Tipo de dirección", "calcErr": "Dirección IP no válida o CIDR fuera de rango — escribe 4 números entre 0 y 255 separados por puntos (ejemplo: 192.168.1.10) y un CIDR entre 0 y 32.", "calcNote31": "/31 es un caso especial (RFC 3021): ambas direcciones son utilizables, sin dirección de red ni de difusión.", "calcNote32": "/32 es una sola dirección de host.", "quizH2": "✏️ Practica ahora — el banco de preguntas completo", "bankLoading": "Cargando el banco de preguntas…", "bankCountsTpl": "Banco completo: <b>{total} preguntas</b> · en modo v2.0: <b>{v2} preguntas</b> (52 preguntas v1.1 excluidas en modo v2.0)", "quizModeLabel": "Modo de examen", "quizModeV2": "v2.0 (desde el 3 de febrero de 2027) — 2146 preguntas", "quizModeAll": "Todas las preguntas — 2198 preguntas", "dailySizeLabel": "Tamaño del lote diario", "size20": "20 preguntas", "size25": "25 preguntas", "size30": "30 preguntas", "size50": "50 preguntas", "startDaily": "Empezar el lote de hoy", "startRandom": "Práctica aleatoria", "bankLink": "Banco de preguntas completo en NetTools →", "progXp": "⭐ Puntos de experiencia (XP)", "progStreak": "🔥 Racha (días)", "progAnswered": "Preguntas respondidas", "progCorrect": "Respuestas correctas", "progSets": "Lotes completados", "qOfTpl": "Pregunta {i} de {n}", "nextQ": "Siguiente pregunta →", "correctMsg": "✅ ¡Correcto! ", "wrongMsg": "❌ La respuesta correcta está resaltada en verde. ", "finished": "¡Listo! 🎉", "scoreTpl": "Tu resultado: {s} de {t}", "scorePerfect": " — Excelente, ¡estás listo para el banco completo!", "scoreGood": " — Muy bien, revisa tus errores y sigue.", "scoreRetry": " — Repasa las explicaciones e inténtalo de nuevo.", "reviewH": "Revisión de respuestas", "yourAnswer": "Tu respuesta:", "correctAnswer": "Respuesta correcta:", "notAnswered": "— sin responder —", "bankUnavailable": "El banco de preguntas no está disponible ahora mismo.", "examH2": "🎓 Simulador de examen e información del examen real", "simH": "Simulador de examen en NetTools", "simBtn": "Abrir el simulador de examen →", "realH": "El examen real — CCNA 200-301", "thExam": "Examen", "thFee": "Tarifa", "thDur": "Duración y validez", "thVer": "Versión", "thPlace": "Lugar del examen", "domainsH": "📋 Los cinco dominios del examen v2.0 — desde el 3 de febrero de 2027", "thDomain": "Dominio", "thKey": "Lo más importante", "changesH": "🔄 ¿Qué cambia en v2.0? (desde el 3 de febrero de 2027)", "examDayH": "🪪 Día del examen — prepárate", "planH2": "📅 Plan de estudio de 8 semanas — una hora al día", "week1b": "Semana 1", "week2b": "Semana 2", "week3b": "Semana 3", "week4b": "Semana 4", "week5b": "Semana 5", "week6b": "Semana 6", "week7b": "Semana 7", "week8b": "Semana 8", "careerH2": "💼 Después de CCNA — trabajo y salario", "ladderH": "Escala salarial en Egipto (soporte de TI — inicio)", "salFallbackNote": "No se pudo cargar el archivo de la escala salarial — los números de arriba son la copia de respaldo de la misma fuente.", "salGulfH": "El Golfo — soporte de TI (cifras indicativas)", "thCountry": "País", "thSalary": "Salario mensual", "thNote": "Nota", "salLowConf": " (confianza baja — solo indicativo)", "certH": "Costos de las certificaciones (lista EE. UU., 2026)", "thCert": "Certificación", "sourcesH": "📚 Solo fuentes oficiales gratuitas — no pagues antes de probar las gratuitas", "linksH2": "🔗 Continúa desde aquí", "linksNetH": "NetTools", "linksNetL": "Abrir NetTools →", "linksPortalH": "Portal principal", "linksPortalL": "Abrir el portal →", "linksYtH": "Canal de YouTube", "statsAria": "Estadísticas", "footApps": "Portal de apps", "certAplus": "(2 exámenes)", "salCertBold": "Las certificaciones no añaden ninguna prima salarial documentada"}, "de": {"pageTitle": "CCNA lernen — Amr Mahdey", "pageDesc": "Kostenlose Seite zum Lernen von CCNA 200-301: Lernpfad, Subnetting-Rechner, Fragenbank, Prüfungssimulator und wöchentlicher Lernplan.", "xnavAria": "Websites von Amr Mahdey", "xnavBrand": "Amr Mahdey <span>• Apps</span>", "xnavCcna": "CCNA lernen", "xnavCv": "Lebenslauf-Ersteller", "xnavJob": "Jobsuche", "xnavHr": "HR & Personal", "xnavTools": "Kostenlose Tools", "xnavPortfolio": "Portfolio", "xnavStore": "App-Store", "xnavEnglish": "Englisch lernen", "brand": "Netzwerke mit Amr <span>CCNA</span>", "navPath": "Lernpfad", "navCalc": "Subnetting", "navQuiz": "Üben", "navExam": "Prüfung", "navPlan": "Lernplan", "navCareer": "Karriere & Gehalt", "themeToDark": "🌙 Dunkel", "themeToLight": "☀️ Hell", "heroTitle": "Lerne <span>CCNA 200-301</span> — von null bis zur Prüfung", "heroCta1": "In NetTools üben →", "heroCta2": "Alle Apps", "stat1": "dokumentierte CCNA-Fragen in der Fragenbank", "stat2": "Themen — von Subnetting bis Automatisierung", "stat3": "Fragen im vollständigen Prüfungssimulator", "stat4": "CCNA 200-301 Prüfungsgebühr", "pathH2": "🗺️ Lernpfad — 6 Schritte in Reihenfolge", "step1h": "Netzwerkgrundlagen & OSI", "step2h": "IP-Adressen & Subnetting", "step3h": "VLANs & Switching", "step4h": "Routing & OSPF", "step5h": "ACLs, NAT & Sicherheit", "step6h": "IPv6, Automatisierung & Dienste", "calcH2": "🧮 Subnetting-Rechner — probiere ihn selbst aus", "calcIpLabel": "IP-Adresse", "calcCidrLabel": "CIDR (/Maske)", "calcBtn": "Berechnen", "calcMask": "Subnetzmaske", "calcNetwork": "Netzwerkadresse", "calcBroadcast": "Broadcast-Adresse", "calcWildcard": "Wildcard-Adresse", "calcTotal": "Adressen gesamt", "calcHosts": "Nutzbare Hosts", "calcFirst": "Erster Host", "calcLast": "Letzter Host", "calcClass": "Adressklasse", "calcType": "Adresstyp", "calcErr": "Ungültige IP-Adresse oder CIDR außerhalb des Bereichs — gib 4 Zahlen zwischen 0 und 255, getrennt durch Punkte, ein (Beispiel: 192.168.1.10) und ein CIDR zwischen 0 und 32.", "calcNote31": "/31 ist ein Sonderfall (RFC 3021): Beide Adressen sind nutzbar, ohne Netzwerk- oder Broadcast-Adresse.", "calcNote32": "/32 ist nur eine einzelne Host-Adresse.", "quizH2": "✏️ Jetzt üben — die vollständige Fragenbank", "bankLoading": "Fragenbank wird geladen…", "bankCountsTpl": "Vollständige Bank: <b>{total} Fragen</b> · im v2.0-Modus: <b>{v2} Fragen</b> (52 v1.1-Fragen im v2.0-Modus ausgeschlossen)", "quizModeLabel": "Prüfungsmodus", "quizModeV2": "v2.0 (ab 3. Februar 2027) — 2.146 Fragen", "quizModeAll": "Alle Fragen — 2.198 Fragen", "dailySizeLabel": "Größe des Tagessets", "size20": "20 Fragen", "size25": "25 Fragen", "size30": "30 Fragen", "size50": "50 Fragen", "startDaily": "Tagesset starten", "startRandom": "Zufallsübung", "bankLink": "Vollständige Fragenbank in NetTools →", "progXp": "⭐ Erfahrungspunkte (XP)", "progStreak": "🔥 Serie (Tage)", "progAnswered": "Beantwortete Fragen", "progCorrect": "Richtige Antworten", "progSets": "Abgeschlossene Sets", "qOfTpl": "Frage {i} von {n}", "nextQ": "Nächste Frage →", "correctMsg": "✅ Richtig! ", "wrongMsg": "❌ Die richtige Antwort ist grün markiert. ", "finished": "Fertig! 🎉", "scoreTpl": "Dein Ergebnis: {s} von {t}", "scorePerfect": " — Ausgezeichnet, du bist bereit für die vollständige Bank!", "scoreGood": " — Sehr gut, überprüfe deine Fehler und mach weiter.", "scoreRetry": " — Lies die Erklärungen noch einmal und versuche es erneut.", "reviewH": "Antwortüberprüfung", "yourAnswer": "Deine Antwort:", "correctAnswer": "Richtige Antwort:", "notAnswered": "— nicht beantwortet —", "bankUnavailable": "Die Fragenbank ist gerade nicht verfügbar.", "examH2": "🎓 Prüfungssimulator & Informationen zur echten Prüfung", "simH": "Prüfungssimulator in NetTools", "simBtn": "Prüfungssimulator öffnen →", "realH": "Die echte Prüfung — CCNA 200-301", "thExam": "Prüfung", "thFee": "Gebühr", "thDur": "Dauer & Gültigkeit", "thVer": "Version", "thPlace": "Prüfungsort", "domainsH": "📋 Die fünf v2.0-Prüfungsbereiche — ab 3. Februar 2027", "thDomain": "Bereich", "thKey": "Das Wichtigste darin", "changesH": "🔄 Was ändert sich in v2.0? (ab 3. Februar 2027)", "examDayH": "🪪 Prüfungstag — bereite dich vor", "planH2": "📅 8-Wochen-Lernplan — eine Stunde am Tag", "week1b": "Woche 1", "week2b": "Woche 2", "week3b": "Woche 3", "week4b": "Woche 4", "week5b": "Woche 5", "week6b": "Woche 6", "week7b": "Woche 7", "week8b": "Woche 8", "careerH2": "💼 Nach CCNA — Arbeit & Gehalt", "ladderH": "Gehaltsleiter in Ägypten (IT-Support — Einstieg)", "salFallbackNote": "Gehaltsleiter-Datei konnte nicht geladen werden — die oben gezeigten Zahlen sind die Sicherungskopie aus derselben Quelle.", "salGulfH": "Der Golf — IT-Support (Richtwerte)", "thCountry": "Land", "thSalary": "Monatsgehalt", "thNote": "Hinweis", "salLowConf": " (geringe Aussagekraft — nur Richtwert)", "certH": "Zertifikatskosten (US-Liste, 2026)", "thCert": "Zertifikat", "sourcesH": "📚 Nur offizielle kostenlose Quellen — bezahle nichts, bevor du die kostenlosen probiert hast", "linksH2": "🔗 Hier weitermachen", "linksNetH": "NetTools", "linksNetL": "NetTools öffnen →", "linksPortalH": "Hauptportal", "linksPortalL": "Portal öffnen →", "linksYtH": "YouTube-Kanal", "statsAria": "Statistiken", "footApps": "App-Portal", "certAplus": "(2 Prüfungen)", "salCertBold": "Zertifikate bringen keine dokumentierte Gehaltsprämie"}, "tr": {"pageTitle": "CCNA Öğren — Amr Mahdey", "pageDesc": "CCNA 200-301 öğrenmek için ücretsiz site: öğrenme yolu, Subnetting hesaplayıcı, soru bankası, sınav simülatörü ve haftalık çalışma planı.", "xnavAria": "Amr Mahdey siteleri", "xnavBrand": "Amr Mahdey <span>• Uygulamalar</span>", "xnavCcna": "CCNA Öğren", "xnavCv": "CV Oluşturucu", "xnavJob": "İş Arama", "xnavHr": "İK ve Personel", "xnavTools": "Ücretsiz Araçlar", "xnavPortfolio": "Portföy", "xnavStore": "Uygulama Mağazası", "xnavEnglish": "İngilizce Öğren", "brand": "Amr ile Ağlar <span>CCNA</span>", "navPath": "Öğrenme yolu", "navCalc": "Subnetting", "navQuiz": "Pratik yap", "navExam": "Sınav", "navPlan": "Çalışma planı", "navCareer": "Kariyer ve maaş", "themeToDark": "🌙 Koyu", "themeToLight": "☀️ Açık", "heroTitle": "<span>CCNA 200-301</span> öğren — sıfırdan sınava", "heroCta1": "NetTools’ta pratik yapmaya başla →", "heroCta2": "Tüm uygulamalar", "stat1": "soru bankasındaki belgelenmiş CCNA sorusu", "stat2": "konu — Subnetting’ten Otomasyon’a", "stat3": "tam sınav simülatöründe soru", "stat4": "CCNA 200-301 sınav ücreti", "pathH2": "🗺️ Öğrenme yolu — sırayla 6 adım", "step1h": "Ağ temelleri ve OSI", "step2h": "IP adresleri ve Subnetting", "step3h": "VLAN’lar ve Switching", "step4h": "Routing ve OSPF", "step5h": "ACL, NAT ve Güvenlik", "step6h": "IPv6, Otomasyon ve Hizmetler", "calcH2": "🧮 Subnetting hesaplayıcı — kendin dene", "calcIpLabel": "IP adresi", "calcCidrLabel": "CIDR (/mask)", "calcBtn": "Hesapla", "calcMask": "Alt ağ maskesi", "calcNetwork": "Ağ adresi", "calcBroadcast": "Broadcast adresi", "calcWildcard": "Wildcard adresi", "calcTotal": "Toplam adres", "calcHosts": "Kullanılabilir host", "calcFirst": "İlk host", "calcLast": "Son host", "calcClass": "Adres sınıfı", "calcType": "Adres türü", "calcErr": "Geçersiz IP adresi veya aralık dışı CIDR — noktalarla ayrılmış 0 ile 255 arasında 4 sayı girin (örnek: 192.168.1.10) ve 0 ile 32 arasında bir CIDR.", "calcNote31": "/31 özel bir durumdur (RFC 3021): her iki adres de kullanılabilir, ağ veya broadcast adresi yoktur.", "calcNote32": "/32 yalnızca tek bir host adresidir.", "quizH2": "✏️ Şimdi pratik yap — tam soru bankası", "bankLoading": "Soru bankası yükleniyor…", "bankCountsTpl": "Tam banka: <b>{total} soru</b> · v2.0 modunda: <b>{v2} soru</b> (v2.0 modunda 52 v1.1 sorusu hariç)", "quizModeLabel": "Sınav modu", "quizModeV2": "v2.0 (3 Şubat 2027’den itibaren) — 2146 soru", "quizModeAll": "Tüm sorular — 2198 soru", "dailySizeLabel": "Günlük set boyutu", "size20": "20 soru", "size25": "25 soru", "size30": "30 soru", "size50": "50 soru", "startDaily": "Bugünkü seti başlat", "startRandom": "Rastgele pratik", "bankLink": "NetTools’ta tam soru bankası →", "progXp": "⭐ Deneyim puanı (XP)", "progStreak": "🔥 Seri (gün)", "progAnswered": "Cevaplanan sorular", "progCorrect": "Doğru cevaplar", "progSets": "Tamamlanan setler", "qOfTpl": "{n} sorudan {i}.", "nextQ": "Sonraki soru →", "correctMsg": "✅ Doğru! ", "wrongMsg": "❌ Doğru cevap yeşil ile işaretlendi. ", "finished": "Bitti! 🎉", "scoreTpl": "Sonucun: {t} üzerinden {s}", "scorePerfect": " — Mükemmel, tam banka için hazırsın!", "scoreGood": " — Çok iyi, hatalarını gözden geçir ve devam et.", "scoreRetry": " — Açıklamaları gözden geçir ve tekrar dene.", "reviewH": "Cevap incelemesi", "yourAnswer": "Cevabın:", "correctAnswer": "Doğru cevap:", "notAnswered": "— cevaplanmadı —", "bankUnavailable": "Soru bankası şu anda mevcut değil.", "examH2": "🎓 Sınav simülatörü ve gerçek sınav bilgileri", "simH": "NetTools’ta sınav simülatörü", "simBtn": "Sınav simülatörünü aç →", "realH": "Gerçek sınav — CCNA 200-301", "thExam": "Sınav", "thFee": "Ücret", "thDur": "Süre ve geçerlilik", "thVer": "Sürüm", "thPlace": "Sınav yeri", "domainsH": "📋 Beş v2.0 sınav alanı — 3 Şubat 2027’den itibaren", "thDomain": "Alan", "thKey": "İçindeki en önemli şey", "changesH": "🔄 v2.0’da ne değişiyor? (3 Şubat 2027’den itibaren)", "examDayH": "🪪 Sınav günü — hazırlan", "planH2": "📅 8 haftalık çalışma planı — günde bir saat", "week1b": "1. hafta", "week2b": "2. hafta", "week3b": "3. hafta", "week4b": "4. hafta", "week5b": "5. hafta", "week6b": "6. hafta", "week7b": "7. hafta", "week8b": "8. hafta", "careerH2": "💼 CCNA sonrası — iş ve maaş", "ladderH": "Mısır’da maaş merdiveni (BT desteği — başlangıç)", "salFallbackNote": "Maaş merdiveni dosyası yüklenemedi — yukarıdaki sayılar aynı kaynağın yedek kopyasıdır.", "salGulfH": "Körfez — BT desteği (gösterge niteliğindeki rakamlar)", "thCountry": "Ülke", "thSalary": "Aylık maaş", "thNote": "Not", "salLowConf": " (düşük güven — yalnızca gösterge)", "certH": "Sertifika maliyetleri (ABD listesi, 2026)", "thCert": "Sertifika", "sourcesH": "📚 Yalnızca resmi ücretsiz kaynaklar — ücretsiz olanları denemeden ödeme yapma", "linksH2": "🔗 Buradan devam et", "linksNetH": "NetTools", "linksNetL": "NetTools’u aç →", "linksPortalH": "Ana portal", "linksPortalL": "Portalı aç →", "linksYtH": "YouTube kanalı", "statsAria": "İstatistikler", "footApps": "Uygulama portalı", "certAplus": "(2 sınav)", "salCertBold": "Sertifikalar belgelenmiş bir maaş primi eklemez"}};;
+var SAL_AR={"hub": {"eg": {"role": "دعم فني / مكتب مساعدة (داخلي)", "val": "من 5,000 إلى 15,000 جنيه / شهرياً", "note": "سلم مرتبات، ليس رقماً واحداً ثابتاً: الشركات تبدأ من 5,000 / 7,000 / 8,500 — 8,500 هو الحد الأدنى القانوني من 1 يناير 2027 — ويصعد مع الخبرة والمهارات إلى 15,000؛ وأحياناً من 15,000 إلى 20,000 بخبرة سنة أو سنتين. إعلانات نوفمبر 2026. الشهادات «مفضلة»، ليست إلزامية."}, "egbpo": {"role": "دعم هاتفي BPO، إنجليزي B2/C1 (مثل Teleperformance)", "val": "من 19,000 إلى 19,500 جنيه صافي / شهرياً شامل الحوافز", "note": "لا تحتاج خبرة فنية أو شهادات. الأساسي حوالي 13,500 + الحوافز حوالي 5,500؛ المواصلات موفرة."}, "egfr": {"role": "BPO، فرنسي B2 + إنجليزي B1", "val": "حتى 31,975 جنيه صافي / شهرياً", "note": "علاوة لغة، ليست مرتب دعم فني عادي."}}, "gulf": {"sa": {"region": "السعودية", "role": "دعم فني", "note": "إعلان الرياض نوفمبر 2026، خبرة سنة وأكثر. الأدلة تقدر من 4,500 إلى 7,000؛ قاعدة Glassdoor من 6,000 إلى 12,000، المتوسط 8,000."}, "qa": {"region": "قطر", "role": "دعم فني / مكتب مساعدة", "note": "إعلان الدوحة. متوسط Indeed حوالي 4,214 (45 مرتباً، 4 نوفمبر 2026). الحد الأدنى القانوني 1,800 إجمالي حد أدنى، ليس مرتب دعم فني."}, "kw": {"region": "الكويت", "role": "دعم فني (خريج جديد)", "note": "لم يوجد إعلان دعم فني في نوفمبر 2026؛ أدلة عامة للخريجين الجدد، استرشادي فقط."}, "bh": {"region": "البحرين", "role": "دعم فني (مبتدئ)", "note": "لم يوجد إعلان في نوفمبر 2026؛ أدلة عامة: الخريجون الجدد من 200 إلى 450، استرشادي فقط."}}, "gulfCur": {"sa": "ريال سعودي (إجمالي / شهرياً)", "qa": "ريال قطري / شهرياً", "kw": "دينار كويتي / شهرياً", "bh": "دينار بحريني / شهرياً"}, "certNote": "الشهادات «مفضلة / Plus» في الإعلانات، ليست إلزامية، لذلك لا تضيف الحاسبة أي علاوة أجر لحملها. A+ وCCNA تظهران كميزة إضافية؛ وبعض الإعلانات تطلب إكمال دورات CCNA أو تدريباً، لا الشهادة نفسها."};
+var currentLang='en';
+function t(lang,key){var d=DICT[lang]||{};if(d[key]!=null)return d[key];if(DICT.en[key]!=null)return DICT.en[key];return DICT.ar[key]||'';}
+function tc(key){return t(currentLang,key);}
+function applyLang(lang){
+  if(LANGS.indexOf(lang)<0)lang='en';
+  currentLang=lang;
+  var r=document.documentElement;
+  r.lang=lang;r.dir=(lang==='ar')?'rtl':'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');el.innerHTML=t(lang,k);});
+  document.querySelectorAll('[data-i18n-aria]').forEach(function(el){var k=el.getAttribute('data-i18n-aria');el.setAttribute('aria-label',t(lang,k));});
+  document.title=t(lang,'pageTitle');
+  var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute('content',t(lang,'pageDesc'));
+  var ll=document.getElementById('langLabel');if(ll)ll.textContent=LANG_NAMES[lang]||lang;
+  updateLangMenu();updateThemeLabel();
+  try{localStorage.setItem('amr-lang-v1',lang);}catch(e){}
+  try{if(typeof window.amrStatsRender==='function')window.amrStatsRender();}catch(e){}
+  renderBankCounts();renderProg();renderSalary();
+  var co=document.getElementById('calcOut');if(co&&co.innerHTML)calcSubnet();
+  if(typeof quizActive!=='undefined'&&quizActive){showQ();renderExplain();}
+  else{var qb=document.getElementById('quizBox');if(qb)qb.innerHTML='<p>'+tc('quizIntro')+'</p>';}
+}
+function langMenuItems(){return Array.prototype.slice.call(document.querySelectorAll('#langMenu [role="menuitemradio"]'));}
+function updateLangMenu(){
+  var m=document.getElementById('langMenu');if(!m)return;
+  langMenuItems().forEach(function(it){
+    var on=it.getAttribute('data-lang')===currentLang;
+    it.setAttribute('aria-checked',on?'true':'false');
+    if(on)it.classList.add('on');else it.classList.remove('on');
   });
-  root.setAttribute('lang',lang);
-  root.setAttribute('dir',lang==='ar'?'rtl':'ltr');
+}
+function openLangMenu(){
+  var m=document.getElementById('langMenu'),b=document.getElementById('langBtn');
+  if(!m||!b)return;
+  m.hidden=false;b.setAttribute('aria-expanded','true');updateLangMenu();
+  var r=m.getBoundingClientRect();
+  var vw=(window.visualViewport&&window.visualViewport.width)||window.innerWidth||document.documentElement.clientWidth;
+  var dx=0;
+  if(r.right>vw-8)dx=(vw-8)-r.right;
+  if(r.left+dx<8)dx=8-r.left;
+  m.style.transform=dx?('translateX('+dx+'px)'):'';
+  var cur=m.querySelector('.on')||langMenuItems()[0];
+  if(cur)cur.focus();
+}
+function closeLangMenu(refocus){
+  var m=document.getElementById('langMenu'),b=document.getElementById('langBtn');
+  if(!m||!b||m.hidden)return;
+  m.hidden=true;b.setAttribute('aria-expanded','false');m.style.transform='';
+  if(refocus)b.focus();
+}
+function toggleLangMenu(ev){if(ev)ev.stopPropagation();var m=document.getElementById('langMenu');if(!m)return;if(m.hidden)openLangMenu();else closeLangMenu(false);}
+function selectLangMenu(l){applyLang(l);closeLangMenu(false);}
+document.addEventListener('click',function(ev){var w=(ev.target&&ev.target.closest)?ev.target.closest('.lang-wrap'):null;if(!w)closeLangMenu(false);});
+document.addEventListener('keydown',function(ev){
+  var m=document.getElementById('langMenu');if(!m||m.hidden)return;
+  if(ev.key==='Escape'){ev.preventDefault();closeLangMenu(true);return;}
+  if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){
+    ev.preventDefault();
+    var items=langMenuItems();if(!items.length)return;
+    var idx=items.indexOf(document.activeElement);
+    if(idx<0)idx=(ev.key==='ArrowDown')?-1:0;
+    var next=(ev.key==='ArrowDown')?(idx+1)%items.length:(idx-1+items.length)%items.length;
+    items[next].focus();
+  }
 });
+document.getElementById('langBtn').addEventListener('click',function(ev){toggleLangMenu(ev);});
+document.querySelectorAll('#langMenu [data-lang]').forEach(function(mi){mi.addEventListener('click',function(){selectLangMenu(this.getAttribute('data-lang'));});});
+/* Bank item in the active language (see header comment for the fallback rules). */
+function qLang(item){
+  if(!item)return{q:'',o:[],e:''};
+  if(currentLang==='it')return{q:item.qIt||item.q,o:item.oIt||item.o,e:item.eIt||item.eEn||item.e};
+  if(currentLang==='ar')return{q:item.q,o:item.o,e:item.e};
+  return{q:item.q,o:item.o,e:item.eEn||item.e};
+}
 
 /* ---------- subnetting calculator (subnetInfo from data/subnet-v1.js) ---------- */
 function calcSubnet(){
@@ -555,24 +641,24 @@ function calcSubnet(){
   const cidr=parseInt(document.getElementById('cidrIn').value,10);
   const r=subnetInfo(ip,cidr);
   if(r.error){
-    err.innerHTML='<div class="error">عنوان IP غير صحيح أو CIDR خارج النطاق — اكتب 4 أرقام بين 0 و 255 مفصولة بنقاط (مثال: 192.168.1.10) و CIDR بين 0 و 32.</div>';return;
+    err.innerHTML='<div class="error">'+esc(tc('calcErr'))+'</div>';return;
   }
   const total=Math.pow(2,32-cidr);
   let note='';
-  if(cidr===32){note='/32 عنوان مضيف واحد فقط.';}
-  else if(cidr===31){note='/31 حالة خاصة (RFC 3021): العنوانان قابلان للاستخدام، بلا عنوان شبكة أو بث.';}
+  if(cidr===32){note=tc('calcNote32');}
+  else if(cidr===31){note=tc('calcNote31');}
   out.innerHTML=
-    '<div class="row"><span>قناع الشبكة (Mask)</span><b>'+r.mask+'</b></div>'+
-    '<div class="row"><span>عنوان الشبكة (Network)</span><b>'+r.network+'</b></div>'+
-    '<div class="row"><span>عنوان البث (Broadcast)</span><b>'+r.broadcast+'</b></div>'+
-    '<div class="row"><span>عنوان Wildcard</span><b>'+r.wildcard+'</b></div>'+
-    '<div class="row"><span>إجمالي العناوين</span><b>'+total.toLocaleString('en-US')+'</b></div>'+
-    '<div class="row"><span>الأجهزة القابلة للاستخدام</span><b>'+r.hosts+'</b></div>'+
-    '<div class="row"><span>أول جهاز</span><b>'+r.first+'</b></div>'+
-    '<div class="row"><span>آخر جهاز</span><b>'+r.last+'</b></div>'+
-    '<div class="row"><span>فئة العنوان (Class)</span><b>'+r.cls+'</b></div>'+
-    '<div class="row"><span>نوع العنوان</span><b>'+r.type+'</b></div>'+
-    (note?'<div class="note">'+note+'</div>':'');
+    '<div class="row"><span>'+esc(tc('calcMask'))+'</span><b>'+r.mask+'</b></div>'+
+    '<div class="row"><span>'+esc(tc('calcNetwork'))+'</span><b>'+r.network+'</b></div>'+
+    '<div class="row"><span>'+esc(tc('calcBroadcast'))+'</span><b>'+r.broadcast+'</b></div>'+
+    '<div class="row"><span>'+esc(tc('calcWildcard'))+'</span><b>'+r.wildcard+'</b></div>'+
+    '<div class="row"><span>'+esc(tc('calcTotal'))+'</span><b>'+total.toLocaleString('en-US')+'</b></div>'+
+    '<div class="row"><span>'+esc(tc('calcHosts'))+'</span><b>'+r.hosts+'</b></div>'+
+    '<div class="row"><span>'+esc(tc('calcFirst'))+'</span><b>'+r.first+'</b></div>'+
+    '<div class="row"><span>'+esc(tc('calcLast'))+'</span><b>'+r.last+'</b></div>'+
+    '<div class="row"><span>'+esc(tc('calcClass'))+'</span><b>'+r.cls+'</b></div>'+
+    '<div class="row"><span>'+esc(tc('calcType'))+'</span><b>'+r.type+'</b></div>'+
+    (note?'<div class="note">'+esc(note)+'</div>':'');
 }
 
 /* ---------- full question bank (data/ccna-bank-v1.json) ---------- */
@@ -598,14 +684,14 @@ function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a
 function shuffled(arr,seed){const a=arr.slice();const r=mulberry32(seed);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
 function renderBankCounts(){
   const el=document.getElementById('bankCounts');if(!el)return;
-  if(!BANK){el.textContent='جارٍ تحميل بنك الأسئلة…';return;}
+  if(!BANK){el.textContent=tc('bankLoading');return;}
   const c=bankCounts();
-  el.innerHTML='البنك الكامل: <b>'+c.total.toLocaleString('en-US')+' سؤالاً</b> · في وضع v2.0: <b>'+c.v2.toLocaleString('en-US')+' سؤالاً</b> (52 سؤالاً من v1.1 مستبعدة في وضع v2.0)';
+  el.innerHTML=tc('bankCountsTpl').replace('{total}',c.total.toLocaleString('en-US')).replace('{v2}',c.v2.toLocaleString('en-US'));
 }
 function renderProg(){
   const p=lsGet(PROG_KEY)||{xp:0,streak:0,answered:0,correct:0,sets:0,lastDay:''};
   const el=document.getElementById('progLine');if(!el)return;
-  el.innerHTML='⭐ نقاط الخبرة (XP): <b>'+p.xp+'</b> · 🔥 الأيام المتتالية: <b>'+p.streak+'</b> · أسئلة مجابة: <b>'+p.answered+'</b> · إجابات صحيحة: <b>'+p.correct+'</b> · مجموعات مكتملة: <b>'+p.sets+'</b>';
+  el.innerHTML=tc('progXp')+': <b>'+p.xp+'</b> · '+tc('progStreak')+': <b>'+p.streak+'</b> · '+tc('progAnswered')+': <b>'+p.answered+'</b> · '+tc('progCorrect')+': <b>'+p.correct+'</b> · '+tc('progSets')+': <b>'+p.sets+'</b>';
 }
 function saveDaily(){
   if(quizKind!=='daily')return;
@@ -633,7 +719,7 @@ function initQuizUI(){
   const modeSel=document.getElementById('quizMode');if(modeSel)modeSel.value=currentMode();
   renderProg();
   if(!resumeDaily()){
-    document.getElementById('quizBox').innerHTML='<p>اختر حجم المجموعة اليومية (20 / 25 / 30 / 50 — الافتراضي 25)، ثم اضغط «ابدأ مجموعة اليوم» أو «تدريب عشوائي». أسئلة اليوم ثابتة لنفس اليوم، فتقدر تكملها في أي وقت.</p>';
+    document.getElementById('quizBox').innerHTML='<p>'+tc('quizIntro')+'</p>';
   }
 }
 function startDaily(){
@@ -661,10 +747,10 @@ function showQ(){
   const box=document.getElementById('quizBox');
   document.getElementById('quizBar').style.width=(quizSet.length?(qi/quizSet.length*100):0)+'%';
   if(qi>=quizSet.length){finishQuiz();return;}
-  const item=quizSet[qi];
-  box.innerHTML='<p class="quiz-q">سؤال '+(qi+1)+' من '+quizSet.length+' · <span class="tag">'+esc(item.t)+'</span></p>'+
-    '<p class="quiz-q" dir="ltr" style="text-align:left">'+esc(item.q)+'</p>'+
-    item.o.map(function(op,i){return '<button type="button" class="opt" dir="ltr" style="text-align:left" onclick="answer('+i+',this)">'+esc(op)+'</button>'}).join('')+
+  const item=quizSet[qi],ql=qLang(item);
+  box.innerHTML='<p class="quiz-q">'+esc(tc('qOfTpl').replace('{i}',qi+1).replace('{n}',quizSet.length))+' · <span class="tag">'+esc(item.t)+'</span></p>'+
+    '<p class="quiz-q" dir="ltr" style="text-align:left">'+esc(ql.q)+'</p>'+
+    ql.o.map(function(op,i){return '<button type="button" class="opt" dir="ltr" style="text-align:left" onclick="answer('+i+',this)">'+esc(op)+'</button>'}).join('')+
     '<div id="qExplain"></div>';
 }
 function answer(i,btn){
@@ -675,8 +761,22 @@ function answer(i,btn){
   if(i===item.a){qscore++;btn.classList.add('correct');}
   else{btn.classList.add('wrong');btns[item.a].classList.add('correct');}
   saveDaily();
-  document.getElementById('qExplain').innerHTML='<div class="explain">'+(i===item.a?'✅ صحيح! ':'❌ الإجابة الصحيحة مظللة بالأخضر. ')+esc(item.e||'')+'</div>'+
-    '<div style="margin-top:12px"><button class="btn primary" type="button" onclick="qi++;showQ()">السؤال التالي ←</button></div>';
+  renderExplain();
+}
+/* Re-renders the current question's explanation + answer marks in the active
+   language. Called by answer() and by applyLang() so a language switch after
+   answering re-translates the explanation instead of leaving it stale. */
+function renderExplain(){
+  var item=quizSet[qi];if(!item)return;
+  var ans=quizAnswers[qi];if(!ans)return;
+  var btns=document.querySelectorAll('#quizBox .opt');
+  btns.forEach(function(b){b.disabled=true;});
+  var ok=ans.choice===item.a;
+  if(ok){if(btns[ans.choice])btns[ans.choice].classList.add('correct');}
+  else{if(btns[ans.choice])btns[ans.choice].classList.add('wrong');if(btns[item.a])btns[item.a].classList.add('correct');}
+  var ex=document.getElementById('qExplain');if(!ex)return;
+  ex.innerHTML='<div class="explain">'+(ok?tc('correctMsg'):tc('wrongMsg'))+esc(qLang(item).e||'')+'</div>'+
+    '<div style="margin-top:12px"><button class="btn primary" type="button" onclick="qi++;showQ()">'+esc(tc('nextQ'))+'</button></div>';
 }
 function finishQuiz(){
   quizActive=false;
@@ -688,17 +788,18 @@ function finishQuiz(){
   if(p.lastDay!==t){p.streak=(p.lastDay===yesterdayStr())?p.streak+1:1;p.lastDay=t;}
   lsSet(PROG_KEY,p);renderProg();
   const d=lsGet(DAILY_KEY);if(d&&d.date===t){d.done=true;lsSet(DAILY_KEY,d);}
-  document.getElementById('quizBox').innerHTML='<p style="font-size:1.1rem">خلصت! 🎉</p>';
+  document.getElementById('quizBox').innerHTML='<p style="font-size:1.1rem">'+esc(tc('finished'))+'</p>';
   const s=document.getElementById('quizScore');
-  s.textContent='نتيجتك: '+qscore+' من '+total+(qscore===total?' — ممتاز، انت جاهز للبنك الكامل!':qscore>=Math.ceil(total*0.8)?' — كويس جداً، راجع الغلطات وكمل.':' — راجع الشرح وحاول تاني.');
-  let h='<h3 style="margin:16px 0 8px">مراجعة الإجابات</h3>';
+  s.textContent=tc('scoreTpl').replace('{s}',qscore).replace('{t}',total)+(qscore===total?tc('scorePerfect'):qscore>=Math.ceil(total*0.8)?tc('scoreGood'):tc('scoreRetry'));
+  let h='<h3 style="margin:16px 0 8px">'+esc(tc('reviewH'))+'</h3>';
   quizSet.forEach(function(item,idx){
     const ans=quizAnswers[idx];
     const ok=ans&&ans.choice===item.a;
-    h+='<div class="card review-card"><p><b>'+(idx+1)+'.</b> <span dir="ltr">'+esc(item.q)+'</span> '+(ok?'✅':'❌')+'</p>'+
-    '<p>إجابتك: <b dir="ltr">'+esc(ans?item.o[ans.choice]:'— لم تجب —')+'</b></p>'+
-    '<p>الإجابة الصحيحة: <b dir="ltr">'+esc(item.o[item.a])+'</b></p>'+
-    '<p style="font-size:.95rem">'+esc(item.e||'')+'</p></div>';
+    var ql=qLang(item);
+    h+='<div class="card review-card"><p><b>'+(idx+1)+'.</b> <span dir="ltr">'+esc(ql.q)+'</span> '+(ok?'✅':'❌')+'</p>'+
+    '<p>'+esc(tc('yourAnswer'))+' <b dir="ltr">'+esc(ans?ql.o[ans.choice]:tc('notAnswered'))+'</b></p>'+
+    '<p>'+esc(tc('correctAnswer'))+' <b dir="ltr">'+esc(ql.o[item.a])+'</b></p>'+
+    '<p style="font-size:.95rem">'+esc(ql.e||'')+'</p></div>';
   });
   document.getElementById('quizReview').innerHTML=h;
 }
@@ -713,8 +814,8 @@ async function loadBank(){
     BANK=data;lsSet(BANK_CACHE_KEY,data);renderBankCounts();initQuizUI();
   }catch(e){
     if(!BANK){
-      document.getElementById('bankStatus').innerHTML='<div class="error">تعذّر تحميل بنك الأسئلة (2,198 سؤالاً) — تحقق من اتصالك وأعد تحميل الصفحة. الحاسبة وباقي أقسام الموقع تعمل بشكل طبيعي.</div>';
-      document.getElementById('quizBox').innerHTML='<p>بنك الأسئلة غير متاح حالياً.</p>';
+      document.getElementById('bankStatus').innerHTML='<div class="error">'+esc(tc('bankErr'))+'</div>';
+      document.getElementById('quizBox').innerHTML='<p>'+esc(tc('bankUnavailable'))+'</p>';
     }
   }
 }
@@ -722,36 +823,46 @@ document.getElementById('quizMode').addEventListener('change',function(e){lsSet(
 document.getElementById('dailySize').addEventListener('change',function(e){lsSet(SIZE_KEY,parseInt(e.target.value,10));});
 
 /* ---------- salary ladder (data/salary-ladder-v1.json, Hub DEF_RANGES authoritative) ---------- */
+let SAL_DATA=null;
+function renderSalary(){
+  const el=document.getElementById('salaryLadder');if(!el||!SAL_DATA)return;
+  const d=SAL_DATA,ar=currentLang==='ar';
+  let h='<h3>'+esc(tc('ladderH'))+'</h3><ul class="checklist">';
+  d.hubRangesVerbatim.filter(function(x){return x.id==='eg'||x.id==='egbpo'||x.id==='egfr'}).forEach(function(x){
+    var v=ar&&SAL_AR.hub[x.id]?SAL_AR.hub[x.id]:x;
+    h+='<li><b>'+esc(v.role)+':</b> '+esc(v.val)+' — '+esc(v.note)+'</li>';
+  });
+  h+='<li>'+tc('salMinLine')+'</li>';
+  h+='<li>⚠️ <b>'+esc(tc('salCertBold'))+'</b> — '+esc(ar?SAL_AR.certNote:d.certificates.note)+'</li></ul>';
+  h+='<h3 style="margin-top:16px">'+esc(tc('salGulfH'))+'</h3><table><tr><th>'+esc(tc('thCountry'))+'</th><th>'+esc(tc('thSalary'))+'</th><th>'+esc(tc('thNote'))+'</th></tr>';
+  d.gulf.forEach(function(g){
+    var v=ar&&SAL_AR.gulf[g.id]?SAL_AR.gulf[g.id]:null;
+    h+='<tr><td>'+esc(v?v.region:g.region)+'</td><td><span class="nw" dir="ltr">'+g.range.min.toLocaleString('en-US')+' – '+g.range.max.toLocaleString('en-US')+'</span> '+esc(ar&&SAL_AR.gulfCur&&SAL_AR.gulfCur[g.id]?SAL_AR.gulfCur[g.id]:g.currency)+'</td><td>'+esc(v?v.note:g.note)+(g.confidence==='LOW'?tc('salLowConf'):'')+'</td></tr>';
+  });
+  h+='</table><p style="margin-top:10px;font-size:.92rem;color:var(--muted)">'+esc(tc('salSource'))+'</p>';
+  el.innerHTML=h;
+}
 async function loadSalary(){
   const el=document.getElementById('salaryLadder');if(!el)return;
+  if(SAL_DATA){renderSalary();return;}
   try{
     const r=await fetch('data/salary-ladder-v1.json');
     if(!r.ok)throw new Error('HTTP '+r.status);
-    const d=await r.json();
-    let h='<h3>سلّم المرتبات في مصر (دعم فني — بداية)</h3><ul class="checklist">';
-    d.hubRangesVerbatim.filter(function(x){return x.id==='eg'||x.id==='egbpo'||x.id==='egfr'}).forEach(function(x){
-      h+='<li><b>'+esc(x.role)+':</b> '+esc(x.val)+' — '+esc(x.note)+'</li>';
-    });
-    h+='<li><b>8,500 جنيه</b> هو الحد الأدنى القانوني للقطاع الخاص من <b>1 يناير 2027</b></li>';
-    h+='<li>⚠️ <b>الشهادات لا تضيف علاوة أجر موثقة</b> — '+esc(d.certificates.note)+'</li></ul>';
-    h+='<h3 style="margin-top:16px">الخليج — دعم فني (أرقام استرشادية)</h3><table><tr><th>الدولة</th><th>المرتب الشهري</th><th>ملاحظة</th></tr>';
-    d.gulf.forEach(function(g){
-      h+='<tr><td>'+esc(g.region)+'</td><td><span class="nw" dir="ltr">'+g.range.min.toLocaleString('en-US')+' – '+g.range.max.toLocaleString('en-US')+'</span> '+esc(g.currency)+'</td><td>'+esc(g.note)+(g.confidence==='LOW'?' (ثقة منخفضة — استرشادي فقط)':'')+'</td></tr>';
-    });
-    h+='</table><p style="margin-top:10px;font-size:.92rem;color:var(--muted)">المصدر: محاكي المسار المهني في Job Hunt Hub (DEF_RANGES — المصدر المعتمد)؛ أرقام الخليج استرشادية وتتغير حسب الإعلان والخبرة — تحقق من الإعلان نفسه قبل التقديم.</p>';
-    el.innerHTML=h;
+    SAL_DATA=await r.json();
+    renderSalary();
   }catch(e){
     const n=document.getElementById('salaryNote');
-    if(n)n.textContent='تعذّر تحميل ملف سلم المرتبات — الأرقام المعروضة أعلاه هي النسخة الاحتياطية من نفس المصدر.';
+    if(n)n.textContent=tc('salFallbackNote');
   }
 }
+try{var __s=null;try{__s=localStorage.getItem('amr-lang-v1');}catch(e){}applyLang(__s||'en');}catch(e){try{applyLang('en');}catch(e2){}}
 loadBank();
 loadSalary();
 calcSubnet();
 </script>
 <script>
 /* Firebase config — Amr Mahdey Apps (stats only; loaded on demand by the Amr Stats snippet). */
-var FB_CONFIG = {apiKey: '<redacted>', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: 'G-TYVZG08KG7'};
+var FB_CONFIG = {apiKey: 'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: 'G-TYVZG08KG7'};
 </script>
 <script>
 /* ============ Amr Mahdey Stats — anonymous visit counter + dashboard ============
@@ -804,7 +915,7 @@ var FB_CONFIG = {apiKey: '<redacted>', authDomain: 'amr-mahdey-apps.firebaseapp.
    ========================================================================== */
 (function () {
   var APP_ID = 'ccna';
-  var DEFAULT_LANG = 'ar';
+  var DEFAULT_LANG = 'en';
   var LS_KEY = 'amr-stats-v1';
   var SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
   var cloudAttempted = false, cloudReady = false, analyticsDone = false;
@@ -898,7 +1009,7 @@ var FB_CONFIG = {apiKey: '<redacted>', authDomain: 'amr-mahdey-apps.firebaseapp.
     try {
       if (typeof FB_CONFIG !== 'undefined' && FB_CONFIG && FB_CONFIG.projectId) return FB_CONFIG;
     } catch (e) {}
-    return { apiKey: '<redacted>', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: 'G-TYVZG08KG7' };
+    return { apiKey: 'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: 'G-TYVZG08KG7' };
   }
   function measurementId() { try { var c = fbConfig(); return c.measurementId || ''; } catch (e) { return ''; } }
 
