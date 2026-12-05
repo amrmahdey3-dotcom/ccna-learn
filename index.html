@@ -32,6 +32,7 @@ html[data-theme="dark"]{
   --gold-text:#FFD666; --gold-soft:#2A2410; --good-bg:#0E3B2C; --bad-bg:#3B1414;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
 body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:var(--fs-body);background:var(--bg);color:var(--ink);line-height:1.8}
 a{color:var(--brand);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -141,7 +142,7 @@ ul{padding-inline-start:20px}
 /* D.0 Safe-area insets are PHYSICAL screen edges: in RTL the
    inline-start edge is the physical right edge, so it must take
    the right inset (and vice versa). LTR keeps the v6 values. */
-[dir="rtl"] main{padding-inline-start:max(16px,env(safe-area-inset-right,0px));padding-inline-end:max(16px,env(safe-area-inset-left,0px))}
+[dir="rtl"] main{padding-inline-start:max(0px,env(safe-area-inset-right,0px));padding-inline-end:max(0px,env(safe-area-inset-left,0px))}
 
 /* D.1 Directional icons flip; symmetric icons never do. Mark an
    icon directional in markup: class="ic ic--dir", class="flip-rtl",
